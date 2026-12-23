@@ -1,0 +1,7 @@
+{
+  // Static files only. Requests to them are free: https://developers.cloudflare.com/workers/static-assets/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "isartal-3d",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "key": "geretsried",
+    "name": "Geretsried",
+    "ags": "09173126",
+    "margin": 180,
+    "extra": [
+      {
+        "shape": "area",
+        "why": "The Isar runs just outside the town limits. Everyone here would miss it.",
+        "buffer": 120,
+        "points": [[683200, 5308300], [684000, 5307600], [684600, 5307450], [685250, 5307200], [685500, 5306600], [686000, 5305600], [686800, 5305050], [687050, 5304500], [687700, 5304250], [688100, 5303900], [688150, 5303300], [686000, 5303700], [685000, 5305500], [684500, 5306900]]
+      }
+    ],
+    "home": {
+      "wide": { "x": 1350, "y": -520, "distance": 5150, "tilt": 49, "heading": 58 },
+      "phone": { "x": 1250, "y": -700, "distance": 7600, "tilt": 50, "heading": 328 }
+    },
+    "landmarks": ["interkommunales-hallenbad-geretsried", "heinz-schneider-eisstadion", "rathaus-geretsried", "stadtbibliothek-geretsried", "isarau-stadion", "museum-der-stadt-geretsried", "polizeiinspektion-geretsried"]
+  },
+  {
+    "key": "wolfratshausen",
+    "name": "Wolfratshausen",
+    "ags": "09173147",
+    "margin": 150,
+    "home": {
+      "wide": { "x": -2850, "y": 4350, "distance": 4300, "tilt": 46, "heading": 200 },
+      "phone": { "x": -2800, "y": 4300, "distance": 6200, "tilt": 50, "heading": 200 }
+    },
+    "landmarks": ["wolfratshausen-loisachhalle", "wolfratshausen-museum-wolfratshausen", "wolfratshausen-rathaus-wolfratshausen", "wolfratshausen-stadtbuecherei-wolfratshausen", "wolfratshausen-erinnerungsort-badehaus", "wolfratshausen-st-andreas", "wolfratshausen-isar-loisach-stadion", "wolfratshausen-kreisklinik-wolfratshausen"]
+  },
+  {
+    "key": "bad-toelz",
+    "name": "Bad Tölz",
+    "ags": "09173112",
+    "margin": 60,
+    "extra": [
+      {
+        "shape": "road",
+        "why": "The road of the X970 keeps the landscape in one piece.",
+        "buffer": 450,
+        "points": [[688400, 5302920], [688580, 5302600], [689130, 5301650], [689500, 5300640], [690060, 5299800], [690725, 5298960], [691420, 5298170], [691246, 5297142], [690904, 5296165], [691330, 5295214], [691515, 5294198]]
+      }
+    ],
+    "home": {
+      "wide": { "x": 7700, "y": -11900, "distance": 4600, "tilt": 45, "heading": 190 },
+      "phone": { "x": 7700, "y": -11900, "distance": 6600, "tilt": 50, "heading": 190 }
+    },
+    "landmarks": ["bad-toelz-hacker-pschorr-arena", "bad-toelz-freibad-eichmuehle", "bad-toelz-rathaus-bad-toelz", "bad-toelz-stadtmuseum", "bad-toelz-kreuzkirche", "bad-toelz-stadtpfarrkirche-mariae-himmelfahrt", "bad-toelz-asklepios-stadtklinik", "bad-toelz-kurpark-bad-toelz"]
+  },
+  {
+    "key": "koenigsdorf",
+    "name": "Königsdorf",
+    "ags": "09173134"
+  }
+]

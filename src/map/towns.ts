@@ -1,0 +1,72 @@
+import areas from "../data/areas.json";
+import list from "../data/towns.json";
+import geretsried from "../data/towns/geretsried.json";
+import { readAtlas, type Atlas } from "./places";
+import type { View } from "./scene";
+
+type Area = [left: number, south: number, right: number, north: number];
+interface Entry {
+  key: string;
+  name: string;
+  home?: { wide: View; phone: View };
+  landmarks?: string[];
+}
+export interface TownInfo extends Entry {
+  /**
+  The ground, houses and trees.
+  */
+  model: string;
+  area: Area;
+  atlas: () => Promise<Atlas>;
+}
+
+const models = import.meta.glob<string>("../data/towns/*.bin", { query: "?url", import: "default", eager: true });
+const atlases = import.meta.glob<Parameters<typeof readAtlas>[1]>(["../data/towns/*.json", "!../data/towns/geretsried.json"], { import: "default" });
+const rectangles: Record<string, number[] | undefined> = areas;
+
+/**
+Geretsried comes with the page, so its places can be searched before anything else has loaded.
+*/
+export const firstAtlas = readAtlas("geretsried", geretsried);
+
+const entries: Entry[] = list;
+/**
+Towns from data/towns.json that tools/town.py has already built.
+*/
+export const towns: TownInfo[] = entries.flatMap((entry) => {
+  const rectangle = rectangles[entry.key];
+  const model = models[`../data/towns/${entry.key}.bin`];
+  if (!rectangle || !model) return [];
+  const [left, south, right, north] = rectangle;
+  const load = atlases[`../data/towns/${entry.key}.json`];
+  return { ...entry, model, area: [left, south, right, north], atlas: async () => (load ? readAtlas(entry.key, await load()) : firstAtlas) };
+});
+export const [first] = towns;
+
+export const townOf = (id: string) => towns.find((town) => town !== first && id.startsWith(`${town.key}-`)) ?? first;
+
+/**
+Metres from a spot to the rectangle around a town.
+*/
+export function distanceTo({ area: [left, south, right, north] }: TownInfo, x: number, y: number) {
+  return Math.hypot(Math.max(left - x, 0, x - right), Math.max(south - y, 0, y - north));
+}
+
+/**
+The first look at a town: the hand-picked one, or the whole model with the Alps behind it.
+*/
+export function homeOf({ home, area: [left, south, right, north] }: TownInfo, phone: boolean): View {
+  if (home) return phone ? home.phone : home.wide;
+  const size = Math.max(right - left, north - south);
+  return { x: (left + right) / 2, y: (south + north) / 2, distance: size * (phone ? 1.5 : 1.05), tilt: 48, heading: 195 };
+}
+
+/* Kinds worth naming from afar, best first. */
+const notable = ["Town hall", "Museum", "Swimming pool", "Ice rink", "Library", "Church", "Fire station", "Restaurant"];
+/**
+Places that always show their name. The first five open the list.
+*/
+export function landmarksOf({ landmarks }: TownInfo, { places }: Atlas) {
+  if (landmarks) return landmarks;
+  return notable.flatMap((kind) => places.filter((place) => place.kind === kind).slice(0, 2)).slice(0, 7).map((place) => place.id);
+}

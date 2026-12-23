@@ -1,0 +1,43 @@
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  :is(button, input) {
+    font: inherit;
+    color: inherit;
+    background: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  :is(ol, ul) {
+    list-style: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :is(h1, h2, h3) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+}
+:root {
+  --focus: #ff6bed;
+  --font: "IBM Plex Sans Variable", system-ui, sans-serif;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: #1a2440;
+}
+noscript {
+  display: block;
+  padding: 24px;
+  color: #fff;
+}
