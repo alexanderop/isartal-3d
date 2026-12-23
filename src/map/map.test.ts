@@ -83,7 +83,7 @@ describe("the shared map", () => {
 describe("declutter", () => {
   it("keeps the more important of two overlapping pins and names it", () => {
     const at = { x: 100, y: 100, width: 120 };
-    expect(declutter([{ ...at, rank: 5 }, { ...at, x: 104, rank: 1 }])).toEqual(["dot", "label"]);
+    expect(declutter([{ ...at, rank: 5 }, { ...at, x: 104, rank: 1 }], 400, 600, []).map(pin => pin.mode)).toEqual(["dot", "label"]);
   });
 });
 

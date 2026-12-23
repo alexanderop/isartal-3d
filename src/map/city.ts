@@ -39,7 +39,7 @@ export interface City extends Omit<Header, "sections" | "offset"> {
   covers: (x: number, y: number, reach?: number) => boolean;
 }
 
-export function decodeCity(buffer: ArrayBuffer): City {
+function readSections(buffer: ArrayBuffer) {
   const length = new DataView(buffer).getUint32(0, true);
   const parsed: Header = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, length)));
   const { sections, ...header } = parsed;
@@ -47,6 +47,11 @@ export function decodeCity(buffer: ArrayBuffer): City {
     const [offset, size, type] = sections[name];
     return new arrays[type](buffer, 4 + length + offset, size);
   };
+  return { header, section, sections };
+}
+
+export function decodeCity(buffer: ArrayBuffer): City {
+  const { header, section } = readSections(buffer);
   const { columns, rows, step } = header;
   // Each row holds the step from its western neighbour.
   const heights = Int16Array.from(section("heights"));
@@ -91,9 +96,34 @@ export function decodeCity(buffer: ArrayBuffer): City {
   };
 }
 
-export async function loadCity(url: string, signal: AbortSignal): Promise<City> {
+type Progress = (loaded: number, total: number) => void;
+
+async function download(url: string, signal: AbortSignal, progress?: Progress) {
   const response = await fetch(url, { signal });
   if (!response.ok || !response.body) throw new Error(`City data: ${response.status}`);
-  const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
-  return decodeCity(await new Response(stream).arrayBuffer());
+  const total = Number(response.headers.get("content-length"));
+  let loaded = 0;
+  const bytes = progress ? response.body.pipeThrough(new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
+    transform(chunk, controller) {
+      loaded += chunk.byteLength;
+      progress(loaded, total);
+      controller.enqueue(chunk);
+    },
+  })) : response.body;
+  return new Response(bytes.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+
+export async function loadCity(url: string, signal: AbortSignal, progress?: Progress): Promise<City> {
+  return decodeCity(await download(url, signal, progress));
+}
+
+/** Replace just the buildings and trees, preserving the shared city identity and terrain. */
+export function refineCity(city: City, data: ArrayBuffer) {
+  const { section, sections } = readSections(data);
+  const original = city.section;
+  city.section = (name) => sections[name] ? section(name) : original(name);
+}
+
+export async function loadDetails(url: string, signal: AbortSignal) {
+  return download(url, signal);
 }

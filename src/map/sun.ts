@@ -39,7 +39,19 @@ export function localHour(date: Date) {
   const [hours, minutes] = berlin.format(date).split(":").map(Number);
   return hours + minutes / 60;
 }
-export const atHour = (day: Date, hours: number) => new Date(day.getTime() + (hours - localHour(day)) * hour);
+
+/** On a clock-change day, the target can have a different UTC offset from the reference. */
+export function atHour(day: Date, hours: number) {
+  const midnight = day.getTime() - day.getSeconds() * 1000 - day.getMilliseconds() - localHour(day) * hour;
+  const guess = new Date(midnight + Math.round(hours * hour));
+  const minute = Math.floor(Math.round(hours * hour) / 60_000);
+  const difference = minute - Math.round(localHour(guess) * 60);
+  const correction = ((difference + 2160) % 1440) - 720;
+  if (!correction) return guess;
+  const adjusted = new Date(guess.getTime() + correction * 60_000);
+  // A spring-forward gap has no matching instant. Prefer the later of the two.
+  return Math.round(localHour(adjusted) * 60) === minute || adjusted > guess ? adjusted : guess;
+}
 export function clock(hours: number) {
   const minutes = Math.round(hours * 60) % 1440;
   return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;

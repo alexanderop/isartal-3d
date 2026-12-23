@@ -11,7 +11,7 @@ html:has(.city-map) {
   overflow: hidden;
   font: 15px/1.4 var(--font);
   color: #eef3fb;
-  background: radial-gradient(ellipse at 60% 45%, #33406a, #1a2440 48%, #0c1222 88%);
+
   & svg {
     flex: none;
     width: 18px;
@@ -35,7 +35,7 @@ html:has(.city-map) {
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: opacity 0.9s;
+    transition: opacity 0.25s;
     touch-action: none;
     cursor: grab;
     &:active {
@@ -173,7 +173,41 @@ html:has(.city-map) {
         display: none;
       }
     }
+    &.flip {
+      flex-direction: row-reverse;
+      translate: calc(30px - 100%) 0;
+      &::after {
+        left: calc(100% - 16px);
+      }
+      & b {
+        padding: 0 0 0 12px;
+      }
+    }
     &.on {
+      width: max-content;
+      max-width: min(360px, 100vw - 96px);
+      height: auto;
+      min-height: 30px;
+      margin-top: 0;
+      translate: 0 -100%;
+      &.flip {
+        translate: calc(30px - 100%) -100%;
+      }
+      & i {
+        flex: none;
+      }
+      & b {
+        max-width: none;
+        padding-block: 4px;
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      &::after {
+        left: clamp(10px, 14px + var(--stem), 100% - 12px);
+      }
+      &.flip::after {
+        left: clamp(10px, 100% - 16px + var(--stem), 100% - 12px);
+      }
       color: #0b1020;
       box-shadow:
         0 0 0 3px #fff,
@@ -236,7 +270,7 @@ html:has(.city-map) {
   & .towns {
     display: flex;
     gap: 8px;
-    & button {
+    & > button {
       flex: none;
       display: grid;
       place-items: center;
@@ -252,6 +286,7 @@ html:has(.city-map) {
     }
   }
   & .town-menu {
+    min-width: 0;
     position: relative;
     display: flex;
     flex: 1;
@@ -415,6 +450,9 @@ html:has(.city-map) {
       color: var(--soft);
     }
   }
+  & :is(.list small, .facts strong).is-open {
+    color: #82e59a;
+  }
   & .details {
     display: grid;
     gap: 14px;
@@ -521,6 +559,14 @@ html:has(.city-map) {
       height: 42px;
       border-radius: 12px;
     }
+    & .battery[aria-pressed="true"] {
+      background: #87ebbb;
+      color: #0c2622;
+    }
+    & .battery svg {
+      width: 23px;
+      height: 23px;
+    }
     & .needle {
       width: 24px;
       height: 24px;
@@ -531,14 +577,34 @@ html:has(.city-map) {
       }
     }
   }
+  & .status.share-status {
+    top: 24px;
+    z-index: 4;
+    pointer-events: none;
+  }
   & .status {
     position: absolute;
     top: 50%;
     left: calc(50% + 180px);
     translate: -50% -50%;
-    max-width: 280px;
+    width: max-content;
+    max-width: min(280px, 85vw);
+    padding: 12px 18px;
+    background: var(--glass);
+    border-radius: 16px;
     text-align: center;
-    color: var(--soft);
+    color: #eef3fb;
+    & progress {
+      display: block;
+      width: 100%;
+      height: 8px;
+      margin: 8px 0 4px;
+      accent-color: #69e3cb;
+    }
+    & span {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
   }
   & .credits {
     position: absolute;
@@ -548,7 +614,9 @@ html:has(.city-map) {
     max-width: 420px;
     font-size: 12px;
     color: #d5deed;
-    text-shadow: 0 0 4px #0b1222;
+    padding: 3px 8px;
+    background: #0b1222d9;
+    border-radius: 7px;
     & summary {
       text-align: right;
       cursor: pointer;
@@ -561,6 +629,8 @@ html:has(.city-map) {
       z-index: 3;
       display: grid;
       gap: 6px;
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
       padding: 12px 14px;
       background: var(--glass);
       border: 1px solid var(--line);
@@ -767,14 +837,14 @@ html:has(.city-map) {
       content: "";
     }
     &:is(:hover, .on) {
-      background: #00a0b2;
+      background: #00616b;
     }
     &.express {
-      background: #c2570c;
+      background: #aa4808;
     }
   }
   & .line.express {
-    background: #c2570c;
+    background: #aa4808;
   }
   & .lines {
     display: flex;
@@ -798,11 +868,11 @@ html:has(.city-map) {
         border-color: #e8871e66;
       }
       &.express.now {
-        background: #b34f0a;
+        background: #a44708;
         border-color: #e8871e;
       }
       &:hover {
-        filter: brightness(1.2);
+        border-color: #fff;
       }
       &[aria-current] {
         outline: 2px solid #fff;
@@ -815,7 +885,7 @@ html:has(.city-map) {
     & small {
       font-size: 11.5px;
       font-variant-numeric: tabular-nums;
-      color: #e3ebf5;
+      color: #fff;
     }
   }
   & .line {
@@ -827,6 +897,16 @@ html:has(.city-map) {
     text-align: center;
     background: #00727f;
     border-radius: 6px;
+  }
+  & .rail {
+    white-space: nowrap;
+  }
+  & .bus.rail, & .line.rail, & .lines button.rail {
+    background: #186140;
+    border-color: #7ed3a8;
+  }
+  & .lines button.rail:not(.now) {
+    background: #18614055;
   }
   & .ride {
     --c: #43e0c0;
@@ -1001,10 +1081,84 @@ html:has(.city-map) {
       inset: auto 0 0;
       gap: 11px;
       width: auto;
-      max-height: 46dvh;
-      padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+      max-height: 62dvh;
+      padding: 0 14px max(12px, env(safe-area-inset-bottom));
+      overscroll-behavior: contain;
       border-width: 1px 0 0;
       border-radius: 18px 18px 0 0;
+    }
+    & .sheet-handle {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      height: 34px;
+      margin: 0 -14px -9px;
+      touch-action: none;
+      cursor: grab;
+      background: linear-gradient(#121a2a 74%, transparent);
+      &:focus-visible {
+        outline-offset: -5px;
+      }
+      &::after {
+        content: "";
+        width: 44px;
+        height: 5px;
+        border-radius: 6px;
+        background: var(--soft);
+      }
+      &:active {
+        cursor: grabbing;
+      }
+    }
+    & .panel.dragging {
+      height: clamp(90px, var(--sheet-height), 62dvh);
+      overflow: clip;
+      user-select: none;
+    }
+    & .panel.compact:not(.dragging) {
+      max-height: 25dvh;
+      gap: 7px;
+      & > :not(.sheet-handle, .search, .towns, .details),
+      & .towns > button:not(.overview-trigger) {
+        display: none;
+      }
+      &.preview {
+        max-height: 40dvh;
+        & > :is(.towns, .search) {
+          display: none;
+        }
+        & .details {
+          gap: 9px;
+          & > :not(.lead, .actions, .return) {
+            display: none;
+          }
+        }
+      }
+    }
+    @media (max-height: 600px) {
+      & .panel.compact:not(.dragging, .preview) {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+        padding-bottom: 6px;
+        & .sheet-handle {
+          grid-column: 1 / -1;
+          height: 28px;
+        }
+        & .town-menu {
+          min-width: 0;
+          & > svg {
+            display: none;
+          }
+          & select {
+            padding-left: 9px;
+            padding-right: 22px;
+            background-position: right 4px center;
+            font-size: 14px;
+          }
+        }
+      }
     }
     & .panel > header {
       gap: 10px;
@@ -1022,6 +1176,7 @@ html:has(.city-map) {
     }
     & .panel:has(.story) {
       max-height: 50dvh;
+      padding-top: 12px;
       padding-bottom: 0;
       & > header {
         display: none;
@@ -1113,5 +1268,174 @@ html:has(.city-map) {
         height: 26px;
       }
     }
+  }
+}
+
+.city-map {
+  & .location-dot {
+    position: absolute;
+    top: -9px;
+    left: -9px;
+    z-index: 40000;
+    width: 18px;
+    height: 18px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #1265ec;
+    box-shadow: 0 0 0 9px #2584ff44, 0 2px 6px #0009;
+    pointer-events: none;
+  }
+  & .distance-sort, & .location-status {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & .distance-sort {
+    align-self: flex-start;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  & :is(.distance-sort, .locate)[aria-pressed="true"] {
+    background: #8fd7ff;
+    color: #0b1528;
+  }
+  & .location-status {
+    z-index: 3;
+    & button {
+      padding: 8px;
+    }
+  }
+}
+
+.city-map .language {
+  flex: none;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.city-map {
+  & .clock .weather {
+    white-space: nowrap;
+    &[aria-pressed="true"] {
+      background: #8fd7ff;
+      color: #0b1528;
+    }
+  }
+  & .precipitation {
+    position: absolute;
+    inset: -180px -40px 0;
+    pointer-events: none;
+    &.snow {
+      background:
+        radial-gradient(circle at 23px 42px, #fff 1px, transparent 2px),
+        radial-gradient(circle at 91px 116px, #ffffffc0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 52px 83px, #ffffff90 1px, transparent 2px);
+      background-size: 132px 180px;
+      animation: falling-snow 3.8s linear infinite;
+    }
+    &.rain {
+      background:
+        radial-gradient(ellipse 1px 9px at 21px 14px, #d2e9ff80, transparent),
+        radial-gradient(ellipse 1px 7px at 59px 48px, #d2e9ff99, transparent);
+      background-size: 79px 60px;
+      transform-origin: center;
+      animation: falling-rain 0.34s linear infinite;
+    }
+    &.still {
+      animation: none;
+    }
+  }
+}
+@keyframes falling-snow {
+  50% { transform: translateX(14px) translateY(90px); }
+  to { transform: translateY(180px); }
+}
+@keyframes falling-rain {
+  from { transform: skewX(-8deg) scaleX(1.2); }
+  to { transform: skewX(-8deg) scaleX(1.2) translateY(180px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .city-map .precipitation:is(.snow, .rain) {
+    animation: none;
+  }
+}
+@media (max-width: 1090px) {
+  .city-map .clock {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    & input {
+      min-width: 72px;
+      flex: 1;
+    }
+    & small {
+      display: none;
+    }
+  }
+}
+
+.city-map.clean {
+  & > :is(.panel, .markers, .clock, .years, .status),
+  & .tools > :not(.view-toggle) {
+    display: none;
+  }
+  & .tools {
+    background: #0b1222bf;
+    box-shadow: none;
+  }
+}
+
+/* Keep controls reachable above the sheet, including when a phone keyboard is open. */
+.city-map .tools {
+  max-height: calc(100dvh - var(--sheet-space, 0px) - 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+@media (max-width: 760px) {
+  .city-map {
+    & .tools {
+      top: 10px;
+      right: 10px;
+    }
+    &:not(.clean):has(.panel:not(.compact)) {
+      & .tools {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      & .clock, & .credits {
+        max-width: calc(100% - 130px);
+      }
+      & .clock {
+        right: 116px;
+        top: 60px;
+      }
+    }
+  }
+}
+
+.city-map {
+  & .sr-only, & .skip-controls:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+  & .skip-controls:focus {
+    min-height: 36px;
+  }
+  & :is(button, input, select, a, summary, h2):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+    scroll-margin: 8px;
+  }
+  & .lines button:focus-visible {
+    outline-color: var(--focus);
+    outline-offset: -3px;
   }
 }

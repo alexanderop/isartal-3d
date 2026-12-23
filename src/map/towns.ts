@@ -70,3 +70,26 @@ export function landmarksOf({ landmarks }: TownInfo, { places }: Atlas) {
   if (landmarks) return landmarks;
   return notable.flatMap((kind) => places.filter((place) => place.kind === kind).slice(0, 2)).slice(0, 7).map((place) => place.id);
 }
+
+/**
+Keep a buffer outside the loading radius so small pans across a boundary don't
+repeatedly build and discard the same model. A ride needs its entire route.
+*/
+export function residentTowns(
+  { x, y, distance }: Pick<View, "x" | "y" | "distance">,
+  phone: boolean,
+  loaded: ReadonlyMap<string, unknown>,
+  current: string,
+  route: string[],
+) {
+  const keep = new Set([current, ...route]);
+  const limit = phone ? 2 : 3;
+  const reach = phone ? 700 : 1500 + distance * 0.15;
+  const buffer = phone ? 1100 : 2200;
+  const nearby = towns.map((town) => ({ key: town.key, away: distanceTo(town, x, y) }));
+  for (const { key, away } of nearby.sort((a, b) => a.away - b.away)) {
+    if (keep.size >= limit) break;
+    if (away < reach + (loaded.has(key) ? buffer : 0)) keep.add(key);
+  }
+  return keep;
+}

@@ -1,0 +1,51 @@
+name: OpenStreetMap places
+
+on:
+  schedule:
+    - cron: "43 3 9 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: places
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh places in every town
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # commit the updated atlases
+      actions: write # start the release afterwards
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # only the push step gets the token
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: python3 tools/test_place_ids.py
+      - run: uv run tools/places.py
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: Commit when something changed
+        if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- src/data/towns/*.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh OpenStreetMap places" -- src/data/towns/*.json
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          # Pushes made with this token start no workflow, so the release is started by hand.
+          GH_TOKEN="$TOKEN" gh workflow run ci.yml --ref "$GITHUB_REF_NAME"

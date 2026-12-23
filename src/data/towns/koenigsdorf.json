@@ -222,7 +222,8 @@
    "near": "Rothmühle",
    "lat": 47.82967,
    "lon": 11.51886,
-   "osm": "node/1756291845"
+   "osm": "node/1756291845",
+   "unnamed": true
   },
   {
    "id": "koenigsdorf-public-toilet-zum-lindenrain",
@@ -236,7 +237,8 @@
    "near": "Zum Lindenrain",
    "lat": 47.83759,
    "lon": 11.46875,
-   "osm": "node/1781358930"
+   "osm": "node/1781358930",
+   "unnamed": true
   },
   {
    "id": "koenigsdorf-public-toilet-zum-lindenrain-2",
@@ -250,7 +252,8 @@
    "near": "Zum Lindenrain",
    "lat": 47.83547,
    "lon": 11.46879,
-   "osm": "node/8942626851"
+   "osm": "node/8942626851",
+   "unnamed": true
   },
   {
    "id": "koenigsdorf-public-toilet-rothmuehle-2",
@@ -264,7 +267,8 @@
    "near": "Rothmühle",
    "lat": 47.82803,
    "lon": 11.51785,
-   "osm": "way/32995296"
+   "osm": "way/32995296",
+   "unnamed": true
   },
   {
    "id": "koenigsdorf-raiffeisenbank",
@@ -567,7 +571,8 @@
    "near": "Seeweg",
    "lat": 47.83711,
    "lon": 11.47397,
-   "osm": "way/966583969"
+   "osm": "way/966583969",
+   "unnamed": true
   },
   {
    "id": "koenigsdorf-playground-almweg",
@@ -580,7 +585,8 @@
    "near": "Almweg",
    "lat": 47.84141,
    "lon": 11.48152,
-   "osm": "way/978184994"
+   "osm": "way/978184994",
+   "unnamed": true
   },
   {
    "id": "koenigsdorf-spielplatz-koenigsdorf",
@@ -700,7 +706,8 @@
    "near": "Beuerberger Straße",
    "lat": 47.81701,
    "lon": 11.47328,
-   "osm": "way/245113093"
+   "osm": "way/245113093",
+   "unnamed": true
   },
   {
    "id": "koenigsdorf-athletics-track-dekan-zistl-ring",
@@ -713,7 +720,8 @@
    "near": "Dekan-Zistl-Ring",
    "lat": 47.81651,
    "lon": 11.47425,
-   "osm": "way/245113095"
+   "osm": "way/245113095",
+   "unnamed": true
   },
   {
    "id": "koenigsdorf-basketball-court-sedlmeierstrasse",
@@ -726,7 +734,9 @@
    "near": "Sedlmeierstraße",
    "lat": 47.81468,
    "lon": 11.4774,
-   "osm": "way/245113096"
+   "osm": "way/245113096",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "koenigsdorf-beach-volleyball-rothmuehle",
@@ -739,7 +749,9 @@
    "near": "Rothmühle",
    "lat": 47.82489,
    "lon": 11.51898,
-   "osm": "way/958513312"
+   "osm": "way/958513312",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "koenigsdorf-football-pitch-dekan-zistl-ring",
@@ -752,7 +764,9 @@
    "near": "Dekan-Zistl-Ring",
    "lat": 47.8169,
    "lon": 11.47379,
-   "osm": "way/112460366"
+   "osm": "way/112460366",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "koenigsdorf-football-pitch-dekan-zistl-ring-2",
@@ -765,7 +779,9 @@
    "near": "Dekan-Zistl-Ring",
    "lat": 47.81602,
    "lon": 11.47427,
-   "osm": "way/245113094"
+   "osm": "way/245113094",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "koenigsdorf-football-pitch-dekan-zistl-ring-3",
@@ -778,7 +794,9 @@
    "near": "Dekan-Zistl-Ring",
    "lat": 47.8162,
    "lon": 11.47333,
-   "osm": "way/245113097"
+   "osm": "way/245113097",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "koenigsdorf-horse-riding-rothmuehle",
@@ -791,7 +809,9 @@
    "near": "Rothmühle",
    "lat": 47.82587,
    "lon": 11.52423,
-   "osm": "way/861046410"
+   "osm": "way/861046410",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "koenigsdorf-modellflugplatz",
@@ -831,7 +851,9 @@
    "near": "Zum Lindenrain",
    "lat": 47.83714,
    "lon": 11.46839,
-   "osm": "node/1781359048"
+   "osm": "node/1781359048",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "koenigsdorf-tsv-koenigsdorf",
@@ -857,7 +879,8 @@
    "near": "Am Segelflugplatz",
    "lat": 47.83005,
    "lon": 11.46547,
-   "osm": "node/12328391373"
+   "osm": "node/12328391373",
+   "unnamed": true
   },
   {
    "id": "koenigsdorf-freie-tankstelle-oliv",
@@ -1045,5 +1068,183 @@
    "lon": 11.47876,
    "osm": "node/3481182510"
   }
+ ],
+ "placesUpdated": "2026-12-23",
+ "benches": [
+  [
+   3163.6,
+   -5230.8,
+   null
+  ],
+  [
+   3159.2,
+   -5231.6,
+   null
+  ],
+  [
+   3102.0,
+   -7816.2,
+   null
+  ],
+  [
+   -289.4,
+   -7570.5,
+   null
+  ],
+  [
+   3485.8,
+   -3658.8,
+   null
+  ],
+  [
+   409.0,
+   -4511.5,
+   null
+  ],
+  [
+   3732.4,
+   -3154.4,
+   null
+  ],
+  [
+   3488.2,
+   -3620.6,
+   null
+  ],
+  [
+   4066.6,
+   -4932.1,
+   null
+  ],
+  [
+   1397.7,
+   -3340.6,
+   null
+  ],
+  [
+   1367.7,
+   -3117.3,
+   null
+  ],
+  [
+   2694.2,
+   -5042.8,
+   null
+  ],
+  [
+   2241.4,
+   -5757.4,
+   null
+  ],
+  [
+   1770.9,
+   -5999.8,
+   null
+  ],
+  [
+   1448.8,
+   -6171.6,
+   null
+  ],
+  [
+   1409.9,
+   -6161.6,
+   null
+  ],
+  [
+   1135.3,
+   -5165.9,
+   null
+  ],
+  [
+   1490.8,
+   -3761.1,
+   null
+  ],
+  [
+   1037.6,
+   -5820.5,
+   null
+  ],
+  [
+   931.1,
+   -6686.4,
+   null
+  ],
+  [
+   741.6,
+   -7097.5,
+   null
+  ],
+  [
+   -1385.4,
+   -7496.7,
+   null
+  ],
+  [
+   1317.0,
+   -5038.3,
+   null
+  ],
+  [
+   1441.4,
+   -4298.3,
+   null
+  ],
+  [
+   2487.9,
+   -5517.1,
+   null
+  ],
+  [
+   1068.3,
+   -4467.9,
+   null
+  ],
+  [
+   -621.5,
+   -9180.6,
+   null
+  ],
+  [
+   -1917.3,
+   -9418.5,
+   null
+  ],
+  [
+   -269.3,
+   -9532.6,
+   null
+  ],
+  [
+   1821.5,
+   -7825.6,
+   null
+  ],
+  [
+   2067.1,
+   -7595.9,
+   null
+  ],
+  [
+   741.8,
+   -6018.6,
+   null
+  ],
+  [
+   -1267.0,
+   -9746.0,
+   null
+  ],
+  [
+   -112.6,
+   -4312.5,
+   null
+  ],
+  [
+   383.1,
+   -6479.6,
+   null
+  ]
  ]
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, useTemplateRef, watch } from "vue";
+import { computed, onMounted, ref, useTemplateRef, watch } from "vue";
+import { tr } from "./locale";
 import CityIcon from "./CityIcon.vue";
 import { readingTime, stops } from "./tour";
 
@@ -17,6 +18,7 @@ const stop = computed(() => stops[index]);
 const last = computed(() => index === stops.length - 1);
 const title = useTemplateRef("title");
 const finished = ref(false);
+onMounted(() => title.value?.focus({ preventScroll: true }));
 
 function next() {
   if (!last.value) {
@@ -42,8 +44,8 @@ watch(
 </script>
 
 <template>
-  <article class="story" aria-label="The story of Geretsried">
-    <button class="return" @click="emit('leave')"><CityIcon name="close" />Leave the story</button>
+  <article class="story" :aria-label="tr('The story of Geretsried', 'Die Geschichte von Geretsried')">
+    <button class="return" @click="emit('leave')"><CityIcon name="close" />{{ tr('Leave the story', 'Rundgang beenden') }}</button>
     <ol class="steps" :style="{ '--wait': `${flight + readingTime(stop)}ms` }">
       <li v-for="(other, i) in stops" :key="other.id">
         <button
@@ -61,13 +63,13 @@ watch(
     </div>
     <p>{{ stop.text }}</p>
     <p class="sources">
-      Sources:
+      {{ tr('Sources', 'Quellen') }}:
       <template v-for="(source, i) in stop.sources" :key="source.url">{{ i ? ", " : "" }}<a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.label }}</a></template>
     </p>
     <div class="actions">
-      <button :disabled="!index" aria-label="Previous stop" @click="emit('visit', index - 1)"><CityIcon name="back" /></button>
-      <button class="primary" @click="toggle"><CityIcon :name="playing ? 'pause' : 'start'" />{{ playing ? "Pause" : finished ? "Play again" : "Play" }}</button>
-      <button :disabled="last" aria-label="Next stop" @click="emit('visit', index + 1)"><CityIcon name="next" /></button>
+      <button :disabled="!index" :aria-label="tr('Previous stop', 'Vorherige Station')" @click="emit('visit', index - 1)"><CityIcon name="back" /></button>
+      <button class="primary" @click="toggle"><CityIcon :name="playing ? 'pause' : 'start'" />{{ playing ? "Pause" : finished ? tr("Play again", "Erneut abspielen") : tr("Play", "Abspielen") }}</button>
+      <button :disabled="last" :aria-label="tr('Next stop', 'Nächste Station')" @click="emit('visit', index + 1)"><CityIcon name="next" /></button>
     </div>
   </article>
 </template>

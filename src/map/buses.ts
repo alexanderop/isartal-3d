@@ -1,5 +1,5 @@
 /* Reads data/buses.json, written by tools/buses.py from the MVV timetable.
- * Buses run where the timetable puts them. Nobody publishes their live positions as open data. */
+ * Positions are interpolated from the timetable, not live tracking. */
 /**
 Part of a route inside one town, by its position in `towns`.
 */
@@ -18,7 +18,7 @@ interface Feed {
   words: string[];
   lines: [name: string, color: string, text: string][];
   paths: { points: number[]; within: Stretch[] }[];
-  patterns: [path: number, stops: [name: number, metres: number, minutes: number, town: number][]][];
+  patterns: [path: number, stops: [name: number, metres: number, minutes: number, town: number, arrival?: number][]][];
   trips: [pattern: number, line: number, headsign: number, service: number, start: number][];
 }
 interface Path {
@@ -42,10 +42,12 @@ interface Call {
   Minutes with a fraction, because several stops can share one minute of the timetable.
   */
   exact: number;
+  arrival?: number;
 }
 export interface Trip {
   key: string;
   line: string;
+  rail: boolean;
   color: string;
   text: string;
   to: string;
@@ -76,6 +78,7 @@ export interface Bus {
   Minutes since the trip started.
   */
   elapsed: number;
+  metres: number;
 }
 
 const day = 86_400_000;
@@ -114,17 +117,20 @@ export function readTimetable(feed: Feed): Timetable {
   const paths = feed.paths.map((path) => unpackPath(path));
   const stops = new Map<string, { x: number; y: number }>();
   const patterns = feed.patterns.map(([path, list]) => {
-    const calls = list.map(([name, metres, minutes, town], n): Call => {
+    const calls = list.map(([name, metres, minutes, town, arrival], n): Call => {
       const same = list.filter((other) => other[2] === minutes);
       const exact = minutes + same.indexOf(list[n]) / same.length;
-      return { name: feed.words[name], metres, minutes, town, exact };
+      return { name: feed.words[name], metres, minutes, town, exact, arrival };
     });
-    for (const { name, metres, town } of calls) if (town >= 0 && !stops.has(name)) stops.set(name, along(paths[path], metres));
+    // Bus bays can share a name with the adjacent railway station.
+    for (const { name, metres, town, arrival } of calls) {
+      if (arrival === undefined && town >= 0 && !stops.has(name)) stops.set(name, along(paths[path], metres));
+    }
     return { path: paths[path], calls };
   });
   const trips = feed.trips.map(([pattern, line, headsign, service, start], n): Trip => {
     const [name, color, text] = feed.lines[line];
-    return { key: String(n), line: name, color, text, to: feed.words[headsign], start, service: feed.services[service], ...patterns[pattern] };
+    return { key: String(n), line: name, rail: patterns[pattern].calls[0].arrival !== undefined, color, text, to: feed.words[headsign], start, service: feed.services[service], ...patterns[pattern] };
   });
   return { version: feed.version, towns: feed.towns, first: Date.parse(feed.first), trips, stops };
 }
@@ -167,10 +173,19 @@ function driven(calls: Call[], elapsed: number) {
   const next = calls.findIndex((call) => call.exact > elapsed);
   if (next <= 0) return undefined;
   const [from, to] = [calls[next - 1], calls[next]];
-  const time = to.exact - from.exact;
-  const wait = Math.min(0.25, time * 0.2);
+  // Trains may spend several minutes at a platform between arrival and departure.
+  const time = (to.arrival ?? to.exact) - from.exact;
+  if (elapsed >= from.exact + time) return to.metres;
+  const wait = to.arrival === undefined ? Math.min(0.25, time * 0.2) : 0;
   const part = Math.max(0, (elapsed - from.exact - wait) / (time - wait));
   return from.metres + (to.metres - from.metres) * (part * 0.6 + part * part * (3 - 2 * part) * 0.4);
+}
+
+/** Position a carriage on the curve, without the road lane offset. */
+export function carriage(path: Path, metres: number) {
+  const ahead = along(path, metres + 5);
+  const behind = along(path, metres - 5);
+  return { ...along(path, metres), angle: Math.atan2(ahead.y - behind.y, ahead.x - behind.x) };
 }
 
 const onMap = ({ path }: Trip, metres = -1, town?: number) => path.within.some(([from, to, at]) => metres >= from && metres <= to && (town === undefined || at === town));
@@ -196,9 +211,13 @@ export function createPlan(timetable: Timetable, date: Date) {
     lines(key: string) {
       const town = timetable.towns.indexOf(key);
       const local = list.filter(({ trip }) => trip.calls.some((call) => call.town === town));
-      const names = [...new Set(local.map(({ trip }) => trip.line))].toSorted((a, b) => Number(isExpress(b)) - Number(isExpress(a)) || a.localeCompare(b));
+      const trains = new Set(local.filter(({ trip }) => trip.rail).map(({ trip }) => trip.line));
+      const names = [...new Set(local.map(({ trip }) => trip.line))].toSorted((a, b) =>
+        Number(trains.has(b)) - Number(trains.has(a)) || Number(isExpress(b)) - Number(isExpress(a)) || a.localeCompare(b),
+      );
       return names.map((name) => ({
         name,
+        rail: trains.has(name),
         trips: local
           .filter(({ trip }) => trip.line === name)
           .map((entry) => ({ trip: entry.trip, minute: enters(entry, town) }))
@@ -209,15 +228,17 @@ export function createPlan(timetable: Timetable, date: Date) {
       return list.flatMap(({ trip, start }) => {
         const metres = driven(trip.calls, minute - start);
         if (metres === undefined || trip.path.within.every(([from, to]) => !(metres >= from && metres <= to))) return [];
-        const [spot, ahead, behind] = [along(trip.path, metres, 1.7), along(trip.path, metres + 5), along(trip.path, metres - 5)];
-        return { trip, ...spot, angle: Math.atan2(ahead.y - behind.y, ahead.x - behind.x), elapsed: minute - start };
+        const spot = carriage(trip.path, metres);
+        if (!trip.rail) Object.assign(spot, along(trip.path, metres, 1.7));
+        return { trip, ...spot, metres, elapsed: minute - start };
       });
     },
     /**
     Buses that leave a stop soon. The last stop of a trip is an arrival, so it does not count.
     */
-    departures(name: string, minute: number, count: number) {
+    departures(name: string, minute: number, count: number, rail = false) {
       return list
+        .filter(({ trip }) => trip.rail === rail)
         .flatMap(({ trip, start }) =>
           trip.calls.slice(0, -1).flatMap((call) => (call.name === name && start + call.minutes >= Math.floor(minute) ? { trip, minute: start + call.minutes } : [])),
         )

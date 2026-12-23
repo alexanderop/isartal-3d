@@ -9,7 +9,9 @@
   },
   "scripts": {
     "dev": "vite --port 4390",
-    "build": "vite build",
+    "build": "vite build && node tools/previews.mjs",
+    "measure:startup": "node tools/startup.mjs",
+    "measure:render": "node tools/profile.mjs",
     "preview": "vite preview --port 4391",
     "typecheck": "vue-tsc --noEmit",
     "lint": "oxlint src tests && knip",
@@ -20,10 +22,12 @@
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
     "@vueuse/core": "^15.1.0",
+    "opening_hours": "^3.16.0",
     "three": "^0.188.0",
     "vue": "^3.5.48"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/three": "^0.188.0",

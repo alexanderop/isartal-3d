@@ -1,4 +1,7 @@
-import { DataTexture, Group, Mesh, MeshStandardMaterial, RGFormat, Vector3, type CanvasTexture, type Color, type IUniform } from "three";
+import { DataTexture, Group, InstancedMesh, Mesh, MeshStandardMaterial, RGFormat, Vector3, type CanvasTexture, type Color, type IUniform } from "three";
+import { present } from "./history";
+import { createBenches } from "./life";
+import type { Atlas } from "./places";
 import type { City } from "./city";
 import { createGround, type Patch, type Theme } from "./ground";
 import { buildings, plinth, roads, terrain, trees, wilderness } from "./meshes";
@@ -6,7 +9,7 @@ import { buildings, plinth, roads, terrain, trees, wilderness } from "./meshes";
 export interface Shared {
   uniforms: Record<"uNight" | "uDim" | "uRise" | "uYear", IUniform<number>> & Record<string, IUniform>;
   lampUniforms: Record<string, IUniform>;
-  small: boolean;
+  treeStep: number;
   anisotropy: number;
   textureSize: number;
 }
@@ -26,7 +29,7 @@ export const createCloseup = (): Closeup => ({ textures: {}, painted: { day: fal
 /**
 One town: its ground, houses, streets and trees, standing at its place on the shared map.
 */
-export function createTown(city: City, { uniforms, lampUniforms, small, anisotropy, textureSize }: Shared, closeup: Closeup) {
+export function createTown(city: City, { uniforms, lampUniforms, treeStep, anisotropy, textureSize }: Shared, closeup: Closeup, atlas: Atlas) {
   const [left, north, up] = city.offset;
   const ground = createGround(city, anisotropy);
   // Two metres per pixel are enough from afar. Smaller towns get by with a smaller picture.
@@ -70,18 +73,56 @@ export function createTown(city: City, { uniforms, lampUniforms, small, anisotro
         diffuseColor.rgb *= mix(mix(soil, grass, meadow(vMapUv)), moss, wild(vMapUv));`,
       );
   };
-  const houses = buildings(city, uniforms);
+  const shops = new Set(atlas.places.flatMap(({ building, category }) =>
+    building !== undefined && ["shop", "grocery", "food"].includes(category) ? [building] : []));
+  let seats: ReturnType<typeof createBenches> | undefined;
+  let houses = buildings(city, uniforms, shops);
+  let years: Uint16Array | undefined;
   const streets = roads(city, lampUniforms, pastUniforms);
-  const forest = trees(city, small ? 2 : 1, uniforms);
+  const makeForest = () => trees(city, treeStep, uniforms);
+  let forest = makeForest();
   const group = new Group();
   group.position.set(left, up, -north);
-  group.add(terrain(city, soil), plinth(city), houses.mesh, streets.mesh, streets.lamps, forest);
+  const land = terrain(city, soil);
+  group.add(land, plinth(city), houses.mesh, streets.mesh, streets.lamps, forest);
+
+  function replaceForest() {
+    group.remove(forest);
+    forest.traverse((object) => {
+      if (!(object instanceof InstancedMesh)) return;
+      object.dispose();
+      object.geometry.dispose();
+      for (const material of [object.material].flat()) material.dispose();
+    });
+    forest = makeForest();
+    group.add(forest);
+  }
 
   return {
     city,
+    land,
+    get houses() { return houses; },
+    setTreeStep(step: number) {
+      treeStep = step;
+      replaceForest();
+    },
     group,
-    forest,
-    setYears: houses.setYears,
+    get forest() { return forest; },
+    setYears(values: Uint16Array) {
+      years = values;
+      houses.setYears(values);
+    },
+    refine() {
+      const previous = houses.mesh;
+      houses = buildings(city, uniforms, shops);
+      if (years) houses.setYears(years);
+      group.remove(previous);
+      previous.geometry.dispose();
+      previous.customDepthMaterial?.dispose();
+      for (const material of [previous.material].flat()) material.dispose();
+      group.add(houses.mesh);
+      replaceForest();
+    },
     /**
     Tints buildings by number and fades the others.
     */
@@ -98,6 +139,14 @@ export function createTown(city: City, { uniforms, lampUniforms, small, anisotro
     Paints the blocks around a spot of the shared map, or lets go of the close-up when the camera is far or elsewhere.
     */
     focus(spot: { x: number; y: number; distance: number } | undefined) {
+      if (spot && spot.distance < 700 && uniforms.uYear.value > present && atlas.benches.length) {
+        if (!seats) {
+          seats = createBenches(city, atlas.benches);
+          group.add(seats.mesh);
+        }
+        seats.mesh.visible = true;
+        seats.show(spot.x, spot.y);
+      } else if (seats) seats.mesh.visible = false;
       const at = soilUniforms.uPatch.value;
       if (!spot || spot.distance > 2200) {
         at.z = 0;
@@ -121,12 +170,16 @@ export function createTown(city: City, { uniforms, lampUniforms, small, anisotro
       }
     },
     dispose() {
+      if (closeup.owner === city) closeup.owner = undefined;
       group.traverse((object) => {
         if (!(object instanceof Mesh)) return;
+        if (object instanceof InstancedMesh) object.dispose();
+        object.customDepthMaterial?.dispose();
         object.geometry.dispose();
         for (const material of [object.material].flat()) material.dispose();
       });
       streets.lamps.geometry.dispose();
+      for (const material of [streets.lamps.material].flat()) material.dispose();
       for (const texture of [gloss, day, dark, pastUniforms.uLand.value]) texture?.dispose();
     },
   };

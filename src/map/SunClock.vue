@@ -1,22 +1,25 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import CityIcon from "./CityIcon.vue";
-import { clock, daylight, localHour } from "./sun";
+import { tr } from "./locale";
+import { clock, daylight } from "./sun";
 
 const { day } = defineProps<{ day: Date }>();
+defineEmits<{ now: [] }>();
 const hour = defineModel<number>({ required: true });
-const { rise, set } = daylight(day);
-const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "Europe/Berlin" }).format(day);
-const dark = computed(() => hour.value < rise || hour.value > set);
-const track = { "--rise": `${(rise / 24) * 100}%`, "--set": `${(set / 24) * 100}%` };
+const light = computed(() => daylight(day));
+const date = computed(() => new Intl.DateTimeFormat(tr("en-GB", "de-DE"), { day: "numeric", month: "long", timeZone: "Europe/Berlin" }).format(day));
+const dark = computed(() => hour.value < light.value.rise || hour.value > light.value.set);
+const track = computed(() => ({ "--rise": `${(light.value.rise / 24) * 100}%`, "--set": `${(light.value.set / 24) * 100}%` }));
 </script>
 
 <template>
-  <div class="clock" role="group" aria-label="Time of day" :style="track">
+  <div class="clock" role="group" :aria-label="tr('Time of day', 'Uhrzeit')" :style="track">
     <CityIcon :name="dark ? 'moon' : 'sun'" />
     <output>{{ clock(hour) }}</output>
-    <input v-model.number="hour" type="range" min="0" max="23.95" step="0.05" aria-label="Time of day" :aria-valuetext="clock(hour)" />
+    <input v-model.number="hour" type="range" min="0" max="23.95" step="0.05" :aria-label="tr('Time of day', 'Uhrzeit')" :aria-valuetext="clock(hour)" />
     <small>{{ date }}</small>
-    <button @click="hour = localHour(new Date())">Now</button>
+    <button @click="$emit('now')">{{ tr("Now", "Jetzt") }}</button>
+    <slot />
   </div>
 </template>

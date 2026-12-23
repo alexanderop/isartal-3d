@@ -112,6 +112,7 @@ export function plinth(city: City) {
 
 export interface Buildings {
   mesh: Mesh;
+  buildingAt: (vertex: number) => number;
   /**
   Tints buildings by number and fades the others by `dim`, from 0 to 1.
   */
@@ -174,6 +175,28 @@ const facade = /* glsl */ `
   float lit = step(0.55, fract(sin(dot(room, vec2(12.9898, 78.233)) + seed * 91.7) * 43758.5453));
   lit = mix(0.45, lit, detail);
 
+  // Only the ground floor gets doors and shopfronts. Use metres from the
+  // wall base so the sidewalk and the threshold meet on sloping terrain.
+  if (height >= 0.0 && height < 3.2 && roof < 0.01 && plain + church < 0.5 && detail > 0.0) {
+    float store = step(3.5, use);
+    float span = dot(vLocal.xz, along) + seed * 5.0;
+    float across = abs(fract(span / 12.0 + 0.5) - 0.5) * 12.0;
+    float aa = max(0.03, blur.x * bay.x * 0.55);
+    float door = (1.0 - smoothstep(0.56 - aa, 0.56 + aa, across)) * (1.0 - smoothstep(2.15 - aa, 2.15 + aa, height));
+    float trim = smoothstep(0.42 - aa, 0.42 + aa, across) + step(2.0, height);
+    vec3 timber = mix(vec3(0.22, 0.09, 0.04), vec3(0.04, 0.13, 0.14), step(0.5, seed));
+    vec3 entrance = mix(timber, vec3(0.065), clamp(trim, 0.0, 1.0));
+    float glass = step(0.96, height) * step(height, 1.86) * step(across, 0.36);
+    float frame = abs(fract(span / 1.6) - 0.5) * 1.6;
+    float displayPane = (1.0 - smoothstep(0.72 - aa, 0.72 + aa, frame)) * smoothstep(0.25, 0.4, height) * (1.0 - smoothstep(2.45, 2.55, height));
+    float fascia = smoothstep(2.5, 2.58, height) * (1.0 - smoothstep(2.97, 3.06, height));
+    vec3 signColor = mix(vec3(0.53, 0.10, 0.045), vec3(0.03, 0.28, 0.25), step(0.5, seed));
+    plaster = mix(plaster, mix(vec3(0.20, 0.21, 0.21), signColor, fascia), store * detail);
+    plaster = mix(plaster, entrance, door * detail);
+    window = mix(window, mix(mix(window, displayPane, store), glass, door), detail);
+    lit = mix(lit, 0.82, store * detail);
+  }
+
   plaster = mix(plaster, vTint.rgb, vTint.a * 0.8);
   cover = mix(cover, vTint.rgb, vTint.a * mix(0.8, 0.65, uNight));
   vec3 wall = mix(plaster, vec3(0.09, 0.12, 0.17), window * 0.72);
@@ -190,7 +213,7 @@ const facade = /* glsl */ `
   glow += vTint.rgb * vTint.a * (0.42 - 0.38 * dot(vTint.rgb, vec3(0.3, 0.6, 0.1)));
 `;
 
-export function buildings(city: City, uniforms: Record<string, IUniform>): Buildings {
+export function buildings(city: City, uniforms: Record<string, IUniform>, shops = new Set<number>()): Buildings {
   const counts = city.section("buildingCounts");
   const origins = city.section("buildingOrigins");
   const corners = city.section("buildingVertices");
@@ -210,6 +233,7 @@ export function buildings(city: City, uniforms: Record<string, IUniform>): Build
   let corner = 0;
   for (let b = 0; b < amount; b++) {
     starts[b] = vertex;
+    const shop = shops.has(b);
     const [x, y, z] = [origins[b], origins[amount + b], origins[2 * amount + b]];
     let low = Infinity;
     for (let i = 0; i < counts[b]; i++) {
@@ -223,6 +247,7 @@ export function buildings(city: City, uniforms: Record<string, IUniform>): Build
       shape.set([low + 2, noise(b)], (vertex + i) * 2);
       anchor.set([x * city.unit, -y * city.unit], (vertex + i) * 2);
       for (let k = 0; k < 4; k++) look[(vertex + i) * 4 + k] = looks[k * amount + b];
+      if (shop) look[(vertex + i) * 4 + 3] = 4;
     }
     let previous = 0;
     for (let i = 0; i < counts[amount + b] * 3; i++) {
@@ -272,8 +297,26 @@ export function buildings(city: City, uniforms: Record<string, IUniform>): Build
       .replace("#include <begin_vertex>", "#include <begin_vertex>\n" + rise);
   };
   mesh.customDepthMaterial = depth;
+  // Raycasting must see the same exaggerated heights as the vertex shader.
+  const attribute = mesh.getVertexAttribute.bind(mesh);
+  mesh.getVertexAttribute = <T extends Parameters<Mesh["getVertexAttribute"]>[2]>(name: string, n: number, target: T): T => {
+    attribute(name, n, target);
+    if (name === "position") target.y = shape[n * 2] + (target.y - shape[n * 2]) * uniforms.uRise.value;
+    return target;
+  };
   return {
     mesh,
+    buildingAt(vertex) {
+      // Vertices of each building occupy one continuous range of this shared mesh.
+      let low = 0;
+      let high = amount;
+      while (high - low > 1) {
+        const middle = (low + high) >> 1;
+        if (starts[middle] <= vertex) low = middle;
+        else high = middle;
+      }
+      return low;
+    },
     setYears(years) {
       for (let building = 0; building < amount; building++) year.fill(years[building], starts[building], starts[building + 1]);
       geometry.attributes.year.needsUpdate = true;

@@ -19,7 +19,7 @@ Sources
 Writes src/data/towns/<key>.bin (gzip, see src/map/city.ts for the reader), <key>.json with the places
 and the town's rectangle in src/data/areas.json. Every town is a file of its own, because its 16-bit
 coordinates reach 6.5 km from the middle. A first run downloads 2 to 5 GB and keeps the tenth that
-matters in .cache. Delete osm-*-<key>.json there to refresh the places.
+matters in .cache. Use uv run tools/places.py to refresh only the places.
 """
 
 import gzip
@@ -34,6 +34,8 @@ import urllib.parse
 import warnings
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from place_ids import assign_ids
 
 import mapbox_earcut as earcut
 import numpy as np
@@ -58,20 +60,15 @@ CHUNK = 256  # metres per tree tile, so an offset fits one byte
 ORIGIN = (684260.0, 5305030.0, 572.5465087890625)
 TOWNS = json.loads((DATA / "towns.json").read_text())
 KEYS = [each["key"] for each in TOWNS]
-if len(sys.argv) != 2 or sys.argv[1] not in KEYS:
-    sys.exit(f"Usage: uv run tools/town.py [{' | '.join(KEYS)}]")
-KEY = sys.argv[1]
-TOWN = TOWNS[KEYS.index(KEY)]
-FIRST = KEY == KEYS[0]
 # Corner of the working grid in UTM. Set once the outline is known.
 X0, Y0, X1, Y1 = 0, 0, 0, 0
 
 to_utm = pyproj.Transformer.from_crs(4326, 25832, always_xy=True).transform
 to_wgs = pyproj.Transformer.from_crs(25832, 4326, always_xy=True).transform
 
-QUERY_PLACES = f"""[out:json][timeout:120];
-area["de:amtlicher_gemeindeschluessel"="{TOWN["ags"]}"]["admin_level"="8"]->.a;
-rel["de:amtlicher_gemeindeschluessel"="{TOWN["ags"]}"]["admin_level"="8"];out geom;
+QUERY_PLACES = """[out:json][timeout:120];
+area["de:amtlicher_gemeindeschluessel"="{ags}"]["admin_level"="8"]->.a;
+rel["de:amtlicher_gemeindeschluessel"="{ags}"]["admin_level"="8"];out geom;
 (nwr(area.a)["amenity"];nwr(area.a)["leisure"];nwr(area.a)["shop"];nwr(area.a)["tourism"];nwr(area.a)["healthcare"];nwr(area.a)["office"="government"];nwr(area.a)["sport"];nwr(area.a)["railway"];nwr(area.a)["historic"];);out geom;"""
 QUERY_MAP = """[out:json][timeout:170][bbox:%s];
 (way["highway"];way["railway"~"rail"];way["waterway"];wr["natural"];wr["landuse"];wr["leisure"~"pitch|park|golf_course|garden|track|swimming_pool"];node["natural"="tree"];way["natural"="tree_row"];node["place"];way["bridge"];);out geom;"""
@@ -106,7 +103,10 @@ def overpass(name, query):
     for attempt in range(12):
         if target.exists():
             try:
-                return json.loads(target.read_text())["elements"]
+                response = json.loads(target.read_text())
+                if "remark" in response:
+                    raise ValueError(f"{name}: incomplete Overpass response: {response['remark']}")
+                return response["elements"]
             except (json.JSONDecodeError, KeyError):
                 # Busy servers answer with an error page.
                 target.unlink()
@@ -189,14 +189,40 @@ def photo(tiles):
     return mosaic
 
 
-def finished(key):
-    """Outline of a town as it was built, in UTM."""
+def read_model(key):
     raw = gzip.decompress((OUT / f"{key}.bin").read_bytes())
     size = struct.unpack("<I", raw[:4])[0]
     head = json.loads(raw[4 : 4 + size])
-    offset, count, _ = head["sections"]["edge"]
-    edge = np.frombuffer(raw, "<i2", count, 4 + size + offset).reshape(3, -1)[:2].T * UNIT
+    def section(name):
+        offset, count, kind = head["sections"][name]
+        return np.frombuffer(raw, "<" + kind, count, 4 + size + offset)
+
+    return head, section
+
+
+def finished(key):
+    """Outline of a town as it was built, in UTM."""
+    head, section = read_model(key)
+    edge = section("edge").reshape(3, -1)[:2].T * head["unit"]
     return shapely.make_valid(Polygon(edge + ORIGIN[:2] + head.get("offset", (0, 0))[:2]))
+
+
+def write_overview():
+    """Tiny outlines in shared map metres. Opening the town picker shouldn't load any 3D models."""
+    shapes = {}
+    for entry in TOWNS:
+        key = entry["key"]
+        if not (OUT / f"{key}.bin").exists():
+            continue
+        shape = max(polygons(finished(key)), key=lambda polygon: polygon.area).simplify(110)
+        edge = [[round(x - ORIGIN[0]), round(y - ORIGIN[1])] for x, y in shape.exterior.coords]
+        districts = json.loads((OUT / f"{key}.json").read_text())["districts"]
+        centre = next(([d["x"], d["y"]] for d in districts if d["name"] == entry["name"]), None)
+        if not centre:
+            point = shape.representative_point()
+            centre = [round(point.x - ORIGIN[0]), round(point.y - ORIGIN[1])]
+        shapes[key] = {"centre": centre, "edge": edge}
+    (DATA / "overview.json").write_text(json.dumps(shapes, separators=(",", ":")) + "\n")
 
 
 def roof_color(image, footprint):
@@ -366,6 +392,8 @@ SPORT = {
 def classify(tags):
     amenity, leisure, shop = tags.get("amenity"), tags.get("leisure"), tags.get("shop")
     sports = tags.get("sport", "").split(";")
+    if tags.get("railway") in ("station", "halt") and tags.get("train") == "yes" and tags.get("name"):
+        return "transport", "Train station"
     if tags.get("highway") == "bus_stop" or tags.get("public_transport") == "platform":
         return ("transport", "Bus stop") if "name" in tags else None
     if tags.get("access") in ("private", "no"):
@@ -416,17 +444,12 @@ def classify(tags):
     return None
 
 
-def slug(text):
-    text = text.lower().translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "é": "e"}))
-    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
-
-
-def website(url):
+def website(url, town_key):
     if not url:
         return None
     url = url if re.match(r"https?://", url) else "https://" + url
     # Mapping slips happen: the museum in Bad Tölz carries the address of the one in Wolfratshausen.
-    if any(key in url.split("/")[2] for key in KEYS if key != KEY and "museum" in url):
+    if any(key in url.split("/")[2] for key in KEYS if key != town_key and "museum" in url):
         return None
     return url if re.fullmatch(r"https?://[^\s\"'<>;]+", url) else None
 
@@ -434,7 +457,7 @@ def website(url):
 STOP_PREFIX = rf"^({'|'.join([*(each['name'] for each in TOWNS), 'Gelting'])}), "
 
 
-def read_places(elements, town, streets, buildings, ground_at, centre):
+def read_places(elements, town, streets, buildings, ground_at, town_key):
     footprints = shapely.STRtree([b["footprint"] for b in buildings])
     names = [s["name"] for s in streets]
     street_tree = shapely.STRtree([s["line"] for s in streets])
@@ -456,7 +479,7 @@ def read_places(elements, town, streets, buildings, ground_at, centre):
             continue
         category, label = kind
         building = None
-        if category not in ("play",) and label not in ("EV charging", "Outdoor gym", "Bus stop") and tags.get("leisure") not in ("pitch", "track"):
+        if category not in ("play",) and label not in ("EV charging", "Outdoor gym", "Bus stop", "Train station") and tags.get("leisure") not in ("pitch", "track"):
             near = footprints.query_nearest(point, max_distance=12)
             if area is not None and not len(near):
                 inside = footprints.query(area, predicate="intersects")
@@ -480,12 +503,24 @@ def read_places(elements, town, streets, buildings, ground_at, centre):
             "near": None if address else names[nearest[0]],
             "hours": tags.get("opening_hours"),
             "phone": tags.get("phone") or tags.get("contact:phone"),
-            "website": website(tags.get("website") or tags.get("contact:website")),
+            "website": website(tags.get("website") or tags.get("contact:website"), town_key),
             "lat": round(lat, 5),
             "lon": round(lon, 5),
             "osm": f"{element['type']}/{element['id']}",
         }
-        twin = next((p for p in found if (p["name"], p["category"]) == (place["name"], category) and math.dist((p["x"], p["y"]), (place["x"], place["y"])) < (120 if "name" in tags else 45)), None)
+        # Keep each physical court so the atlas can count it, even if its neighbour is only metres away.
+        if not tags.get("name"):
+            place["unnamed"] = True
+            if tags.get("leisure") in ("pitch", "sports_centre") and category == "sport":
+                place["court"] = tags["leisure"] == "pitch"
+                found.append(place)
+                continue
+        twin = next((
+            p for p in found
+            if (p["name"], p["category"], p.get("unnamed")) == (place["name"], category, place.get("unnamed"))
+            and (p["kind"] == "Train station") == (label == "Train station")
+            and math.dist((p["x"], p["y"]), (place["x"], place["y"])) < (120 if "name" in tags else 45)
+        ), None)
         if twin:
             for key, value in place.items():
                 if twin[key] is None:
@@ -493,17 +528,37 @@ def read_places(elements, town, streets, buildings, ground_at, centre):
             continue
         found.append(place)
     found.sort(key=lambda p: (p["category"], p["name"].lower(), p["osm"]))
-    used = set()
-    for place in found:
-        base = slug(place["name"] if place["name"] != place["kind"] else f"{place['kind']} {place['near'] or place['address']}")
-        # Links to places in Geretsried came first and stay short.
-        base = base if FIRST else f"{KEY}-{base}"
-        identifier, n = base, 2
-        while identifier in used:
-            identifier, n = f"{base}-{n}", n + 1
-        used.add(identifier)
-        place["id"] = identifier
-    return [{"id": p.pop("id"), **{k: v for k, v in p.items() if v is not None}} for p in found]
+    return [{k: v for k, v in p.items() if v is not None} for p in found]
+
+
+def places_date(path):
+    return json.loads(path.read_text())["osm3s"]["timestamp_osm_base"][:10]
+
+
+def benches(elements):
+    """Bench seats in the shared map's metres, with compass bearing if surveyed."""
+    compass = {"north": 0, "east": 90, "south": 180, "west": 270}
+    seats = []
+    for element in elements:
+        tags = element.get("tags", {})
+        if element["type"] != "node" or tags.get("amenity") != "bench" or tags.get("indoor") == "yes":
+            continue
+        x, y = to_utm(element["lon"], element["lat"])
+        direction = tags.get("direction", "")
+        angle = int(direction) % 360 if direction.isdecimal() else compass.get(direction)
+        seats.append([round(x - ORIGIN[0], 1), round(y - ORIGIN[1], 1), angle])
+    return seats
+
+
+def atlas_json(key, atlas, found, updated):
+    prefix = "" if key == KEYS[0] else f"{key}-"
+    places, retired = assign_ids(found, atlas, prefix)
+    result = {**atlas, "placesUpdated": updated, "places": places}
+    if retired:
+        result["retired"] = retired
+    else:
+        result.pop("retired", None)
+    return json.dumps(result, ensure_ascii=False, indent=1) + "\n"
 
 
 # --- map layers ------------------------------------------------------------
@@ -642,11 +697,25 @@ def rasterize(geometry, shape):
     return mask
 
 
-def main():
+def terrain_height(grid, left, bottom, base, step):
+    def ground_at(x, y):
+        """Height of the rendered mesh, matching heightAt in city.ts."""
+        u, v = (x - left) / step, (y - bottom) / step
+        i, j = int(u), int(v)
+        s, t = u - i, v - j
+        a, b, c, d = (float(grid[r, q]) for r, q in ((j, i), (j, i + 1), (j + 1, i), (j + 1, i + 1)))
+        return base + 0.1 * (a + s * (b - a) + t * (c - a) if s + t <= 1 else d + (1 - s) * (c - d) + (1 - t) * (b - d))
+
+    return ground_at
+
+
+def main(KEY):
+    TOWN = TOWNS[KEYS.index(KEY)]
+    FIRST = KEY == KEYS[0]
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     global X0, Y0, X1, Y1
-    place_elements = overpass(f"osm-places-{KEY}.json", QUERY_PLACES)
+    place_elements = overpass(f"osm-places-{KEY}.json", QUERY_PLACES.format(ags=TOWN["ags"]))
     town = next(polygon(e) for e in place_elements if e["type"] == "relation" and e["tags"].get("admin_level") == "8")
     parts = [town.buffer(TOWN.get("margin", 120))]
     for extra in TOWN.get("extra", []):
@@ -684,13 +753,7 @@ def main():
         sys.exit(f"Geretsried has moved. Set ORIGIN to {centre} and rebuild every town.")
     grid = np.round((grid - base) / 0.1).astype(np.uint16)
 
-    def ground_at(x, y):
-        """Height of the rendered mesh, matching heightAt in city.ts."""
-        u, v = (x - left) / STEP, (y - bottom) / STEP
-        i, j = int(u), int(v)
-        s, t = u - i, v - j
-        a, b, c, d = (float(grid[r, q]) for r, q in ((j, i), (j, i + 1), (j + 1, i), (j + 1, i + 1)))
-        return base + 0.1 * (a + s * (b - a) + t * (c - a) if s + t <= 1 else d + (1 - s) * (c - d) + (1 - t) * (b - d))
+    ground_at = terrain_height(grid, left, bottom, base, STEP)
 
     # Terrain cells: whole ones come from the grid, cut ones ship as triangles.
     shapely.prepare(outline)
@@ -784,7 +847,7 @@ def main():
                 area_rings.append((index, int(number > 0), len(coords.coords) - 1))
                 area_points.extend((x - centre[0], y - centre[1]) for x, y in list(coords.coords)[:-1])
 
-    places = read_places(place_elements, town, streets, buildings, ground_at, centre)
+    places = read_places(place_elements, town, streets, buildings, ground_at, KEY)
     print(len(places), "places")
     districts = []
     for element in map_elements:
@@ -836,13 +899,23 @@ def main():
     head += b" " * (-len(head) % 4)
     packed = gzip.compress(struct.pack("<I", len(head)) + head + body, 9, mtime=0)
     (OUT / f"{KEY}.bin").write_bytes(packed)
-    (OUT / f"{KEY}.json").write_text(json.dumps({"districts": districts, "places": places}, ensure_ascii=False, indent=1) + "\n")
+    if FIRST:
+        from startup import split
+        split(OUT / f"{KEY}.bin")
+    path = OUT / f"{KEY}.json"
+    atlas = json.loads(path.read_text()) if path.exists() else {}
+    atlas["districts"] = districts
+    atlas["benches"] = benches(place_elements)
+    path.write_text(atlas_json(KEY, atlas, places, places_date(CACHE / f"osm-places-{KEY}.json")))
     areas_file = DATA / "areas.json"
     areas = json.loads(areas_file.read_text()) if areas_file.exists() else {}
     areas[KEY] = [round(v) for v in np.subtract(outline.bounds, (ORIGIN[0], ORIGIN[1]) * 2)]
     areas_file.write_text(json.dumps({key: areas[key] for key in KEYS if key in areas}, indent=2) + "\n")
+    write_overview()
     print(f"{KEY}.bin {len(packed) / 1024:.0f} KiB")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) != 2 or sys.argv[1] not in KEYS:
+        sys.exit(f"Usage: uv run tools/town.py [{' | '.join(KEYS)}]")
+    main(sys.argv[1])

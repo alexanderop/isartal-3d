@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # The timetable workflow starts this, because its own push does not.
+  # Scheduled data workflows start this because their own pushes do not.
   workflow_dispatch:
 
 permissions: {}
@@ -31,6 +31,7 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
+      - run: python3 tools/test_place_ids.py
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test

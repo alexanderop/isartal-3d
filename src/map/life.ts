@@ -12,8 +12,9 @@ import {
   Vector3,
   type IUniform,
 } from "three";
-import { isExpress, type Bus } from "./buses";
+import { carriage, isExpress, type Bus } from "./buses";
 import type { City } from "./city";
+import type { Bench } from "./places";
 import type { World } from "./world";
 
 interface Part {
@@ -51,6 +52,50 @@ function assemble(parts: Part[], shade: [width: number, depth: number]) {
   return geometry;
 }
 
+/** One draw call for every bench in the close-up, with wooden slats and iron legs. */
+export function createBenches(city: City, seats: Bench[]) {
+  const shape = assemble([
+    ...[-0.18, 0, 0.18].map((z): Part => ({ size: [1.85, 0.07, 0.15], at: [0, 0.46, z], color: "#b87640" })),
+    ...[0.66, 0.85].map((y): Part => ({ size: [1.85, 0.16, 0.06], at: [0, y, -0.22], color: "#a16037" })),
+    ...[-0.68, 0.68].flatMap((x): Part[] => [
+      { size: [0.09, 0.65, 0.38], at: [x, 0.1, 0], color: "#34383c" },
+      { size: [0.06, 0.6, 0.06], at: [x, 0.59, -0.27], color: "#34383c" },
+    ]),
+  ], [1.95, 0.86]);
+  const mesh = new InstancedMesh(shape, new MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), seats.length);
+  mesh.receiveShadow = true;
+  mesh.frustumCulled = false;
+  const matrix = new Matrix4();
+  const [left, north] = city.offset;
+  let previousX = Infinity;
+  let previousY = Infinity;
+  function show(x: number, y: number) {
+    if (Math.hypot(previousX - x, previousY - y) < 120) return;
+    previousX = x;
+    previousY = y;
+    mesh.count = 0;
+    for (const [east, northing, bearing] of seats) {
+      if (Math.hypot(east - x, northing - y) > 800) continue;
+      const [u, v] = [east - left, northing - north];
+      // OSM bearings run clockwise from north. Without one, align the seat to the nearest named street.
+      let angle = Math.PI - (bearing ?? 0) * Math.PI / 180;
+      if (bearing === null) {
+        let nearest = Infinity;
+        for (const [, sx, sy, dx, dy] of city.streets) {
+          const distance = (sx - u) ** 2 + (sy - v) ** 2;
+          if (distance >= nearest) continue;
+          nearest = distance;
+          angle = Math.atan2(dy, dx);
+        }
+      }
+      matrix.makeRotationY(angle).setPosition(u, city.heightAt(u, v), -v);
+      mesh.setMatrixAt(mesh.count++, matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+  return { mesh, show };
+}
+
 const glass = { color: "#141c26", extra: 1 };
 const busShape = () =>
   assemble(
@@ -68,6 +113,21 @@ const busShape = () =>
       { size: [1, 1, 2.56], at: [-3.2, 0.5, 0], color: "#15171b" },
     ],
     [14, 4.4],
+  );
+const coachShape = () =>
+  assemble(
+    [
+      { size: [19, 3.2, 2.9], at: [0, 2.2, 0], color: "#ffffff" },
+      { size: [18, 0.3, 2.7], at: [0, 3.95, 0], color: "#bac2d0" },
+      { size: [18.4, 1.1, 2.96], at: [0, 2.5, 0], ...glass },
+      { size: [19.1, 1.35, 2.5], at: [0, 2.5, 0], ...glass },
+      ...[-7, 7].flatMap((x): Part[] => [
+        { size: [2, 2.7, 3], at: [x, 2, 0], color: "#dddfe2" },
+        { size: [1.6, 1, 3.05], at: [x, 2.5, 0], ...glass },
+        { size: [2.4, 0.7, 2.6], at: [x, 0.4, 0], color: "#15171b" },
+      ]),
+    ],
+    [21, 4.5],
   );
 const personShape = () =>
   assemble(
@@ -106,7 +166,7 @@ interface Walk {
   side: number;
 }
 /**
-Every walkable street and path, once per hundred metres and more often close to places people go.
+A short residential street is usually quiet. Even a shopping street has only a few walkers per block.
 */
 function findWalks(city: City, spots: { x: number; y: number }[]) {
   const [lines, points] = [city.section("roads"), city.section("roadPoints")];
@@ -126,7 +186,7 @@ function findWalks(city: City, spots: { x: number; y: number }[]) {
     if (kind === 0 || kind === 5 || length < 25) continue;
     const [x, y] = path[path.length >> 1];
     const popular = spots.filter((spot) => Math.abs(spot.x - x) < 130 && Math.abs(spot.y - y) < 130).length;
-    const amount = (length / 100) * (0.5 + Math.min(16, popular) * 1.1);
+    const amount = (length / 100) * (0.2 + Math.min(12, popular) * 0.18);
     for (let k = 0; k < amount - random(n); k++) {
       const side = kind === 4 ? (random(n + k) - 0.5) * half : (random(n + k) > 0.5 ? 1 : -1) * (half + 0.7);
       walks.push({ points: path, side });
@@ -155,6 +215,7 @@ export function createLife(world: World, crowd: number, night: IUniform<number>)
     paint("", "", "totalEmissiveRadiance += uNight * (step(0.5, vExtra) * step(vExtra, 1.5) * vec3(1.0, 0.8, 0.5) * 0.9 + step(1.5, vExtra) * diffuseColor.rgb * 2.5);"),
     40,
   );
+  const coaches = new InstancedMesh(coachShape(), buses.material, 24);
   const people = new InstancedMesh(
     personShape(),
     paint(
@@ -168,13 +229,13 @@ export function createLife(world: World, crowd: number, night: IUniform<number>)
   const stride = new Float32Array(crowd);
   people.geometry.setAttribute("stride", new InstancedBufferAttribute(stride, 1));
   const group = new Group();
-  for (const mesh of [buses, people]) {
+  for (const mesh of [buses, coaches, people]) {
     mesh.frustumCulled = false;
     mesh.receiveShadow = true;
     mesh.count = 0;
     group.add(mesh);
   }
-  const walks: Walk[] = [];
+  const walks = new Map<City, Walk[]>();
   const [matrix, size, color] = [new Matrix4(), new Vector3(), new Color()];
   const put = (mesh: InstancedMesh, slot: number, x: number, y: number, lift: number, angle: number, scale: number) => {
     matrix.makeRotationY(angle).scale(size.setScalar(scale)).setPosition(x, world.heightAt(x, y) + lift, -y);
@@ -201,26 +262,47 @@ export function createLife(world: World, crowd: number, night: IUniform<number>)
     Lets people walk the streets of another town.
     */
     settle(city: City, spots: { x: number; y: number }[]) {
-      walks.push(...findWalks(city, spots));
+      walks.set(city, findWalks(city, spots));
+    },
+    remove(city: City) {
+      walks.delete(city);
     },
     drive(list: Bus[], distance: number) {
       // From afar a bus is a speck, so it grows like the houses do.
       const scale = Math.min(4.5, Math.max(1, distance / 650));
-      buses.count = Math.min(40, list.length);
-      for (const [slot, bus] of list.slice(0, 40).entries()) {
-        put(buses, slot, bus.x, bus.y, 0.5, bus.angle, scale);
-        buses.setColorAt(slot, color.set(isExpress(bus.trip.line) ? "#e8871e" : "#2b7f9c"));
+      buses.count = coaches.count = 0;
+      for (const bus of list) {
+        if (bus.trip.rail) {
+          // Follow the track separately for each car, including around bends.
+          const path = bus.trip.path;
+          const middle = Math.max(20, Math.min(path.length[path.length.length - 1] - 20, bus.metres));
+          for (const offset of [-20, 0, 20]) {
+            if (coaches.count >= coaches.instanceMatrix.count) break;
+            const car = carriage(path, middle + offset);
+            put(coaches, coaches.count, car.x, car.y, 0.4, car.angle, 1);
+            coaches.setColorAt(coaches.count++, color.set(bus.trip.line.startsWith("S") ? "#ee393c" : "#488bcb"));
+          }
+        } else if (buses.count < buses.instanceMatrix.count) {
+          put(buses, buses.count, bus.x, bus.y, 0.5, bus.angle, scale);
+          buses.setColorAt(buses.count++, color.set(isExpress(bus.trip.line) ? "#e8871e" : "#2b7f9c"));
+        }
       }
-      buses.instanceMatrix.needsUpdate = true;
-      if (buses.instanceColor) buses.instanceColor.needsUpdate = true;
+      for (const mesh of [buses, coaches]) {
+        mesh.instanceMatrix.needsUpdate = true;
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      }
     },
-    walk(at: { x: number; y: number; distance: number }, hour: number, seconds: number) {
+    walk(at: { x: number; y: number; distance: number }, hour: number, seconds: number, enabled: boolean) {
+      if (!enabled) {
+        people.count = 0;
+        return 0;
+      }
       uTime.value = seconds % 1000;
       const [reach, share] = [Math.min(620, 160 + at.distance * 0.75), activity(hour)];
-      const scale = Math.min(2.2, Math.max(1.15, at.distance / 210));
+      const scale = Math.min(1.45, Math.max(1, at.distance / 300));
       let slot = 0;
       if (at.distance < 1300) {
-        for (const [n, walk] of walks.entries()) {
+        for (const paths of walks.values()) for (const [n, walk] of paths.entries()) {
           if (slot === crowd) break;
           const [x, y, metres] = walk.points[walk.points.length >> 1];
           if (random(n * 7) > share || Math.hypot(x - at.x, y - at.y) > reach + metres) continue;
@@ -239,6 +321,7 @@ export function createLife(world: World, crowd: number, night: IUniform<number>)
     },
     dispose() {
       buses.dispose();
+      coaches.dispose();
       people.dispose();
     },
   };

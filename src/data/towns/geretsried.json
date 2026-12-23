@@ -92,7 +92,8 @@
    "hours": "24/7",
    "lat": 47.89272,
    "lon": 11.42617,
-   "osm": "node/5823268841"
+   "osm": "node/5823268841",
+   "unnamed": true
   },
   {
    "id": "atm-steiner-ring",
@@ -105,7 +106,8 @@
    "near": "Steiner Ring",
    "lat": 47.84805,
    "lon": 11.47425,
-   "osm": "node/7126133881"
+   "osm": "node/7126133881",
+   "unnamed": true
   },
   {
    "id": "aussegnungshalle",
@@ -547,7 +549,8 @@
    "hours": "Mo-Fr 07:30-12:30; Tu 14:00-16:00; Th 14:00-18:00",
    "lat": 47.87443,
    "lon": 11.46496,
-   "osm": "node/5914418341"
+   "osm": "node/5914418341",
+   "unnamed": true
   },
   {
    "id": "public-toilet-wolfratshauser-strasse",
@@ -561,7 +564,8 @@
    "near": "Wolfratshauser Straße",
    "lat": 47.89356,
    "lon": 11.42218,
-   "osm": "way/680537484"
+   "osm": "way/680537484",
+   "unnamed": true
   },
   {
    "id": "quartierstreff-wir-sind-stein",
@@ -859,7 +863,8 @@
    "near": "Johann-Sebastian-Bach-Straße",
    "lat": 47.86185,
    "lon": 11.47456,
-   "osm": "way/497511384"
+   "osm": "way/497511384",
+   "unnamed": true
   },
   {
    "id": "outdoor-gym-johann-sebastian-bach-strasse-2",
@@ -872,7 +877,8 @@
    "near": "Johann-Sebastian-Bach-Straße",
    "lat": 47.86252,
    "lon": 11.47583,
-   "osm": "way/574767212"
+   "osm": "way/574767212",
+   "unnamed": true
   },
   {
    "id": "outdoor-gym-ahornweg",
@@ -885,7 +891,8 @@
    "near": "Ahornweg",
    "lat": 47.86525,
    "lon": 11.4728,
-   "osm": "way/574767217"
+   "osm": "way/574767217",
+   "unnamed": true
   },
   {
    "id": "selbstverteidigungsschule-pt-kubis",
@@ -2199,7 +2206,7 @@
    "top": 46.6,
    "building": 3706,
    "near": "Neuer Platz",
-   "hours": "Mo 10:00-12:00  16:00-18:00  Do 10:00-12:00 und nach Vereinbarung",
+   "hours": "Mo 10:00-12:00, 16:00-18:00, Th 10:00-12:00, \"Nach Vereinbarung\"",
    "lat": 47.85783,
    "lon": 11.47912,
    "osm": "node/12427142628"
@@ -2574,7 +2581,7 @@
    "top": 42.6,
    "building": 3810,
    "near": "Haydnweg",
-   "hours": "Mo, Di, Do, Fr 10:00 - 12:00   Mo-Fr 16:00 - 18:00  Mi 16:00 - 19:00   Sa 11:00 - 12:00",
+   "hours": "Mo,Tu,Th,Fr 10:00-12:00, Mo-Fr 16:00-18:00, We 16:00-19:00, Sa 11:00-12:00",
    "lat": 47.85585,
    "lon": 11.48024,
    "osm": "node/12430682960"
@@ -2681,7 +2688,8 @@
    "near": "Isardamm",
    "lat": 47.8883,
    "lon": 11.46899,
-   "osm": "node/6253792193"
+   "osm": "node/6253792193",
+   "unnamed": true
   },
   {
    "id": "playground-amselweg",
@@ -2694,7 +2702,8 @@
    "near": "Amselweg",
    "lat": 47.87605,
    "lon": 11.46683,
-   "osm": "way/1194996431"
+   "osm": "way/1194996431",
+   "unnamed": true
   },
   {
    "id": "playground-johann-sebastian-bach-strasse",
@@ -2707,7 +2716,8 @@
    "near": "Johann-Sebastian-Bach-Straße",
    "lat": 47.85868,
    "lon": 11.47451,
-   "osm": "way/122032725"
+   "osm": "way/122032725",
+   "unnamed": true
   },
   {
    "id": "playground-johannisplatz",
@@ -2720,7 +2730,8 @@
    "near": "Johannisplatz",
    "lat": 47.87833,
    "lon": 11.4727,
-   "osm": "way/1271723887"
+   "osm": "way/1271723887",
+   "unnamed": true
   },
   {
    "id": "playground-johannisplatz-2",
@@ -2733,7 +2744,8 @@
    "near": "Johannisplatz",
    "lat": 47.87833,
    "lon": 11.47367,
-   "osm": "way/1271723888"
+   "osm": "way/1271723888",
+   "unnamed": true
   },
   {
    "id": "playground-breslauer-weg",
@@ -2746,7 +2758,8 @@
    "near": "Breslauer Weg",
    "lat": 47.85896,
    "lon": 11.48769,
-   "osm": "way/1271723892"
+   "osm": "way/1271723892",
+   "unnamed": true
   },
   {
    "id": "playground-kirchplatz",
@@ -2759,7 +2772,8 @@
    "near": "Kirchplatz",
    "lat": 47.88035,
    "lon": 11.46126,
-   "osm": "way/1486499368"
+   "osm": "way/1486499368",
+   "unnamed": true
   },
   {
    "id": "playground-tegernseeweg",
@@ -2772,7 +2786,8 @@
    "near": "Tegernseeweg",
    "lat": 47.84698,
    "lon": 11.47406,
-   "osm": "way/169270686"
+   "osm": "way/169270686",
+   "unnamed": true
   },
   {
    "id": "playground-osterseeweg",
@@ -2785,7 +2800,8 @@
    "near": "Osterseeweg",
    "lat": 47.84665,
    "lon": 11.47683,
-   "osm": "way/169271318"
+   "osm": "way/169271318",
+   "unnamed": true
   },
   {
    "id": "playground-isardamm-2",
@@ -2798,7 +2814,8 @@
    "near": "Isardamm",
    "lat": 47.88421,
    "lon": 11.47492,
-   "osm": "way/177622024"
+   "osm": "way/177622024",
+   "unnamed": true
   },
   {
    "id": "playground-adalbert-stifter-strasse",
@@ -2811,7 +2828,8 @@
    "near": "Adalbert-Stifter-Straße",
    "lat": 47.86742,
    "lon": 11.47541,
-   "osm": "way/496090149"
+   "osm": "way/496090149",
+   "unnamed": true
   },
   {
    "id": "playground-steiner-ring",
@@ -2824,7 +2842,8 @@
    "near": "Steiner Ring",
    "lat": 47.84468,
    "lon": 11.47729,
-   "osm": "way/539811711"
+   "osm": "way/539811711",
+   "unnamed": true
   },
   {
    "id": "playground-steiner-ring-2",
@@ -2837,7 +2856,8 @@
    "near": "Steiner Ring",
    "lat": 47.84432,
    "lon": 11.47861,
-   "osm": "way/539819955"
+   "osm": "way/539819955",
+   "unnamed": true
   },
   {
    "id": "playground-steiner-ring-3",
@@ -2850,7 +2870,8 @@
    "near": "Steiner Ring",
    "lat": 47.84535,
    "lon": 11.47792,
-   "osm": "way/539824773"
+   "osm": "way/539824773",
+   "unnamed": true
   },
   {
    "id": "playground-kirchplatz-2",
@@ -2863,7 +2884,8 @@
    "near": "Kirchplatz",
    "lat": 47.87971,
    "lon": 11.46107,
-   "osm": "way/540027380"
+   "osm": "way/540027380",
+   "unnamed": true
   },
   {
    "id": "playground-rosenweg",
@@ -2876,7 +2898,8 @@
    "near": "Rosenweg",
    "lat": 47.88415,
    "lon": 11.47264,
-   "osm": "way/758742552"
+   "osm": "way/758742552",
+   "unnamed": true
   },
   {
    "id": "playground-lieferantenzufahrt-fueger-fachhandel",
@@ -2889,7 +2912,8 @@
    "near": "Lieferantenzufahrt Füger Fachhandel",
    "lat": 47.87939,
    "lon": 11.46192,
-   "osm": "way/803229236"
+   "osm": "way/803229236",
+   "unnamed": true
   },
   {
    "id": "playground-graslitzer-strasse",
@@ -2902,7 +2926,8 @@
    "near": "Graslitzer Straße",
    "lat": 47.87434,
    "lon": 11.46416,
-   "osm": "way/833472869"
+   "osm": "way/833472869",
+   "unnamed": true
   },
   {
    "id": "blechkiste",
@@ -3531,7 +3556,7 @@
    "top": 46.6,
    "building": 3707,
    "near": "Neuer Platz",
-   "hours": "Tu-Fr 09:00-18:00  Do 9:00-18:00  Sa 9:00-12:00",
+   "hours": "Tu-Fr 09:00-18:00, Th 09:00-18:00, Sa 09:00-12:00",
    "lat": 47.85796,
    "lon": 11.47918,
    "osm": "node/12427142627"
@@ -4916,7 +4941,9 @@
    "near": "Buchberger Straße",
    "lat": 47.8942,
    "lon": 11.43089,
-   "osm": "way/1052125739"
+   "osm": "way/1052125739",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "athletics-track-adalbert-stifter-strasse",
@@ -4929,7 +4956,8 @@
    "near": "Adalbert-Stifter-Straße",
    "lat": 47.86891,
    "lon": 11.47422,
-   "osm": "way/1236727141"
+   "osm": "way/1236727141",
+   "unnamed": true
   },
   {
    "id": "athletics-track-adalbert-stifter-strasse-2",
@@ -4942,7 +4970,8 @@
    "near": "Adalbert-Stifter-Straße",
    "lat": 47.86941,
    "lon": 11.47382,
-   "osm": "way/1236727142"
+   "osm": "way/1236727142",
+   "unnamed": true
   },
   {
    "id": "athletics-track-kuennekeweg",
@@ -4955,7 +4984,9 @@
    "near": "Künnekeweg",
    "lat": 47.85763,
    "lon": 11.48076,
-   "osm": "way/127872174"
+   "osm": "way/127872174",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "basketball-court-richard-wagner-strasse",
@@ -4968,7 +4999,9 @@
    "near": "Richard-Wagner-Straße",
    "lat": 47.85724,
    "lon": 11.48105,
-   "osm": "way/127872172"
+   "osm": "way/127872172",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "basketball-court-adalbert-stifter-strasse",
@@ -4981,7 +5014,9 @@
    "near": "Adalbert-Stifter-Straße",
    "lat": 47.86894,
    "lon": 11.47497,
-   "osm": "way/256175401"
+   "osm": "way/256175401",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "basketball-court-robert-schumann-weg",
@@ -4994,7 +5029,9 @@
    "near": "Robert-Schumann-Weg",
    "lat": 47.85815,
    "lon": 11.47394,
-   "osm": "way/258498599"
+   "osm": "way/258498599",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "basketball-court-jeschkenstrasse",
@@ -5007,7 +5044,9 @@
    "near": "Jeschkenstraße",
    "lat": 47.85287,
    "lon": 11.48359,
-   "osm": "way/574767207"
+   "osm": "way/574767207",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "beach-volleyball-jahnstrasse",
@@ -5020,7 +5059,9 @@
    "near": "Jahnstraße",
    "lat": 47.86955,
    "lon": 11.47596,
-   "osm": "way/1236727143"
+   "osm": "way/1236727143",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "bogensportclub-geretsried",
@@ -5073,7 +5114,9 @@
    "near": "Hirschenweg",
    "lat": 47.86837,
    "lon": 11.47573,
-   "osm": "way/121438344"
+   "osm": "way/121438344",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-wiesensteig",
@@ -5086,7 +5129,9 @@
    "near": "Wiesensteig",
    "lat": 47.85856,
    "lon": 11.47325,
-   "osm": "way/122032701"
+   "osm": "way/122032701",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-jahnstrasse",
@@ -5099,7 +5144,9 @@
    "near": "Jahnstraße",
    "lat": 47.86935,
    "lon": 11.47575,
-   "osm": "way/1236727144"
+   "osm": "way/1236727144",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-isardamm",
@@ -5112,7 +5159,9 @@
    "near": "Isardamm",
    "lat": 47.88445,
    "lon": 11.47477,
-   "osm": "way/177621774"
+   "osm": "way/177621774",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-karl-lederer-platz",
@@ -5125,7 +5174,9 @@
    "near": "Karl-Lederer-Platz",
    "lat": 47.87309,
    "lon": 11.46506,
-   "osm": "way/188048969"
+   "osm": "way/188048969",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-karl-lederer-platz-2",
@@ -5138,7 +5189,9 @@
    "near": "Karl-Lederer-Platz",
    "lat": 47.87263,
    "lon": 11.46544,
-   "osm": "way/188048970"
+   "osm": "way/188048970",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-am-forst",
@@ -5151,7 +5204,9 @@
    "near": "Am Forst",
    "lat": 47.87374,
    "lon": 11.46183,
-   "osm": "way/188048971"
+   "osm": "way/188048971",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-robert-schumann-weg",
@@ -5164,7 +5219,9 @@
    "near": "Robert-Schumann-Weg",
    "lat": 47.85797,
    "lon": 11.47287,
-   "osm": "way/258498598"
+   "osm": "way/258498598",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-am-forst-2",
@@ -5177,7 +5234,9 @@
    "near": "Am Forst",
    "lat": 47.8743,
    "lon": 11.46163,
-   "osm": "way/285710830"
+   "osm": "way/285710830",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-steiner-ring",
@@ -5190,7 +5249,9 @@
    "near": "Steiner Ring",
    "lat": 47.84568,
    "lon": 11.47596,
-   "osm": "way/287938508"
+   "osm": "way/287938508",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-adalbert-stifter-strasse",
@@ -5203,7 +5264,9 @@
    "near": "Adalbert-Stifter-Straße",
    "lat": 47.86914,
    "lon": 11.47109,
-   "osm": "way/496087546"
+   "osm": "way/496087546",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-buchberger-strasse",
@@ -5216,7 +5279,9 @@
    "near": "Buchberger Straße",
    "lat": 47.89248,
    "lon": 11.42861,
-   "osm": "way/55015304"
+   "osm": "way/55015304",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "football-pitch-jahnstrasse-2",
@@ -5229,7 +5294,9 @@
    "near": "Jahnstraße",
    "lat": 47.86946,
    "lon": 11.47456,
-   "osm": "way/92736529"
+   "osm": "way/92736529",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "horse-riding-herrnhauser-strasse",
@@ -5242,7 +5309,24 @@
    "near": "Herrnhauser Straße",
    "lat": 47.88617,
    "lon": 11.42802,
-   "osm": "way/1172716362"
+   "osm": "way/1172716362",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "horse-riding-herrnhauser-strasse-2",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": -2790.0,
+   "y": 1471.1,
+   "top": 17.8,
+   "near": "Herrnhauser Straße",
+   "lat": 47.88617,
+   "lon": 11.42746,
+   "osm": "way/1545086018",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "horse-riding-buchberg",
@@ -5255,7 +5339,24 @@
    "near": "Buchberg",
    "lat": 47.89301,
    "lon": 11.4495,
-   "osm": "way/541335466"
+   "osm": "way/541335466",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "horse-riding-buchberg-4",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": -1162.7,
+   "y": 2258.2,
+   "top": 17.8,
+   "near": "Buchberg",
+   "lat": 47.89278,
+   "lon": 11.44954,
+   "osm": "way/541335467",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "horse-riding-buchberg-2",
@@ -5268,7 +5369,9 @@
    "near": "Buchberg",
    "lat": 47.89071,
    "lon": 11.44574,
-   "osm": "way/541339302"
+   "osm": "way/541339302",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "horse-riding-buchberg-3",
@@ -5281,7 +5384,9 @@
    "near": "Buchberg",
    "lat": 47.89026,
    "lon": 11.44557,
-   "osm": "way/541339303"
+   "osm": "way/541339303",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "horse-riding-am-forst",
@@ -5294,7 +5399,9 @@
    "near": "Am Forst",
    "lat": 47.87787,
    "lon": 11.46008,
-   "osm": "way/669545299"
+   "osm": "way/669545299",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "horse-riding-leitenstrasse",
@@ -5307,7 +5414,9 @@
    "near": "Leitenstraße",
    "lat": 47.88855,
    "lon": 11.443,
-   "osm": "way/905844194"
+   "osm": "way/905844194",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "isarau-stadion",
@@ -5435,7 +5544,9 @@
    "near": "Jahnstraße",
    "lat": 47.86959,
    "lon": 11.47557,
-   "osm": "way/121439132"
+   "osm": "way/121439132",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "sports-ground-hirschenweg",
@@ -5448,7 +5559,9 @@
    "near": "Hirschenweg",
    "lat": 47.86853,
    "lon": 11.47631,
-   "osm": "way/288011939"
+   "osm": "way/288011939",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "table-tennis-banater-strasse",
@@ -5461,7 +5574,9 @@
    "near": "Banater Straße",
    "lat": 47.88163,
    "lon": 11.46336,
-   "osm": "node/13306464058"
+   "osm": "node/13306464058",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "tennis-court-grundstrasse",
@@ -5475,7 +5590,25 @@
    "near": "Grundstraße",
    "lat": 47.84845,
    "lon": 11.49922,
-   "osm": "way/188632620"
+   "osm": "way/188632620",
+   "unnamed": true,
+   "court": false
+  },
+  {
+   "id": "tennis-court-stollenwiese-2",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": 2729.6,
+   "y": -2518.1,
+   "top": 51.0,
+   "building": 10643,
+   "near": "Stollenwiese",
+   "lat": 47.84873,
+   "lon": 11.49949,
+   "osm": "way/188632640",
+   "unnamed": true,
+   "court": false
   },
   {
    "id": "tennis-court-leitenstrasse",
@@ -5488,7 +5621,9 @@
    "near": "Leitenstraße",
    "lat": 47.8915,
    "lon": 11.43176,
-   "osm": "way/191174811"
+   "osm": "way/191174811",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "tennis-court-leitenstrasse-2",
@@ -5501,7 +5636,24 @@
    "near": "Leitenstraße",
    "lat": 47.89165,
    "lon": 11.43109,
-   "osm": "way/191174812"
+   "osm": "way/191174812",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "tennis-court-leitenstrasse-3",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -2514.2,
+   "y": 2075.9,
+   "top": 16.6,
+   "near": "Leitenstraße",
+   "lat": 47.89153,
+   "lon": 11.4314,
+   "osm": "way/191174813",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "tennis-court-stollenwiese",
@@ -5514,7 +5666,9 @@
    "near": "Stollenwiese",
    "lat": 47.84831,
    "lon": 11.4999,
-   "osm": "way/244426965"
+   "osm": "way/244426965",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "tennis-court-grundstrasse-2",
@@ -5527,7 +5681,9 @@
    "near": "Grundstraße",
    "lat": 47.84799,
    "lon": 11.49879,
-   "osm": "way/254502011"
+   "osm": "way/254502011",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "tennis-court-jahnstrasse",
@@ -5540,7 +5696,9 @@
    "near": "Jahnstraße",
    "lat": 47.86994,
    "lon": 11.47415,
-   "osm": "way/256175178"
+   "osm": "way/256175178",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "tennisclub-geretsried",
@@ -5857,7 +6015,8 @@
    "near": "Neuer Platz",
    "lat": 47.85821,
    "lon": 11.47821,
-   "osm": "node/13655081902"
+   "osm": "node/13655081902",
+   "unnamed": true
   },
   {
    "id": "ev-charging-dorfplatz",
@@ -5871,7 +6030,8 @@
    "hours": "Mo-Fr 08:00-18:00",
    "lat": 47.89399,
    "lon": 11.42302,
-   "osm": "node/13719539630"
+   "osm": "node/13719539630",
+   "unnamed": true
   },
   {
    "id": "ev-charging-bunsenweg",
@@ -5885,7 +6045,8 @@
    "hours": "06:00-22:00",
    "lat": 47.8531,
    "lon": 11.49327,
-   "osm": "node/13806179022"
+   "osm": "node/13806179022",
+   "unnamed": true
   },
   {
    "id": "ev-charging-elbestrasse",
@@ -5898,7 +6059,8 @@
    "near": "Elbestraße",
    "lat": 47.88129,
    "lon": 11.4699,
-   "osm": "node/14506235739"
+   "osm": "node/14506235739",
+   "unnamed": true
   },
   {
    "id": "ev-charging-isardamm",
@@ -5911,7 +6073,8 @@
    "near": "Isardamm",
    "lat": 47.88125,
    "lon": 11.47425,
-   "osm": "node/14506235740"
+   "osm": "node/14506235740",
+   "unnamed": true
   },
   {
    "id": "ev-charging-egerlandstrasse",
@@ -5924,7 +6087,8 @@
    "near": "Egerlandstraße",
    "lat": 47.87487,
    "lon": 11.46805,
-   "osm": "node/5227961155"
+   "osm": "node/5227961155",
+   "unnamed": true
   },
   {
    "id": "ev-charging-karl-lederer-platz",
@@ -5937,7 +6101,8 @@
    "near": "Karl-Lederer-Platz",
    "lat": 47.87425,
    "lon": 11.46501,
-   "osm": "node/6356241926"
+   "osm": "node/6356241926",
+   "unnamed": true
   },
   {
    "id": "ev-charging-sudetenstrasse",
@@ -5950,7 +6115,8 @@
    "near": "Sudetenstraße",
    "lat": 47.85715,
    "lon": 11.48672,
-   "osm": "node/6356242273"
+   "osm": "node/6356242273",
+   "unnamed": true
   },
   {
    "id": "fasanenweg",
@@ -6509,5 +6675,823 @@
    "lon": 11.47651,
    "osm": "node/3823202470"
   }
+ ],
+ "placesUpdated": "2026-12-23",
+ "benches": [
+  [
+   -434.3,
+   2210.0,
+   null
+  ],
+  [
+   -806.3,
+   2468.5,
+   null
+  ],
+  [
+   -942.6,
+   2585.9,
+   null
+  ],
+  [
+   1514.0,
+   -486.6,
+   null
+  ],
+  [
+   -201.1,
+   539.5,
+   null
+  ],
+  [
+   523.3,
+   53.9,
+   null
+  ],
+  [
+   -508.9,
+   1218.6,
+   null
+  ],
+  [
+   -892.5,
+   1616.3,
+   null
+  ],
+  [
+   1746.4,
+   -703.4,
+   null
+  ],
+  [
+   2764.0,
+   -1502.3,
+   null
+  ],
+  [
+   1371.3,
+   -403.6,
+   null
+  ],
+  [
+   1252.5,
+   -255.9,
+   null
+  ],
+  [
+   1081.1,
+   -2331.3,
+   null
+  ],
+  [
+   1352.4,
+   -1106.3,
+   null
+  ],
+  [
+   914.3,
+   -1035.6,
+   null
+  ],
+  [
+   1378.0,
+   -1160.6,
+   null
+  ],
+  [
+   815.2,
+   -1091.6,
+   null
+  ],
+  [
+   922.6,
+   495.7,
+   null
+  ],
+  [
+   918.0,
+   478.2,
+   null
+  ],
+  [
+   1191.4,
+   -119.0,
+   null
+  ],
+  [
+   858.2,
+   390.7,
+   null
+  ],
+  [
+   862.0,
+   1121.4,
+   null
+  ],
+  [
+   860.6,
+   1146.5,
+   null
+  ],
+  [
+   811.5,
+   1134.2,
+   null
+  ],
+  [
+   751.4,
+   1383.7,
+   null
+  ],
+  [
+   674.2,
+   -749.4,
+   null
+  ],
+  [
+   -2846.3,
+   2849.0,
+   null
+  ],
+  [
+   -3476.9,
+   2515.1,
+   null
+  ],
+  [
+   832.7,
+   -2082.4,
+   null
+  ],
+  [
+   757.9,
+   -1652.4,
+   null
+  ],
+  [
+   816.5,
+   -1095.5,
+   null
+  ],
+  [
+   1027.6,
+   -920.6,
+   null
+  ],
+  [
+   841.3,
+   856.4,
+   null
+  ],
+  [
+   -56.6,
+   2021.1,
+   null
+  ],
+  [
+   -177.3,
+   2101.1,
+   null
+  ],
+  [
+   -539.3,
+   -1075.6,
+   null
+  ],
+  [
+   538.7,
+   -728.9,
+   null
+  ],
+  [
+   622.3,
+   -879.9,
+   null
+  ],
+  [
+   -3503.5,
+   1740.4,
+   null
+  ],
+  [
+   -28.1,
+   87.5,
+   null
+  ],
+  [
+   -277.7,
+   302.9,
+   null
+  ],
+  [
+   -3412.8,
+   2039.8,
+   null
+  ],
+  [
+   -3183.4,
+   1396.0,
+   null
+  ],
+  [
+   -1502.7,
+   131.0,
+   null
+  ],
+  [
+   -1465.7,
+   476.1,
+   null
+  ],
+  [
+   -1486.1,
+   640.0,
+   null
+  ],
+  [
+   -1573.5,
+   737.7,
+   null
+  ],
+  [
+   -847.7,
+   951.7,
+   null
+  ],
+  [
+   -488.1,
+   1178.9,
+   null
+  ],
+  [
+   -1262.7,
+   1914.8,
+   null
+  ],
+  [
+   -30.8,
+   -382.7,
+   null
+  ],
+  [
+   -3132.1,
+   684.5,
+   null
+  ],
+  [
+   1436.4,
+   -1198.1,
+   null
+  ],
+  [
+   1361.9,
+   -1042.1,
+   null
+  ],
+  [
+   1389.8,
+   -1028.9,
+   null
+  ],
+  [
+   1408.7,
+   -1014.8,
+   null
+  ],
+  [
+   1410.4,
+   -1016.9,
+   null
+  ],
+  [
+   1356.9,
+   -1036.4,
+   null
+  ],
+  [
+   -3160.8,
+   2294.4,
+   null
+  ],
+  [
+   -3158.4,
+   2296.0,
+   null
+  ],
+  [
+   -1253.7,
+   1956.9,
+   null
+  ],
+  [
+   -2893.3,
+   2090.3,
+   null
+  ],
+  [
+   -2917.1,
+   2164.0,
+   null
+  ],
+  [
+   -2901.8,
+   2196.1,
+   null
+  ],
+  [
+   -2622.6,
+   2149.0,
+   null
+  ],
+  [
+   -550.1,
+   2298.6,
+   null
+  ],
+  [
+   -2852.3,
+   2193.4,
+   null
+  ],
+  [
+   -2850.6,
+   2188.8,
+   null
+  ],
+  [
+   -2598.3,
+   1531.7,
+   null
+  ],
+  [
+   1347.5,
+   -1145.9,
+   null
+  ],
+  [
+   -3140.4,
+   2249.0,
+   null
+  ],
+  [
+   1392.8,
+   -1096.8,
+   null
+  ],
+  [
+   1539.8,
+   -1124.9,
+   null
+  ],
+  [
+   1353.0,
+   -1013.1,
+   null
+  ],
+  [
+   1444.6,
+   -1001.1,
+   null
+  ],
+  [
+   1593.5,
+   -1012.9,
+   null
+  ],
+  [
+   1623.7,
+   -1079.5,
+   null
+  ],
+  [
+   1413.5,
+   -847.3,
+   null
+  ],
+  [
+   1334.4,
+   -941.1,
+   null
+  ],
+  [
+   1354.9,
+   -893.8,
+   null
+  ],
+  [
+   1449.6,
+   -899.2,
+   null
+  ],
+  [
+   1504.9,
+   -987.5,
+   null
+  ],
+  [
+   1540.5,
+   -1073.2,
+   null
+  ],
+  [
+   1484.2,
+   -1123.9,
+   null
+  ],
+  [
+   1458.9,
+   -1118.8,
+   null
+  ],
+  [
+   1370.3,
+   -1075.0,
+   null
+  ],
+  [
+   1363.2,
+   -1070.2,
+   null
+  ],
+  [
+   1368.2,
+   -1063.0,
+   null
+  ],
+  [
+   1331.3,
+   -1003.6,
+   null
+  ],
+  [
+   1333.8,
+   -1003.1,
+   null
+  ],
+  [
+   1428.5,
+   -1089.9,
+   null
+  ],
+  [
+   -232.7,
+   2133.4,
+   null
+  ],
+  [
+   538.0,
+   -613.7,
+   null
+  ],
+  [
+   1406.4,
+   -1055.1,
+   null
+  ],
+  [
+   1396.4,
+   -830.4,
+   null
+  ],
+  [
+   1434.0,
+   -1163.3,
+   null
+  ],
+  [
+   1441.6,
+   -1014.8,
+   null
+  ],
+  [
+   -3194.7,
+   2275.7,
+   null
+  ],
+  [
+   -3204.8,
+   2228.6,
+   null
+  ],
+  [
+   -3203.4,
+   2228.5,
+   null
+  ],
+  [
+   -3203.6,
+   2224.6,
+   null
+  ],
+  [
+   1371.2,
+   -928.2,
+   null
+  ],
+  [
+   1356.6,
+   -841.6,
+   null
+  ],
+  [
+   1322.8,
+   -878.3,
+   null
+  ],
+  [
+   1349.4,
+   -898.8,
+   null
+  ],
+  [
+   -3179.8,
+   2260.9,
+   null
+  ],
+  [
+   1380.9,
+   -869.9,
+   null
+  ],
+  [
+   1337.7,
+   -978.3,
+   null
+  ],
+  [
+   1516.2,
+   -1022.1,
+   null
+  ],
+  [
+   1525.2,
+   -982.4,
+   null
+  ],
+  [
+   1420.8,
+   -858.0,
+   null
+  ],
+  [
+   1454.7,
+   -893.5,
+   null
+  ],
+  [
+   1452.2,
+   -889.7,
+   null
+  ],
+  [
+   1350.5,
+   -837.9,
+   null
+  ],
+  [
+   1393.9,
+   -949.3,
+   null
+  ],
+  [
+   447.7,
+   7.9,
+   null
+  ],
+  [
+   877.5,
+   -23.0,
+   null
+  ],
+  [
+   875.5,
+   -24.6,
+   null
+  ],
+  [
+   1464.4,
+   -1032.2,
+   null
+  ],
+  [
+   -3199.3,
+   2252.3,
+   null
+  ],
+  [
+   1398.8,
+   -803.3,
+   null
+  ],
+  [
+   1342.2,
+   -911.9,
+   null
+  ],
+  [
+   1297.4,
+   -951.6,
+   null
+  ],
+  [
+   1365.2,
+   -985.0,
+   null
+  ],
+  [
+   1415.6,
+   -957.3,
+   null
+  ],
+  [
+   1428.3,
+   -947.9,
+   null
+  ],
+  [
+   1398.3,
+   -921.0,
+   null
+  ],
+  [
+   1371.1,
+   -884.5,
+   null
+  ],
+  [
+   1432.4,
+   -928.7,
+   null
+  ],
+  [
+   1452.3,
+   -922.2,
+   null
+  ],
+  [
+   1431.6,
+   -932.9,
+   null
+  ],
+  [
+   1333.5,
+   -864.7,
+   null
+  ],
+  [
+   1336.4,
+   -862.2,
+   null
+  ],
+  [
+   1386.2,
+   -875.0,
+   null
+  ],
+  [
+   1353.6,
+   -902.8,
+   null
+  ],
+  [
+   1400.4,
+   -951.8,
+   null
+  ],
+  [
+   1452.1,
+   -944.5,
+   null
+  ],
+  [
+   1480.7,
+   -930.0,
+   null
+  ],
+  [
+   1472.6,
+   -988.1,
+   null
+  ],
+  [
+   1499.6,
+   -990.1,
+   null
+  ],
+  [
+   1499.6,
+   -955.6,
+   null
+  ],
+  [
+   1531.1,
+   -974.2,
+   null
+  ],
+  [
+   1546.6,
+   -999.2,
+   null
+  ],
+  [
+   1551.8,
+   -1034.0,
+   null
+  ],
+  [
+   1532.7,
+   -1020.2,
+   null
+  ],
+  [
+   1499.2,
+   -1041.5,
+   null
+  ],
+  [
+   1388.8,
+   -1065.3,
+   null
+  ],
+  [
+   1415.3,
+   -1142.7,
+   null
+  ],
+  [
+   1452.4,
+   -1158.7,
+   null
+  ],
+  [
+   1519.4,
+   -1129.5,
+   null
+  ],
+  [
+   1501.3,
+   -1083.6,
+   null
+  ],
+  [
+   1575.6,
+   -1111.4,
+   null
+  ],
+  [
+   1415.8,
+   -882.1,
+   null
+  ],
+  [
+   1366.6,
+   -825.8,
+   null
+  ],
+  [
+   1496.0,
+   -948.4,
+   null
+  ],
+  [
+   1490.4,
+   -1084.2,
+   null
+  ],
+  [
+   1399.4,
+   -1094.3,
+   null
+  ],
+  [
+   1380.9,
+   -1096.3,
+   null
+  ],
+  [
+   1422.1,
+   -915.1,
+   null
+  ],
+  [
+   1325.6,
+   -863.0,
+   null
+  ],
+  [
+   1407.8,
+   -858.3,
+   null
+  ],
+  [
+   1447.7,
+   -896.0,
+   null
+  ],
+  [
+   838.2,
+   -1409.8,
+   null
+  ]
  ]
 }

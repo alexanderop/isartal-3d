@@ -3,3 +3,5 @@ dist
 .cache
 test-results
 playwright-report
+
+__pycache__/

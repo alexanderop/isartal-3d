@@ -1,4 +1,5 @@
 import { BackSide, Color, MathUtils, Mesh, ShaderMaterial, SphereGeometry, Vector3 } from "three";
+import type { Weather } from "./weather";
 import type { Sun } from "./sun";
 
 const colors = ["top", "horizon", "below", "light", "fillSky", "fillGround"] as const;
@@ -29,6 +30,23 @@ export function lookAt(altitude: number): Look {
     fillSky: color("fillSky"), fillGround: color("fillGround"),
     power: number("power"), fill: number("fill"), environment: number("environment"), night: number("night"),
   };
+}
+
+/** Reduce direct sunlight and diffuse the sky without brightening the night. */
+export function weatherLook(altitude: number, weather?: Weather) {
+  const look = lookAt(altitude);
+  if (!weather) return look;
+  const { clouds, conditions } = weather;
+  const cover = Math.max(clouds, { clear: 0, clouds: 0.4, rain: 0.8, snow: 0.9, fog: 1 }[conditions]);
+  const grey = new Color(conditions === "rain" ? "#8794a2" : conditions === "snow" ? "#e4ecf7" : "#b9c3cf")
+    .multiplyScalar(1 - 0.93 * look.night);
+  look.top.lerp(grey, cover * 0.85);
+  look.horizon.lerp(grey, cover);
+  look.below.lerp(grey, cover * 0.75);
+  look.fillSky.lerp(new Color("#ccd7e4"), cover * 0.65);
+  look.fill += cover * (1 - look.night) * (conditions === "snow" ? 1.3 : 0.65);
+  look.power *= 1 - cover * 0.88;
+  return look;
 }
 
 const moon = new Vector3(0.5, 0.75, -0.35).normalize();
@@ -80,14 +98,14 @@ export function createSky() {
   dome.renderOrder = -10;
   return {
     dome,
-    set(look: Look, sun: Sun) {
+    set(look: Look, sun: Sun, clouds = 0) {
       const { top, horizon, below, glow, sun: direction, stars } = material.uniforms;
       top.value.copy(look.top);
       horizon.value.copy(look.horizon);
       below.value.copy(look.below);
       glow.value.copy(look.light).multiplyScalar(sun.altitude > -4 ? Math.min(1, look.power / 2) * (1 - 0.75 * MathUtils.smoothstep(sun.altitude, 5, 18)) : 0);
       direction.value.setFromSphericalCoords(1, MathUtils.degToRad(90 - sun.altitude), MathUtils.degToRad(180 - sun.azimuth));
-      stars.value = MathUtils.smoothstep(-sun.altitude, 5, 10);
+      stars.value = MathUtils.smoothstep(-sun.altitude, 5, 10) * (1 - clouds);
     },
     dispose() {
       dome.geometry.dispose();

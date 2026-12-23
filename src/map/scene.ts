@@ -9,6 +9,8 @@ import {
   PCFShadowMap,
   PerspectiveCamera,
   PMREMGenerator,
+  Raycaster,
+  Vector2,
   Scene,
   Spherical,
   Vector3,
@@ -20,10 +22,13 @@ import { lift, type Alps, type Peak } from "./alps";
 import type { Bus, Plan } from "./buses";
 import type { City } from "./city";
 import { present, type Past } from "./history";
+import type { Atlas } from "./places";
+import { quality } from "./quality";
 import { createLife } from "./life";
 import { createAlps } from "./mountains";
 import { createLoop, createPast, landTexture } from "./past";
-import { createSky, lightDirection, lookAt, type Look } from "./sky";
+import { createSky, lightDirection, weatherLook, type Look } from "./sky";
+import type { Weather } from "./weather";
 import type { Sun } from "./sun";
 import { createCloseup, createTown, type Town } from "./town";
 import { createWorld } from "./world";
@@ -55,10 +60,11 @@ export interface Projected {
   visible: boolean;
 }
 
-export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: number; y: number }[], onFrame: () => void) {
+export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas, onFrame: () => void, saver: boolean) {
   const small = Math.min(screen.width, screen.height) < 700;
+  let detail = quality(saver, small);
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, detail.pixelRatio));
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
@@ -90,18 +96,18 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
   const shared = {
     uniforms,
     lampUniforms,
-    small,
+    treeStep: detail.treeStep,
     anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()),
     textureSize: Math.min(small ? 2048 : 4096, renderer.capabilities.maxTextureSize),
   };
   const closeup = createCloseup();
   const world = createWorld();
   const towns: Town[] = [];
-  function addTown(next: City, places: { x: number; y: number }[]) {
-    const town = createTown(next, shared, closeup);
+  function addTown(next: City, atlas: Atlas) {
+    const town = createTown(next, shared, closeup, atlas);
     world.add(next);
     towns.push(town);
-    life.settle(next, places);
+    life.settle(next, atlas.places);
     if (sunlight) town.setNight(sunlight.look.night);
     shadowed.setX(Infinity);
     scene.add(town.group);
@@ -110,7 +116,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
 
   const sun = new DirectionalLight();
   sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(small ? 2048 : 4096);
+  sun.shadow.mapSize.setScalar(detail.shadow);
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.6;
   const fill = new HemisphereLight();
@@ -128,14 +134,16 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
 
   let reflections: WebGLRenderTarget | undefined;
   let mountains: ReturnType<typeof createAlps> | undefined;
+  let weather: Weather | undefined;
   let sunlight: { sun: Sun; look: Look; direction: Vector3 } | undefined;
   const reflected: Sun = { altitude: Infinity, azimuth: 0 };
   let drifting = 0;
   let depth = 0;
+  let historyTown: Town | undefined;
   let past: ReturnType<typeof createPast> | undefined;
   let loop: ReturnType<typeof createLoop> | undefined;
   let shadowYear = 9999;
-  const life = createLife(world, small ? 220 : 600, uniforms.uNight);
+  const life = createLife(world, small ? 80 : 160, uniforms.uNight);
   scene.add(life.group);
   let plan: Plan | undefined;
   let onRoad: Bus[] = [];
@@ -150,7 +158,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
   const shadowed = new Vector3(Infinity, 0, 0);
   let shadowRadius = 0;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  addTown(city, spots);
+  addTown(city, atlas);
 
   const view = (): View => {
     const { x, z } = controls.target;
@@ -207,7 +215,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
   function updateReflections() {
     if (!sunlight || Math.abs(sunlight.sun.altitude - reflected.altitude) + Math.abs(sunlight.sun.azimuth - reflected.azimuth) / 4 < 1.5) return;
     Object.assign(reflected, sunlight.sun);
-    mirror.set(sunlight.look, sunlight.sun);
+    mirror.set(sunlight.look, sunlight.sun, weather?.clouds);
     const next = pmrem.fromScene(skyScene);
     scene.environment = next.texture;
     reflections?.dispose();
@@ -287,7 +295,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
     if (followed) follow();
     const here = view();
     life.drive(onRoad, here.distance);
-    const people = life.walk(here, hour, now / 1000);
+    const people = life.walk(here, hour, now / 1000, detail.people);
     return pace(people > 0 || Boolean(followed) || here.distance < 2500, people + onRoad.length > 0);
   }
   /**
@@ -322,8 +330,9 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
     const { distance } = view();
     camera.near = Math.max(2, distance / 60);
     camera.far = 90000;
-    fog.near = distance * 1.1 + 900;
-    fog.far = distance * 2.6 + 9000;
+    const visibility = weather ? { fog: 0.13, snow: 0.32, rain: 0.5, clouds: 0.85, clear: 1 }[weather.conditions] : 1;
+    fog.near = (distance * 1.1 + 900) * visibility;
+    fog.far = distance * (1.25 + visibility * 1.35) + 9000 * visibility;
     camera.updateProjectionMatrix();
     uniforms.uRise.value = MathUtils.mapLinear(MathUtils.clamp(distance, 900, 5000), 900, 5000, 1, 2.3);
     sky.dome.position.copy(camera.position);
@@ -340,7 +349,8 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
       render();
       return;
     }
-    if (due) pulse = setTimeout(render, due);
+    // Account for drawing time instead of waiting a whole frame interval after it.
+    if (due) pulse = setTimeout(render, Math.max(0, due - (performance.now() - now)));
   }
   function render() {
     frame ||= requestAnimationFrame(draw);
@@ -349,6 +359,13 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
   controls.addEventListener("start", () => {
     flight = undefined;
     drifting = 0;
+    render();
+  });
+  canvas.addEventListener("keydown", (event) => {
+    if (!event.key.startsWith("Arrow")) return;
+    flight = undefined;
+    drifting = 0;
+    if (!event.shiftKey && !event.ctrlKey && !event.metaKey) followed = undefined;
     render();
   });
   // Moving the map by hand ends the ride. Turning and zooming do not.
@@ -379,6 +396,30 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
   const api = {
     view,
     render,
+    pickBuilding(point?: { clientX: number; clientY: number }) {
+      // Enter picks the point at the centre of the unobstructed map.
+      const bounds = canvas.getBoundingClientRect();
+      const x = point ? point.clientX - bounds.left : (size.width + inset.left) / 2;
+      const y = point ? point.clientY - bounds.top : (size.height - inset.bottom) / 2;
+      const ray = new Raycaster();
+      ray.setFromCamera(new Vector2(2 * x / size.width - 1, 1 - 2 * y / size.height), camera);
+      // Terrain hides buildings on the far side of a hill.
+      const surfaces = towns.filter(t => t.group.visible).flatMap(t => [t.houses.mesh, t.land]);
+      const [hit] = ray.intersectObjects(surfaces, false);
+      if (!hit?.face) return;
+      const town = towns.find(t => t.houses.mesh === hit.object);
+      if (!town) return;
+      return { city: town.city, building: town.houses.buildingAt(hit.face.a), x: hit.point.x, y: -hit.point.z };
+    },
+    setSaver(enabled: boolean) {
+      detail = quality(enabled, small);
+      shared.treeStep = detail.treeStep;
+      for (const town of towns) town.setTreeStep(detail.treeStep);
+      sun.shadow.mapSize.setScalar(detail.shadow);
+      shadowed.setX(Infinity);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, detail.pixelRatio));
+      api.resize(size.width, size.height);
+    },
     resize(width: number, height: number) {
       size = { width, height };
       renderer.setSize(width, height, false);
@@ -429,18 +470,41 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
     },
     following: () => followed,
     addTown,
+    removeTown(target: City) {
+      const index = towns.findIndex((town) => town.city === target);
+      if (index < 0 || towns.length === 1) return;
+      const [town] = towns.splice(index, 1);
+      if (town === historyTown) {
+        historyTown = undefined;
+        past = undefined;
+        loop = undefined;
+      }
+      world.remove(target);
+      life.remove(target);
+      scene.remove(town.group);
+      town.dispose();
+      shadowed.setX(Infinity);
+      render();
+    },
+    refine(target: City) {
+      towns.find((town) => town.city === target)?.refine();
+      shadowed.setX(Infinity);
+      render();
+    },
     /**
     The town in the middle of the picture, once the camera has arrived.
     */
     flying: () => Boolean(flight),
     townHere: () => (flight ? undefined : world.cityAt(controls.target.x, -controls.target.z)),
-    addPast(data: Past) {
-      towns[0].setYears(data.years);
-      towns[0].setLand(landTexture(data));
-      past = createPast(city, data, small ? 2 : 1, uniforms);
+    addPast(target: City, data: Past) {
+      historyTown = towns.find((town) => town.city === target);
+      if (!historyTown) return;
+      historyTown.setYears(data.years);
+      historyTown.setLand(landTexture(data));
+      past = createPast(target, data, small ? 2 : 1, uniforms);
       past.visible = false;
-      loop = createLoop(city, -2130, -90);
-      scene.add(past, loop.group);
+      loop = createLoop(target, -2130, -90);
+      historyTown.group.add(past, loop.group);
     },
     /**
     Shows the town as it stood in a year.
@@ -449,7 +513,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
       uniforms.uYear.value = year;
       if (past) past.visible = year < 2025;
       // Only Geretsried has a past here. The neighbours wait until the story is back in the present.
-      for (const town of towns.slice(1)) town.group.visible = year > present;
+      for (const town of towns) town.group.visible = !historyTown || town === historyTown || year > present;
       // Redrawing every shadow is the costly part, so it waits until houses have visibly moved.
       if (Math.abs(year - shadowYear) > 0.6) {
         shadowYear = year;
@@ -463,8 +527,13 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
       scene.add(mountains.mesh);
       render();
     },
+    setWeather(report?: Weather) {
+      weather = report;
+      reflected.altitude = Infinity;
+      if (sunlight) api.setSun(sunlight.sun);
+    },
     setSun(position: Sun) {
-      const look = lookAt(position.altitude);
+      const look = weatherLook(position.altitude, weather);
       const direction = lightDirection(position);
       // A quarter of a degree is less than the eye catches, and shadows are the costly part.
       if (!sunlight || sunlight.direction.angleTo(direction) > 0.004) shadowed.setX(Infinity);
@@ -477,7 +546,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, spots: { x: n
       fill.groundColor.copy(look.fillGround);
       fill.intensity = look.fill;
       fog.color.copy(look.horizon).lerp(look.below, 0.45);
-      sky.set(look, position);
+      sky.set(look, position, weather?.clouds);
       mountains?.set(look, direction);
       scene.environmentIntensity = look.environment;
       render();

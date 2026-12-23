@@ -22,6 +22,10 @@ export function createWorld() {
     add(city: City) {
       cities.push(city);
     },
+    remove(city: City) {
+      const index = cities.indexOf(city);
+      if (index >= 0) cities.splice(index, 1);
+    },
     cityAt,
     heightAt(x: number, y: number) {
       const city = cityAt(x, y) ?? nearest(x, y);

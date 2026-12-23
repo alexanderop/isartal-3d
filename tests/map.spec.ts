@@ -28,7 +28,7 @@ test("loads a neighbour only when the visitor travels there", async ({ page }) =
   const errors = await open(page);
   await page.waitForTimeout(7000);
   expect(loaded).not.toContain("bad-toelz");
-  await page.getByLabel("Town").selectOption("bad-toelz");
+  await page.getByRole("combobox", { name: "Town", exact: true }).selectOption("bad-toelz");
   await expect(heading(page)).toHaveText("Bad Tölz");
   await expect.poll(() => loaded).toContain("bad-toelz");
   await expect(page.getByText("Hacker-Pschorr-Arena").first()).toBeVisible();

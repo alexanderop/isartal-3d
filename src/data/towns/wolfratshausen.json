@@ -113,7 +113,8 @@
    "near": "Marienplatz",
    "lat": 47.91425,
    "lon": 11.41801,
-   "osm": "node/6558126658"
+   "osm": "node/6558126658",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-atm-sauerlacher-strasse",
@@ -127,7 +128,8 @@
    "near": "Sauerlacher Straße",
    "lat": 47.91308,
    "lon": 11.42343,
-   "osm": "node/6558126659"
+   "osm": "node/6558126659",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-atm-sauerlacher-strasse-2",
@@ -141,7 +143,8 @@
    "near": "Sauerlacher Straße",
    "lat": 47.91272,
    "lon": 11.42125,
-   "osm": "node/6558126661"
+   "osm": "node/6558126661",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-atm-hans-urmiller-ring",
@@ -155,7 +158,8 @@
    "near": "Hans-Urmiller-Ring",
    "lat": 47.90147,
    "lon": 11.43055,
-   "osm": "node/8638508560"
+   "osm": "node/8638508560",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-buergerhaus",
@@ -483,7 +487,8 @@
    "near": "Mesnergassl",
    "lat": 47.91477,
    "lon": 11.43533,
-   "osm": "node/10856658646"
+   "osm": "node/10856658646",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-public-toilet-barbezieuxstrasse",
@@ -498,7 +503,8 @@
    "hours": "Mo-Fr 07:00-19:00; Sa 08:30-19:00; Su 09:00-19:00",
    "lat": 47.91195,
    "lon": 11.4188,
-   "osm": "node/2482315031"
+   "osm": "node/2482315031",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-public-toilet-kraeuterstrasse",
@@ -512,7 +518,8 @@
    "near": "Kräuterstraße",
    "lat": 47.90986,
    "lon": 11.4382,
-   "osm": "node/2903491728"
+   "osm": "node/2903491728",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-public-toilet-am-waldrand",
@@ -526,7 +533,8 @@
    "near": "Am Waldrand",
    "lat": 47.91096,
    "lon": 11.43741,
-   "osm": "node/5024073726"
+   "osm": "node/5024073726",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-public-toilet-marienplatz",
@@ -541,7 +549,8 @@
    "hours": "Mo-Fr 08:00-19:00, Sa 09:00-14:00",
    "lat": 47.91429,
    "lon": 11.41803,
-   "osm": "node/8243941985"
+   "osm": "node/8243941985",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-raiffeisenbank",
@@ -2553,7 +2562,8 @@
    "near": "Grubigsteinstraße",
    "lat": 47.90519,
    "lon": 11.43903,
-   "osm": "node/14133717132"
+   "osm": "node/14133717132",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-schiessstaettstrasse",
@@ -2566,7 +2576,8 @@
    "near": "Schießstättstraße",
    "lat": 47.9088,
    "lon": 11.4315,
-   "osm": "node/7464806082"
+   "osm": "node/7464806082",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-josef-gabriel-weg",
@@ -2579,7 +2590,8 @@
    "near": "Josef-Gabriel-Weg",
    "lat": 47.91686,
    "lon": 11.42843,
-   "osm": "node/9212831476"
+   "osm": "node/9212831476",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-rupertstrasse",
@@ -2592,7 +2604,8 @@
    "near": "Rupertstraße",
    "lat": 47.89841,
    "lon": 11.44416,
-   "osm": "way/1547525668"
+   "osm": "way/1547525668",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-kolpingplatz",
@@ -2605,7 +2618,8 @@
    "near": "Kolpingplatz",
    "lat": 47.89876,
    "lon": 11.44374,
-   "osm": "way/179341161"
+   "osm": "way/179341161",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-muehlpointweg",
@@ -2618,7 +2632,8 @@
    "near": "Mühlpointweg",
    "lat": 47.91998,
    "lon": 11.4269,
-   "osm": "way/279596345"
+   "osm": "way/279596345",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-gartenstrasse",
@@ -2631,7 +2646,8 @@
    "near": "Gartenstraße",
    "lat": 47.91783,
    "lon": 11.42231,
-   "osm": "way/29187403"
+   "osm": "way/29187403",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-badstrasse",
@@ -2644,7 +2660,8 @@
    "near": "Badstraße",
    "lat": 47.90865,
    "lon": 11.41879,
-   "osm": "way/307290706"
+   "osm": "way/307290706",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-kraeuterstrasse",
@@ -2657,7 +2674,8 @@
    "near": "Kräuterstraße",
    "lat": 47.90821,
    "lon": 11.43366,
-   "osm": "way/321617022"
+   "osm": "way/321617022",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-wallbergstrasse",
@@ -2670,7 +2688,8 @@
    "near": "Wallbergstraße",
    "lat": 47.90573,
    "lon": 11.42287,
-   "osm": "way/721082871"
+   "osm": "way/721082871",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-nelkenweg",
@@ -2683,7 +2702,8 @@
    "near": "Nelkenweg",
    "lat": 47.9148,
    "lon": 11.43873,
-   "osm": "way/798143413"
+   "osm": "way/798143413",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-am-flosskanal",
@@ -2696,7 +2716,8 @@
    "near": "Am Floßkanal",
    "lat": 47.91619,
    "lon": 11.42662,
-   "osm": "way/891467252"
+   "osm": "way/891467252",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-playground-kanalstrasse",
@@ -2706,10 +2727,11 @@
    "x": -1595.0,
    "y": 3713.9,
    "top": 11.2,
-   "near": "Kanalstraße",
+   "near": "Akeleistraße",
    "lat": 47.90599,
    "lon": 11.44438,
-   "osm": "way/92453316"
+   "osm": "way/92453316",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-evangelischer-kindergarten-st-michael",
@@ -4600,7 +4622,9 @@
    "near": "Am Waldrand",
    "lat": 47.90968,
    "lon": 11.43457,
-   "osm": "way/1497332440"
+   "osm": "way/1497332440",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-athletics-track-kraeuterstrasse",
@@ -4613,7 +4637,24 @@
    "near": "Kräuterstraße",
    "lat": 47.90894,
    "lon": 11.43574,
-   "osm": "way/1497332442"
+   "osm": "way/1497332442",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "wolfratshausen-athletics-track-kraeuterstrasse-2",
+   "name": "Athletics track",
+   "category": "sport",
+   "kind": "Athletics track",
+   "x": -2233.7,
+   "y": 4037.2,
+   "top": 6.9,
+   "near": "Kräuterstraße",
+   "lat": 47.90908,
+   "lon": 11.43597,
+   "osm": "way/1547506926",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-athletics-track-josef-bromberger-weg",
@@ -4626,7 +4667,24 @@
    "near": "Josef-Bromberger-Weg",
    "lat": 47.91318,
    "lon": 11.42039,
-   "osm": "way/236864840"
+   "osm": "way/236864840",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "wolfratshausen-athletics-track-josef-bromberger-weg-2",
+   "name": "Athletics track",
+   "category": "sport",
+   "kind": "Athletics track",
+   "x": -3438.5,
+   "y": 4443.3,
+   "top": 3.5,
+   "near": "Josef-Bromberger-Weg",
+   "lat": 47.91307,
+   "lon": 11.42004,
+   "osm": "way/254635705",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-basketball-court-josef-bromberger-weg",
@@ -4639,7 +4697,9 @@
    "near": "Josef-Bromberger-Weg",
    "lat": 47.91294,
    "lon": 11.42031,
-   "osm": "way/254635704"
+   "osm": "way/254635704",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-basketball-court-kardinal-wendel-strasse",
@@ -4652,7 +4712,9 @@
    "near": "Kardinal-Wendel-Straße",
    "lat": 47.90119,
    "lon": 11.44913,
-   "osm": "way/797666917"
+   "osm": "way/797666917",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-beachvolleyball",
@@ -4705,7 +4767,9 @@
    "near": "Isarspitz",
    "lat": 47.92531,
    "lon": 11.42693,
-   "osm": "way/1393852395"
+   "osm": "way/1393852395",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-schlederleiten",
@@ -4718,7 +4782,9 @@
    "near": "Schlederleiten",
    "lat": 47.92463,
    "lon": 11.4261,
-   "osm": "way/1393852396"
+   "osm": "way/1393852396",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-kraeuterstrasse",
@@ -4731,7 +4797,9 @@
    "near": "Kräuterstraße",
    "lat": 47.90786,
    "lon": 11.43413,
-   "osm": "way/1547525669"
+   "osm": "way/1547525669",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-kraeuterstrasse-2",
@@ -4744,7 +4812,9 @@
    "near": "Kräuterstraße",
    "lat": 47.90879,
    "lon": 11.4342,
-   "osm": "way/164114543"
+   "osm": "way/164114543",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-am-waldrand",
@@ -4757,7 +4827,9 @@
    "near": "Am Waldrand",
    "lat": 47.90941,
    "lon": 11.43532,
-   "osm": "way/164114544"
+   "osm": "way/164114544",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-kraeuterstrasse-3",
@@ -4770,7 +4842,9 @@
    "near": "Kräuterstraße",
    "lat": 47.90833,
    "lon": 11.4348,
-   "osm": "way/164114545"
+   "osm": "way/164114545",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-am-waldrand-2",
@@ -4783,7 +4857,9 @@
    "near": "Am Waldrand",
    "lat": 47.91009,
    "lon": 11.4359,
-   "osm": "way/164114546"
+   "osm": "way/164114546",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-weldenstrasse",
@@ -4796,7 +4872,9 @@
    "near": "Weldenstraße",
    "lat": 47.90212,
    "lon": 11.44864,
-   "osm": "way/301047162"
+   "osm": "way/301047162",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-remigerstrasse",
@@ -4809,7 +4887,9 @@
    "near": "Remigerstraße",
    "lat": 47.90283,
    "lon": 11.44855,
-   "osm": "way/301047164"
+   "osm": "way/301047164",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-remigerstrasse-2",
@@ -4822,7 +4902,9 @@
    "near": "Remigerstraße",
    "lat": 47.90251,
    "lon": 11.44786,
-   "osm": "way/301047165"
+   "osm": "way/301047165",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-football-pitch-akeleistrasse",
@@ -4835,7 +4917,9 @@
    "near": "Akeleistraße",
    "lat": 47.9072,
    "lon": 11.44609,
-   "osm": "way/77992960"
+   "osm": "way/77992960",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-freisportanlage-waldram",
@@ -4959,7 +5043,24 @@
    "near": "Weldenstraße",
    "lat": 47.90146,
    "lon": 11.44903,
-   "osm": "node/7460339308"
+   "osm": "node/7460339308",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "wolfratshausen-table-tennis-kardinal-wendel-strasse",
+   "name": "Table tennis",
+   "category": "sport",
+   "kind": "Table tennis",
+   "x": -1230.9,
+   "y": 3218.6,
+   "top": 13.1,
+   "near": "Kardinal-Wendel-Straße",
+   "lat": 47.90144,
+   "lon": 11.44903,
+   "osm": "node/7460339309",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-tennis-court-kraeuterstrasse",
@@ -4972,7 +5073,9 @@
    "near": "Kräuterstraße",
    "lat": 47.90948,
    "lon": 11.4368,
-   "osm": "way/164114547"
+   "osm": "way/164114547",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-tennis-court-kraeuterstrasse-2",
@@ -4985,7 +5088,9 @@
    "near": "Kräuterstraße",
    "lat": 47.90916,
    "lon": 11.43721,
-   "osm": "way/164114548"
+   "osm": "way/164114548",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-tennis-court-weldenstrasse",
@@ -4998,7 +5103,9 @@
    "near": "Weldenstraße",
    "lat": 47.90235,
    "lon": 11.44747,
-   "osm": "way/301047163"
+   "osm": "way/301047163",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-tennis-court-talweg",
@@ -5011,7 +5118,24 @@
    "near": "Talweg",
    "lat": 47.9036,
    "lon": 11.42076,
-   "osm": "way/384714235"
+   "osm": "way/384714235",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "wolfratshausen-tennis-court-geltinger-strasse-2",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -3319.3,
+   "y": 3396.1,
+   "top": 6.6,
+   "near": "Geltinger Straße",
+   "lat": 47.90362,
+   "lon": 11.42119,
+   "osm": "way/384714236",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-tennis-court-geltinger-strasse",
@@ -5024,7 +5148,54 @@
    "near": "Geltinger Straße",
    "lat": 47.90366,
    "lon": 11.42142,
-   "osm": "way/384714237"
+   "osm": "way/384714237",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "wolfratshausen-tennis-court-geltinger-strasse-3",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -3285.5,
+   "y": 3402.2,
+   "top": 9.3,
+   "near": "Geltinger Straße",
+   "lat": 47.90367,
+   "lon": 11.42165,
+   "osm": "way/384714238",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "wolfratshausen-tennis-court-geltinger-strasse-4",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -3335.1,
+   "y": 3394.2,
+   "top": 6.3,
+   "near": "Geltinger Straße",
+   "lat": 47.90361,
+   "lon": 11.42098,
+   "osm": "way/384714239",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "wolfratshausen-tennis-court-talweg-2",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -3355.5,
+   "y": 3428.7,
+   "top": 6.2,
+   "near": "Talweg",
+   "lat": 47.90393,
+   "lon": 11.42072,
+   "osm": "way/384714240",
+   "unnamed": true,
+   "court": true
   },
   {
    "id": "wolfratshausen-tenniscenter-hahn-wolfratshausen",
@@ -5248,7 +5419,8 @@
    "near": "Am Waldrand",
    "lat": 47.91019,
    "lon": 11.43304,
-   "osm": "node/11957025169"
+   "osm": "node/11957025169",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-ev-charging-bergkramer",
@@ -5258,10 +5430,11 @@
    "x": -4809.6,
    "y": 3620.0,
    "top": 116.2,
-   "near": "Bergkramer",
+   "near": "Münsinger Straße",
    "lat": 47.90605,
    "lon": 11.40136,
-   "osm": "node/12073267769"
+   "osm": "node/12073267769",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-ev-charging-pfaffenrieder-strasse",
@@ -5276,7 +5449,8 @@
    "website": "https://www.wolfratshausen.de/bauenumwelt-verkehr/verkehr/elektromobilitaet/",
    "lat": 47.90561,
    "lon": 11.42857,
-   "osm": "node/1277269434"
+   "osm": "node/1277269434",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-ev-charging-am-bach",
@@ -5289,7 +5463,8 @@
    "near": "Am Bach",
    "lat": 47.91145,
    "lon": 11.41862,
-   "osm": "node/13655180801"
+   "osm": "node/13655180801",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-ev-charging-weldenstrasse",
@@ -5302,7 +5477,8 @@
    "near": "Weldenstraße",
    "lat": 47.90348,
    "lon": 11.44257,
-   "osm": "node/14019744004"
+   "osm": "node/14019744004",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-ev-charging-hammerschmiedweg",
@@ -5315,7 +5491,8 @@
    "near": "Hammerschmiedweg",
    "lat": 47.91408,
    "lon": 11.42061,
-   "osm": "node/5126619559"
+   "osm": "node/5126619559",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-ev-charging-schlesierstrasse",
@@ -5330,7 +5507,8 @@
    "website": "https://www.epowerdirect.com/chargePort/BE-0056-5",
    "lat": 47.90151,
    "lon": 11.44071,
-   "osm": "node/7888539714"
+   "osm": "node/7888539714",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-ev-charging-hans-urmiller-ring",
@@ -5343,7 +5521,8 @@
    "near": "Hans-Urmiller-Ring",
    "lat": 47.90157,
    "lon": 11.43098,
-   "osm": "node/8638508561"
+   "osm": "node/8638508561",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-ev-charging-hans-urmiller-ring-2",
@@ -5357,7 +5536,8 @@
    "website": "https://www.epowerdirect.com/chargePort/be-5168-8",
    "lat": 47.90071,
    "lon": 11.42905,
-   "osm": "node/8911678326"
+   "osm": "node/8911678326",
+   "unnamed": true
   },
   {
    "id": "wolfratshausen-ewe-go-mcdonald-s-wolfratshausen",
@@ -5513,7 +5693,7 @@
    "x": -4794.7,
    "y": 3622.8,
    "top": 115.7,
-   "near": "Bergkramer",
+   "near": "Münsinger Straße",
    "lat": 47.90608,
    "lon": 11.40156,
    "osm": "node/12222386813"
@@ -5736,6 +5916,19 @@
    "osm": "node/3855710085"
   },
   {
+   "id": "wolfratshausen-wolfratshausen",
+   "name": "Wolfratshausen",
+   "category": "transport",
+   "kind": "Train station",
+   "x": -2915.6,
+   "y": 4622.5,
+   "top": 5.5,
+   "near": "Bahnhofstraße",
+   "lat": 47.91453,
+   "lon": 11.4271,
+   "osm": "node/2512798123"
+  },
+  {
    "id": "wolfratshausen-wolfratshausen-s",
    "name": "Wolfratshausen (S)",
    "category": "transport",
@@ -5774,5 +5967,1008 @@
    "lon": 11.42729,
    "osm": "node/4882246654"
   }
+ ],
+ "placesUpdated": "2026-12-23",
+ "benches": [
+  [
+   -1131.9,
+   2941.9,
+   null
+  ],
+  [
+   -1098.6,
+   2823.4,
+   null
+  ],
+  [
+   -1310.6,
+   3565.3,
+   null
+  ],
+  [
+   -1185.3,
+   3366.9,
+   null
+  ],
+  [
+   -1184.2,
+   3362.5,
+   null
+  ],
+  [
+   -1238.5,
+   3953.9,
+   null
+  ],
+  [
+   -1573.0,
+   3684.2,
+   null
+  ],
+  [
+   -1467.2,
+   3749.7,
+   null
+  ],
+  [
+   -2477.7,
+   3077.2,
+   null
+  ],
+  [
+   -2428.8,
+   5493.0,
+   null
+  ],
+  [
+   -2559.4,
+   5816.8,
+   null
+  ],
+  [
+   -1658.0,
+   2484.5,
+   null
+  ],
+  [
+   -1575.7,
+   2863.3,
+   null
+  ],
+  [
+   -1758.1,
+   2670.6,
+   null
+  ],
+  [
+   -2133.5,
+   3245.2,
+   null
+  ],
+  [
+   -1961.2,
+   2978.8,
+   null
+  ],
+  [
+   -2233.7,
+   3229.8,
+   null
+  ],
+  [
+   -1709.8,
+   3805.9,
+   null
+  ],
+  [
+   -1424.8,
+   3722.3,
+   null
+  ],
+  [
+   -1961.5,
+   3389.8,
+   null
+  ],
+  [
+   -2350.8,
+   3157.3,
+   null
+  ],
+  [
+   -3304.5,
+   5671.5,
+   null
+  ],
+  [
+   -2950.5,
+   4507.9,
+   null
+  ],
+  [
+   -2948.2,
+   4528.4,
+   null
+  ],
+  [
+   -2946.0,
+   4544.4,
+   null
+  ],
+  [
+   -2642.0,
+   2976.4,
+   null
+  ],
+  [
+   -3462.1,
+   2981.7,
+   null
+  ],
+  [
+   -3607.1,
+   3146.1,
+   null
+  ],
+  [
+   -3419.7,
+   3648.9,
+   null
+  ],
+  [
+   -3416.1,
+   3650.3,
+   null
+  ],
+  [
+   -3318.5,
+   3769.4,
+   null
+  ],
+  [
+   -3508.8,
+   4281.6,
+   null
+  ],
+  [
+   -3510.6,
+   4286.3,
+   null
+  ],
+  [
+   -2938.5,
+   4526.0,
+   null
+  ],
+  [
+   -2937.5,
+   4531.3,
+   null
+  ],
+  [
+   -2936.0,
+   4540.5,
+   null
+  ],
+  [
+   -2935.1,
+   4546.0,
+   null
+  ],
+  [
+   -2933.8,
+   4556.7,
+   null
+  ],
+  [
+   -1965.7,
+   3388.0,
+   null
+  ],
+  [
+   -1743.5,
+   3534.2,
+   null
+  ],
+  [
+   -1578.5,
+   3637.7,
+   null
+  ],
+  [
+   -2186.3,
+   4138.3,
+   null
+  ],
+  [
+   -2203.4,
+   4157.2,
+   null
+  ],
+  [
+   -2230.9,
+   4190.0,
+   null
+  ],
+  [
+   -2192.5,
+   4210.8,
+   null
+  ],
+  [
+   -2087.3,
+   4220.0,
+   null
+  ],
+  [
+   -2086.8,
+   4220.5,
+   null
+  ],
+  [
+   -2087.9,
+   4220.7,
+   null
+  ],
+  [
+   -2087.4,
+   4221.1,
+   null
+  ],
+  [
+   -2088.6,
+   4221.4,
+   null
+  ],
+  [
+   -2088.1,
+   4221.8,
+   null
+  ],
+  [
+   -2089.3,
+   4222.0,
+   null
+  ],
+  [
+   -2088.8,
+   4222.4,
+   null
+  ],
+  [
+   -2944.4,
+   4557.1,
+   null
+  ],
+  [
+   -2748.2,
+   4518.1,
+   null
+  ],
+  [
+   -3110.2,
+   5834.2,
+   null
+  ],
+  [
+   -3023.6,
+   5976.6,
+   null
+  ],
+  [
+   -2835.5,
+   6673.2,
+   null
+  ],
+  [
+   -1886.8,
+   3484.3,
+   null
+  ],
+  [
+   -1812.3,
+   3530.3,
+   null
+  ],
+  [
+   -1735.5,
+   3579.4,
+   null
+  ],
+  [
+   -1737.9,
+   3577.9,
+   null
+  ],
+  [
+   -3028.1,
+   3862.7,
+   null
+  ],
+  [
+   -3635.8,
+   4233.9,
+   null
+  ],
+  [
+   -3637.2,
+   4231.4,
+   null
+  ],
+  [
+   -3627.6,
+   4234.0,
+   null
+  ],
+  [
+   -3626.2,
+   4231.3,
+   null
+  ],
+  [
+   -3456.3,
+   4414.8,
+   null
+  ],
+  [
+   -3466.2,
+   4389.7,
+   null
+  ],
+  [
+   -3467.2,
+   4451.3,
+   null
+  ],
+  [
+   -3471.9,
+   4470.8,
+   null
+  ],
+  [
+   -3462.0,
+   4508.1,
+   null
+  ],
+  [
+   -3439.1,
+   4561.2,
+   null
+  ],
+  [
+   -3430.4,
+   4591.7,
+   null
+  ],
+  [
+   -3546.9,
+   4353.9,
+   null
+  ],
+  [
+   -1471.7,
+   3747.8,
+   null
+  ],
+  [
+   -1994.5,
+   3418.8,
+   null
+  ],
+  [
+   -3605.6,
+   3870.7,
+   null
+  ],
+  [
+   -3567.2,
+   3855.0,
+   null
+  ],
+  [
+   -3528.4,
+   3831.7,
+   null
+  ],
+  [
+   -3577.5,
+   3889.3,
+   null
+  ],
+  [
+   -3534.2,
+   3876.2,
+   null
+  ],
+  [
+   -3753.8,
+   4301.9,
+   null
+  ],
+  [
+   -3745.6,
+   4372.3,
+   null
+  ],
+  [
+   -3731.7,
+   4593.3,
+   null
+  ],
+  [
+   -3566.8,
+   4805.2,
+   null
+  ],
+  [
+   -3588.1,
+   4773.9,
+   null
+  ],
+  [
+   -3577.9,
+   4815.5,
+   null
+  ],
+  [
+   -3926.1,
+   4447.7,
+   null
+  ],
+  [
+   -3527.0,
+   4412.7,
+   null
+  ],
+  [
+   -3503.8,
+   4556.2,
+   null
+  ],
+  [
+   -3506.3,
+   4550.8,
+   null
+  ],
+  [
+   -3518.5,
+   4510.9,
+   null
+  ],
+  [
+   -3479.3,
+   4591.2,
+   null
+  ],
+  [
+   -3393.7,
+   4536.9,
+   null
+  ],
+  [
+   -3391.4,
+   4541.9,
+   null
+  ],
+  [
+   -3452.0,
+   4525.5,
+   null
+  ],
+  [
+   -3270.6,
+   4456.6,
+   null
+  ],
+  [
+   -3629.2,
+   4375.5,
+   null
+  ],
+  [
+   -3659.6,
+   4365.9,
+   null
+  ],
+  [
+   -2121.0,
+   4018.1,
+   null
+  ],
+  [
+   -2318.0,
+   3874.1,
+   null
+  ],
+  [
+   -2363.5,
+   3916.6,
+   null
+  ],
+  [
+   -2407.7,
+   3970.3,
+   null
+  ],
+  [
+   -1569.0,
+   3685.9,
+   null
+  ],
+  [
+   -2452.1,
+   3809.6,
+   null
+  ],
+  [
+   -2189.2,
+   3811.2,
+   null
+  ],
+  [
+   -1865.4,
+   3417.9,
+   null
+  ],
+  [
+   -1613.4,
+   3089.1,
+   null
+  ],
+  [
+   -1613.5,
+   3092.9,
+   null
+  ],
+  [
+   -1128.6,
+   2914.4,
+   null
+  ],
+  [
+   -1579.9,
+   2965.9,
+   null
+  ],
+  [
+   -1572.4,
+   2975.3,
+   null
+  ],
+  [
+   -1575.9,
+   2975.0,
+   null
+  ],
+  [
+   -1858.8,
+   2844.8,
+   null
+  ],
+  [
+   -1737.5,
+   3537.4,
+   null
+  ],
+  [
+   -1983.3,
+   2766.1,
+   null
+  ],
+  [
+   -2022.8,
+   2739.2,
+   null
+  ],
+  [
+   -2014.7,
+   2762.5,
+   null
+  ],
+  [
+   -2285.2,
+   4619.8,
+   null
+  ],
+  [
+   -2073.2,
+   4947.1,
+   null
+  ],
+  [
+   -3345.5,
+   5018.3,
+   null
+  ],
+  [
+   -3135.7,
+   5357.9,
+   null
+  ],
+  [
+   -2955.7,
+   5283.1,
+   null
+  ],
+  [
+   -3551.5,
+   4351.9,
+   null
+  ],
+  [
+   -3512.4,
+   4291.5,
+   null
+  ],
+  [
+   -3419.6,
+   4124.9,
+   null
+  ],
+  [
+   -3652.3,
+   3562.2,
+   null
+  ],
+  [
+   -3656.6,
+   3561.5,
+   null
+  ],
+  [
+   -3712.7,
+   4705.6,
+   null
+  ],
+  [
+   -3761.5,
+   4084.7,
+   null
+  ],
+  [
+   -3633.8,
+   4688.6,
+   null
+  ],
+  [
+   -2902.5,
+   4902.6,
+   null
+  ],
+  [
+   -3609.1,
+   3981.6,
+   null
+  ],
+  [
+   -3597.5,
+   3996.3,
+   null
+  ],
+  [
+   -3585.8,
+   4030.7,
+   null
+  ],
+  [
+   -3573.5,
+   4044.1,
+   null
+  ],
+  [
+   -3583.8,
+   4159.3,
+   null
+  ],
+  [
+   -3618.5,
+   4341.4,
+   null
+  ],
+  [
+   -3663.7,
+   3691.7,
+   null
+  ],
+  [
+   -3387.5,
+   4791.9,
+   null
+  ],
+  [
+   -3465.0,
+   4492.6,
+   null
+  ],
+  [
+   -3284.4,
+   5359.8,
+   null
+  ],
+  [
+   -3134.7,
+   4164.4,
+   null
+  ],
+  [
+   -1357.3,
+   3478.8,
+   null
+  ],
+  [
+   -3688.6,
+   3514.0,
+   null
+  ],
+  [
+   -3685.5,
+   3516.5,
+   null
+  ],
+  [
+   -3288.1,
+   3654.2,
+   null
+  ],
+  [
+   -1769.0,
+   3912.2,
+   null
+  ],
+  [
+   -1772.6,
+   3915.0,
+   null
+  ],
+  [
+   -2323.6,
+   3648.3,
+   null
+  ],
+  [
+   -1816.7,
+   3320.8,
+   null
+  ],
+  [
+   -1821.2,
+   3353.4,
+   null
+  ],
+  [
+   -1830.9,
+   3338.4,
+   null
+  ],
+  [
+   -2426.9,
+   4142.4,
+   null
+  ],
+  [
+   -3612.6,
+   4342.8,
+   null
+  ],
+  [
+   -3537.1,
+   4349.5,
+   null
+  ],
+  [
+   -3538.5,
+   4347.6,
+   null
+  ],
+  [
+   -3274.5,
+   4436.0,
+   null
+  ],
+  [
+   -2837.1,
+   3110.9,
+   null
+  ],
+  [
+   -2839.9,
+   3112.2,
+   null
+  ],
+  [
+   -3075.2,
+   4533.6,
+   null
+  ],
+  [
+   -2739.7,
+   4519.6,
+   null
+  ],
+  [
+   -2269.8,
+   4606.2,
+   null
+  ],
+  [
+   -2850.4,
+   4204.8,
+   null
+  ],
+  [
+   -2848.2,
+   4202.2,
+   null
+  ],
+  [
+   -2416.7,
+   4052.4,
+   null
+  ],
+  [
+   -3505.2,
+   3945.4,
+   null
+  ],
+  [
+   -3525.5,
+   4367.2,
+   null
+  ],
+  [
+   -3173.1,
+   5759.7,
+   null
+  ],
+  [
+   -2691.5,
+   4950.6,
+   null
+  ],
+  [
+   -2464.7,
+   3894.5,
+   null
+  ],
+  [
+   -2394.0,
+   3928.9,
+   null
+  ],
+  [
+   -2416.0,
+   3926.7,
+   null
+  ],
+  [
+   -3599.6,
+   4547.9,
+   null
+  ],
+  [
+   -3469.9,
+   4637.8,
+   null
+  ],
+  [
+   -2831.0,
+   4644.4,
+   null
+  ],
+  [
+   -2831.9,
+   4640.1,
+   null
+  ],
+  [
+   -2824.9,
+   4673.1,
+   null
+  ],
+  [
+   -2825.8,
+   4668.8,
+   null
+  ],
+  [
+   -2823.9,
+   4702.5,
+   null
+  ],
+  [
+   -2824.5,
+   4699.0,
+   null
+  ],
+  [
+   -2226.1,
+   4206.2,
+   null
+  ],
+  [
+   -1585.7,
+   3721.2,
+   null
+  ],
+  [
+   -1587.9,
+   3720.9,
+   null
+  ],
+  [
+   -1598.8,
+   3718.9,
+   null
+  ],
+  [
+   -1582.3,
+   3709.2,
+   null
+  ],
+  [
+   -2438.4,
+   3849.8,
+   null
+  ],
+  [
+   -1781.1,
+   4172.8,
+   null
+  ],
+  [
+   -2050.4,
+   4689.0,
+   null
+  ],
+  [
+   -2924.6,
+   4754.5,
+   null
+  ],
+  [
+   -2932.9,
+   4677.8,
+   null
+  ],
+  [
+   -2938.2,
+   4667.5,
+   null
+  ],
+  [
+   -2982.5,
+   4475.1,
+   null
+  ],
+  [
+   -2006.3,
+   3634.9,
+   null
+  ],
+  [
+   -2012.3,
+   3630.6,
+   null
+  ],
+  [
+   -2858.2,
+   4889.6,
+   null
+  ],
+  [
+   -2828.6,
+   4880.7,
+   null
+  ],
+  [
+   -2824.5,
+   4880.9,
+   null
+  ],
+  [
+   -3399.3,
+   5001.1,
+   null
+  ]
  ]
 }
