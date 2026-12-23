@@ -604,8 +604,23 @@ function select(place: Place) {
     title.value?.focus({ preventScroll: true });
   });
 }
+// Only explicit town choices belong in the trail. Panning and bus rides
+// can cross the same boundary repeatedly.
+const previousTowns = ref<string[]>([]);
+const hasDetail = computed(() => Boolean(inspection.value || riding.value || selected.value || filtering.value));
+const canGoBack = computed(() => Boolean(stop.value) || hasDetail.value || previousTowns.value.length > 0 || town.value !== first.key);
+function headerBack() {
+  if (stop.value) return leave();
+  if (hasDetail.value) return back();
+  void travel(previousTowns.value.pop() ?? first.key, false);
+  void nextTick(() => {
+    if (!canGoBack.value) panel.value?.querySelector("select")?.focus({ preventScroll: true });
+  });
+}
+
 /** Travels to another town. A search or category stays on, so the same question gets the answer over there. */
-async function travel(key: string) {
+async function travel(key: string, record = true) {
+  if (record && town.value !== key) previousTowns.value.push(town.value);
   getOff();
   selected.value = undefined;
   town.value = key;
@@ -1080,7 +1095,7 @@ onBeforeUnmount(() => {
     <section ref="panel" class="panel" :class="{ compact: narrow && !expanded && !stop, preview: selected || riding }" :aria-label="tr('Find a place', 'Ort suchen')">
       <SheetHandle v-if="narrow && !stop" ref="sheetHandle" v-model="expanded" />
       <header>
-        <a href="https://alexop.dev/lab/" class="icon" :aria-label="tr('Back to the Lab on alexop.dev', 'Zurück zum Lab auf alexop.dev')"><CityIcon name="back" /></a>
+        <button v-if="canGoBack" class="icon" :aria-label="tr('Back', 'Zurück')" @click="headerBack"><CityIcon name="back" /></button>
         <div>
           <h1>{{ info.name }}</h1>
           <p>{{ town === first.key ? tr("My town in 3D", "Meine Stadt in 3D") : tr("Next door in 3D", "Nachbarort in 3D") }}<template v-if="places.length"> · {{ places.length }} {{ places.length === 1 ? tr("place", "Ort") : tr("places", "Orte") }}</template></p>
