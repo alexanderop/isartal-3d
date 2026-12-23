@@ -7,7 +7,7 @@ describe("unnamed places", () => {
   it.each(towns)("keeps every OSM name and distinguishes unnamed sites in $name", async (town) => {
     const { places } = await town.atlas();
     const generated = places.filter(place => place.unnamed);
-    expect(generated.length).toBeGreaterThan(0);
+    if (!town.nature) expect(generated.length).toBeGreaterThan(0);
     for (const place of generated) expect(displayName(place)).toContain(place.address ?? place.near);
     expect(new Set(generated.map(displayName)).size).toBe(generated.length);
     for (const place of places.filter(place => !place.unnamed)) expect(displayName(place)).toBe(place.name);

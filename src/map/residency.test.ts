@@ -21,7 +21,7 @@ it("retains a full bus route across a boundary, then evicts distant towns after 
 });
 
 it("uses separate arrival and departure thresholds to avoid thrashing", () => {
-  const near = { x: -2850, y: 4350, distance: 600 };
+  const near = { x: -2600, y: 3990, distance: 600 };
   expect(residentTowns(near, true, new Map(), "wolfratshausen", []).has("geretsried")).toBe(false);
   expect(residentTowns(near, true, loaded, "wolfratshausen", []).has("geretsried")).toBe(true);
 });
@@ -41,4 +41,15 @@ it("forgets ground, boundaries and old model identities on both rounds of a trip
     expect(world.cityAt(53, 252)).toBeUndefined();
     expect(world.bounds()).toEqual(bounds);
   }
+});
+
+it("does not fetch a model for an empty corner of its surrounding rectangle", () => {
+  const close = { x: 1350, y: -520, distance: 100 };
+  expect(residentTowns(close, false, new Map(), "geretsried", [])).toEqual(new Set(["geretsried"]));
+});
+
+it("keeps the existing model under the selected forest on phones", () => {
+  const forest = { x: 2465, y: -687, distance: 200 };
+  expect(residentTowns(forest, true, new Map(), "wolfratshauser-forst", []))
+    .toEqual(new Set(["wolfratshauser-forst", "geretsried"]));
 });

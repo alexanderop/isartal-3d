@@ -13,8 +13,9 @@ export type Street = [name: string, x: number, y: number, dx: number, dy: number
 A pitch whose lines get painted: centre, angle in radians, length and width in metres.
 */
 export type Mark = [sport: string, x: number, y: number, angle: number, length: number, width: number];
-interface Header {
+export interface Header {
   unit: number;
+  edgeEnds?: number[];
   step: number;
   chunk: number;
   columns: number;

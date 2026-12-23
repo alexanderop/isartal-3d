@@ -1,0 +1,66 @@
+{
+ "districts": [
+  {
+   "name": "Pupplinger Au",
+   "size": "village",
+   "x": -1096,
+   "y": 4192,
+   "ground": 5
+  },
+  {
+   "name": "Isar",
+   "size": "water",
+   "x": -1804,
+   "y": 6006,
+   "ground": -2
+  }
+ ],
+ "benches": [
+  [
+   -1132.0,
+   4218.3,
+   null
+  ],
+  [
+   -1686.9,
+   5341.2,
+   null
+  ],
+  [
+   -1205.9,
+   3979.5,
+   null
+  ],
+  [
+   -655.5,
+   3414.5,
+   null
+  ],
+  [
+   -2114.9,
+   5276.1,
+   null
+  ],
+  [
+   -1992.1,
+   6199.0,
+   null
+  ]
+ ],
+ "placesUpdated": "2026-12-22",
+ "places": [
+  {
+   "id": "pupplinger-au-flosslaende-isar",
+   "name": "Floßlände Isar",
+   "category": "play",
+   "kind": "Boat launch",
+   "x": -1551.5,
+   "y": 4934.9,
+   "top": 4.1,
+   "near": "Austraße",
+   "lat": 47.91695,
+   "lon": 11.44548,
+   "osm": "node/315893757"
+  }
+ ]
+}

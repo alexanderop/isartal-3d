@@ -1,5 +1,7 @@
 import { BufferAttribute, BufferGeometry, Color, Mesh, ShaderMaterial, Vector3 } from "three";
 import { lift, type Alps } from "./alps";
+import { distanceToOutline } from "./overview";
+import { distanceTo, towns } from "./towns";
 import type { Look } from "./sky";
 
 /**
@@ -9,16 +11,26 @@ const snowLine = (day: Date) => 1650 - 950 * Math.cos(((day.getMonth() + day.get
 
 function surface({ columns, rows, step, left, south, heights }: Alps) {
   const position = new Float32Array(columns * rows * 3);
+  // The Alps exaggerate altitude. Fade them out before they could rise
+  // through the actual valley terrain. Compute this once on the 250 m grid.
+  const clearance = new Float32Array(columns * rows).fill(1600);
   const index: number[] = [];
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < columns; i++) {
       const n = j * columns + i;
-      position.set([left + i * step, heights[n] * lift, -(south + j * step)], n * 3);
+      const x = left + i * step;
+      const y = south + j * step;
+      position.set([x, heights[n] * lift, -y], n * 3);
+      for (const town of towns) {
+        if (distanceTo(town, x, y) >= clearance[n]) continue;
+        clearance[n] = Math.min(clearance[n], distanceToOutline(town.key, x, y));
+      }
       if (i && j) index.push(n - columns - 1, n - columns, n - 1, n - columns, n, n - 1);
     }
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new BufferAttribute(position, 3));
+  geometry.setAttribute("clearance", new BufferAttribute(clearance, 1));
   geometry.setIndex(index);
   geometry.computeVertexNormals();
   return geometry;
@@ -36,8 +48,10 @@ export function createAlps(data: Alps, day: Date) {
       snow: { value: snowLine(day) - data.base },
     },
     vertexShader: /* glsl */ `
-      varying vec3 vNormal2; varying vec3 vWorld; varying float vFar;
+      varying vec3 vNormal2; varying vec3 vWorld; varying float vFar; varying float vClearance;
+      attribute float clearance;
       void main() {
+        vClearance = clearance;
         vNormal2 = normal;
         vWorld = position;
         vec4 view = modelViewMatrix * vec4(position, 1.0);
@@ -45,12 +59,8 @@ export function createAlps(data: Alps, day: Date) {
         gl_Position = projectionMatrix * view;
       }`,
     fragmentShader: /* glsl */ `
-      varying vec3 vNormal2; varying vec3 vWorld; varying float vFar;
+      varying vec3 vNormal2; varying vec3 vWorld; varying float vFar; varying float vClearance;
       uniform vec3 sun; uniform vec3 light; uniform vec3 ambient; uniform vec3 haze; uniform float snow;
-      float reach(vec2 spot, vec2 from, vec2 to) {
-        vec2 way = to - from;
-        return length(spot - from - way * clamp(dot(spot - from, way) / dot(way, way), 0.0, 1.0));
-      }
       void main() {
         vec3 n = normalize(vNormal2);
         float height = vWorld.y / ${lift.toFixed(1)};
@@ -60,10 +70,7 @@ export function createAlps(data: Alps, day: Date) {
         color = mix(color, vec3(0.86, 0.9, 0.97), white);
         color *= ambient + light * max(0.0, dot(n, sun));
         color = mix(color, haze, 1.0 - exp(-vFar / 95000.0));
-        // The foothills rise out of a sea of mist, so the model of the town keeps its clean edge.
-        // The towns form a line from Wolfratshausen past Geretsried to Bad Tölz.
-        float near = min(reach(vWorld.xz, vec2(-3000.0, -4700.0), vec2(0.0)), reach(vWorld.xz, vec2(0.0), vec2(8600.0, 11000.0)));
-        float shown = smoothstep(7000.0, 14000.0, near) * smoothstep(20.0, 420.0, height);
+        float shown = smoothstep(400.0, 1300.0, vClearance) * smoothstep(20.0, 420.0, height);
         // Invisible ground must not hide what lies below the town.
         if (shown < 0.01) discard;
         gl_FragColor = vec4(color, shown);

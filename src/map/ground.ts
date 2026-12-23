@@ -66,15 +66,15 @@ export function createGround(city: City, anisotropy: number) {
   const everything: Patch = { x: 0, y: 0, width: city.width, depth: city.depth };
 
   function surface(patch: Patch, size: number, background: string, canvas = document.createElement("canvas")) {
-    const width = size;
-    const height = Math.round((size * patch.depth) / patch.width);
+    const scale = size / Math.max(patch.width, patch.depth);
+    const width = Math.round(scale * patch.width);
+    const height = Math.round(scale * patch.depth);
     if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
     const context = canvas.getContext("2d");
     if (!context) throw new Error("Canvas is not available");
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.fillStyle = background;
     context.fillRect(0, 0, width, height);
-    const scale = size / patch.width;
     context.setTransform(scale, 0, 0, -scale, width / 2 - patch.x * scale, height / 2 + patch.y * scale);
     return { canvas, context };
   }
@@ -166,4 +166,55 @@ function traceFootprints(city: City) {
     path.closePath();
   }
   return path;
+}
+
+/** One small texture for a distant model. Its exact boundary clips the coarse grid.
+ * Streets and rooftops are painted into the landscape instead of drawn as meshes. */
+export function distantGround(city: City, size: number) {
+  const scale = size / Math.max(city.width, city.depth);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(city.width * scale);
+  canvas.height = Math.round(city.depth * scale);
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas is not available");
+  context.setTransform(canvas.width / city.width, 0, 0, -canvas.height / city.depth, canvas.width / 2, canvas.height / 2);
+  const edge = city.section("edge");
+  const count = edge.length / 3;
+  const border = new Path2D();
+  let start = 0;
+  for (const end of city.edgeEnds ?? [count]) {
+    border.moveTo(edge[start] * city.unit, edge[count + start] * city.unit);
+    for (let i = start + 1; i < end; i++) border.lineTo(edge[i] * city.unit, edge[count + i] * city.unit);
+    border.closePath();
+    start = end;
+  }
+  context.clip(border);
+  context.fillStyle = base.day;
+  context.fillRect(-city.width / 2, -city.depth / 2, city.width, city.depth);
+  for (const layer of traceAreas(city)) fillLayer(context, layer, "day");
+
+  const roads = city.section("roads");
+  const points = city.section("roadPoints");
+  const lines = roads.length / 3;
+  const path = new Path2D();
+  let cursor = 0;
+  for (let n = 0; n < lines; n++) {
+    const end = cursor + roads[2 * lines + n];
+    if ((roads[n] & 7) <= 2) {
+      path.moveTo(points[cursor] * city.unit, points[points.length / 2 + cursor] * city.unit);
+      for (let i = cursor + 1; i < end; i++) path.lineTo(points[i] * city.unit, points[points.length / 2 + i] * city.unit);
+    }
+    cursor = end;
+  }
+  context.strokeStyle = "#676b71";
+  context.lineWidth = 10;
+  context.stroke(path);
+  const houses = city.section("buildingOrigins");
+  context.fillStyle = "#be9074";
+  for (let i = 0; i < houses.length / 3; i++) {
+    context.fillRect(houses[i] * city.unit - 7, houses[houses.length / 3 + i] * city.unit - 7, 14, 14);
+  }
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
 }

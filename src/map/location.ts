@@ -9,16 +9,16 @@ type Point = { x: number; y: number };
 
 /**
  * Local quadratic fit to tools/town.py's to_utm(lon, lat) minus ORIGIN.
- * Least squares on a 0.01° grid extending 0.2° each way from the town.
- * Maximum grid error is 7 cm. Never extrapolate it to a distant visitor.
+ * Least squares on a 0.01° grid extending 0.24° each way from the town.
+ * Maximum grid error is 12 cm. Never extrapolate it to a distant visitor.
  */
 export function onMap(latitude: number, longitude: number): Point | undefined {
   const u = longitude - 11.46;
   const v = latitude - 47.87;
-  if (Math.abs(u) > 0.2 || Math.abs(v) > 0.2) return;
+  if (Math.abs(u) > 0.24 || Math.abs(v) > 0.24) return;
   return {
-    x: -300.108 + 74775.714 * u - 3540.866 * v - 2.791 * u * u - 28.202 * v * v - 1440.887 * u * v,
-    y: -248.911 + 2382.449 * u + 111133.138 * v + 484.746 * u * u + 7.937 * v * v - 8.298 * u * v,
+    x: -300.108 + 74775.642 * u - 3540.869 * v - 2.791 * u * u - 28.202 * v * v - 1440.888 * u * v,
+    y: -248.911 + 2382.442 * u + 111133.128 * v + 484.745 * u * u + 7.935 * v * v - 8.298 * u * v,
   };
 }
 
@@ -30,9 +30,9 @@ export function nearestTown(latitude: number, longitude: number) {
     // Invert the linear part of the local projection for the town centres.
     const east = x + 300.108;
     const north = y + 248.911;
-    const determinant = 74775.714 * 111133.138 + 3540.866 * 2382.449;
-    const lat = 47.87 + (74775.714 * north - 2382.449 * east) / determinant;
-    const lon = 11.46 + (111133.138 * east + 3540.866 * north) / determinant;
+    const determinant = 74775.642 * 111133.128 + 3540.869 * 2382.442;
+    const lat = 47.87 + (74775.642 * north - 2382.442 * east) / determinant;
+    const lon = 11.46 + (111133.128 * east + 3540.869 * north) / determinant;
     return Math.sin((latitude - lat) * rad / 2) ** 2 +
       Math.cos(latitude * rad) * Math.cos(lat * rad) * Math.sin((longitude - lon) * rad / 2) ** 2;
   };

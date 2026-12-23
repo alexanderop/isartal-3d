@@ -1,0 +1,2808 @@
+{
+ "districts": [
+  {
+   "name": "Degerndorf",
+   "size": "village",
+   "x": -6380,
+   "y": 626,
+   "ground": 102
+  },
+  {
+   "name": "Ammerland",
+   "size": "village",
+   "x": -9590,
+   "y": 3064,
+   "ground": 38
+  },
+  {
+   "name": "Münsing",
+   "size": "village",
+   "x": -7187,
+   "y": 3194,
+   "ground": 84
+  },
+  {
+   "name": "Ambach",
+   "size": "hamlet",
+   "x": -9588,
+   "y": -820,
+   "ground": 21
+  },
+  {
+   "name": "Weidenkam",
+   "size": "hamlet",
+   "x": -8545,
+   "y": -910,
+   "ground": 72
+  },
+  {
+   "name": "Weipertshausen",
+   "size": "hamlet",
+   "x": -8312,
+   "y": 5442,
+   "ground": 79
+  },
+  {
+   "name": "Bolzwang",
+   "size": "hamlet",
+   "x": -5040,
+   "y": 905,
+   "ground": 127
+  },
+  {
+   "name": "Holzhausen am Starnberger See",
+   "size": "village",
+   "x": -8673,
+   "y": 515,
+   "ground": 53
+  },
+  {
+   "name": "Sonderham",
+   "size": "hamlet",
+   "x": -6204,
+   "y": -215,
+   "ground": 116
+  },
+  {
+   "name": "Attenkam",
+   "size": "hamlet",
+   "x": -7619,
+   "y": 409,
+   "ground": 90
+  },
+  {
+   "name": "Sankt Heinrich",
+   "size": "village",
+   "x": -9302,
+   "y": -5610,
+   "ground": 17
+  },
+  {
+   "name": "Reichenkam",
+   "size": "hamlet",
+   "x": -8892,
+   "y": 1326,
+   "ground": 64
+  },
+  {
+   "name": "Staudach",
+   "size": "hamlet",
+   "x": -9017,
+   "y": 2830,
+   "ground": 52
+  },
+  {
+   "name": "Birklkam",
+   "size": "hamlet",
+   "x": -8029,
+   "y": -1037,
+   "ground": 83
+  },
+  {
+   "name": "Strobelmühle",
+   "size": "hamlet",
+   "x": -8127,
+   "y": -1202,
+   "ground": 59
+  },
+  {
+   "name": "Buchsee",
+   "size": "hamlet",
+   "x": -6675,
+   "y": 5222,
+   "ground": 80
+  },
+  {
+   "name": "Pischetsried",
+   "size": "hamlet",
+   "x": -8988,
+   "y": -4624,
+   "ground": 22
+  },
+  {
+   "name": "Schechen",
+   "size": "hamlet",
+   "x": -9271,
+   "y": -7425,
+   "ground": 18
+  },
+  {
+   "name": "Mandl am See",
+   "size": "hamlet",
+   "x": -9168,
+   "y": -4187,
+   "ground": 18
+  },
+  {
+   "name": "Buchscharn",
+   "size": "hamlet",
+   "x": -9293,
+   "y": -3313,
+   "ground": 14
+  },
+  {
+   "name": "Oberambach",
+   "size": "hamlet",
+   "x": -8986,
+   "y": -396,
+   "ground": 70
+  },
+  {
+   "name": "Bergkramer",
+   "size": "hamlet",
+   "x": -4538,
+   "y": 3428,
+   "ground": 94
+  },
+  {
+   "name": "Wimpasing",
+   "size": "hamlet",
+   "x": -9092,
+   "y": 3289,
+   "ground": 60
+  },
+  {
+   "name": "Ried",
+   "size": "hamlet",
+   "x": -9042,
+   "y": 3803,
+   "ground": 69
+  },
+  {
+   "name": "Seeheim",
+   "size": "hamlet",
+   "x": -9767,
+   "y": 935,
+   "ground": 25
+  }
+ ],
+ "benches": [
+  [
+   -6141.1,
+   -728.6,
+   null
+  ],
+  [
+   -9361.0,
+   -5076.6,
+   null
+  ],
+  [
+   -9362.6,
+   -5067.3,
+   null
+  ],
+  [
+   -9270.0,
+   -4960.3,
+   null
+  ],
+  [
+   -9285.9,
+   -3234.4,
+   null
+  ],
+  [
+   -9307.0,
+   -3103.3,
+   null
+  ],
+  [
+   -9335.2,
+   -2876.5,
+   null
+  ],
+  [
+   -9344.0,
+   -2831.5,
+   null
+  ],
+  [
+   -9342.5,
+   -2847.2,
+   null
+  ],
+  [
+   -9382.8,
+   -2689.0,
+   null
+  ],
+  [
+   -9390.9,
+   -2658.6,
+   null
+  ],
+  [
+   -9403.9,
+   -2567.1,
+   null
+  ],
+  [
+   -9733.7,
+   -533.1,
+   null
+  ],
+  [
+   -9678.1,
+   -397.2,
+   null
+  ],
+  [
+   -9102.7,
+   -796.3,
+   null
+  ],
+  [
+   -8977.2,
+   254.8,
+   null
+  ],
+  [
+   -8991.8,
+   266.1,
+   null
+  ],
+  [
+   -8996.5,
+   290.7,
+   null
+  ],
+  [
+   -8999.3,
+   321.1,
+   null
+  ],
+  [
+   -6864.8,
+   2431.5,
+   null
+  ],
+  [
+   -6861.5,
+   2449.8,
+   null
+  ],
+  [
+   -6809.2,
+   13.6,
+   null
+  ],
+  [
+   -9550.8,
+   -1837.5,
+   null
+  ],
+  [
+   -9538.2,
+   -1891.2,
+   null
+  ],
+  [
+   -9531.8,
+   -1909.4,
+   null
+  ],
+  [
+   -9524.7,
+   -1940.0,
+   null
+  ],
+  [
+   -9504.3,
+   -2041.1,
+   null
+  ],
+  [
+   -9502.1,
+   -2056.1,
+   null
+  ],
+  [
+   -9405.6,
+   -2547.1,
+   null
+  ],
+  [
+   -9366.5,
+   -2753.1,
+   null
+  ],
+  [
+   -9289.2,
+   -3289.0,
+   null
+  ],
+  [
+   -5403.7,
+   849.3,
+   null
+  ],
+  [
+   -6294.5,
+   760.1,
+   null
+  ],
+  [
+   -7621.4,
+   421.6,
+   null
+  ],
+  [
+   -9530.1,
+   -6260.6,
+   null
+  ],
+  [
+   -9783.0,
+   -6087.2,
+   null
+  ],
+  [
+   -9690.9,
+   -5996.2,
+   null
+  ],
+  [
+   -9435.6,
+   -5773.8,
+   null
+  ],
+  [
+   -6520.7,
+   3134.0,
+   null
+  ],
+  [
+   -7201.1,
+   2579.4,
+   null
+  ],
+  [
+   -7242.7,
+   2345.0,
+   null
+  ],
+  [
+   -7400.7,
+   1865.0,
+   null
+  ],
+  [
+   -7324.3,
+   1362.4,
+   null
+  ],
+  [
+   -7555.5,
+   653.4,
+   null
+  ],
+  [
+   -7629.7,
+   271.7,
+   null
+  ],
+  [
+   -7608.3,
+   -137.5,
+   null
+  ],
+  [
+   -9162.5,
+   -1303.7,
+   null
+  ],
+  [
+   -7223.7,
+   3684.8,
+   null
+  ],
+  [
+   -7228.0,
+   3629.5,
+   null
+  ],
+  [
+   -7224.8,
+   3654.8,
+   null
+  ],
+  [
+   -7020.9,
+   4031.9,
+   null
+  ],
+  [
+   -7363.8,
+   3897.3,
+   null
+  ],
+  [
+   -7245.5,
+   458.4,
+   null
+  ],
+  [
+   -7051.9,
+   2979.9,
+   null
+  ],
+  [
+   -6013.7,
+   497.6,
+   null
+  ],
+  [
+   -5477.3,
+   -679.8,
+   null
+  ],
+  [
+   -5580.2,
+   2836.3,
+   null
+  ],
+  [
+   -5579.1,
+   2838.1,
+   null
+  ],
+  [
+   -5579.0,
+   2840.1,
+   null
+  ],
+  [
+   -6242.6,
+   3002.3,
+   null
+  ],
+  [
+   -5910.2,
+   -202.5,
+   null
+  ],
+  [
+   -9372.7,
+   -988.1,
+   null
+  ],
+  [
+   -9595.5,
+   -268.3,
+   null
+  ],
+  [
+   -8989.8,
+   81.5,
+   null
+  ],
+  [
+   -8154.0,
+   626.7,
+   null
+  ],
+  [
+   -8734.3,
+   569.8,
+   null
+  ],
+  [
+   -8115.8,
+   -2466.2,
+   null
+  ],
+  [
+   -6341.8,
+   1691.5,
+   null
+  ],
+  [
+   -9049.4,
+   509.9,
+   null
+  ],
+  [
+   -9387.8,
+   547.7,
+   null
+  ],
+  [
+   -9824.2,
+   -307.6,
+   null
+  ],
+  [
+   -8951.9,
+   1032.6,
+   null
+  ],
+  [
+   -8947.5,
+   1136.7,
+   null
+  ],
+  [
+   -8984.9,
+   917.6,
+   null
+  ],
+  [
+   -9005.7,
+   692.1,
+   null
+  ],
+  [
+   -7838.3,
+   3089.8,
+   null
+  ],
+  [
+   -8355.6,
+   461.2,
+   null
+  ],
+  [
+   -8123.2,
+   165.0,
+   null
+  ],
+  [
+   -9748.9,
+   2262.7,
+   null
+  ],
+  [
+   -9796.5,
+   277.2,
+   null
+  ],
+  [
+   -9796.2,
+   254.4,
+   null
+  ],
+  [
+   -9796.0,
+   248.5,
+   null
+  ],
+  [
+   -9794.4,
+   227.4,
+   null
+  ],
+  [
+   -9137.3,
+   2510.7,
+   null
+  ],
+  [
+   -9122.0,
+   2411.2,
+   null
+  ],
+  [
+   -8907.8,
+   1802.6,
+   null
+  ],
+  [
+   -7245.4,
+   3262.2,
+   null
+  ],
+  [
+   -7193.2,
+   2966.5,
+   null
+  ],
+  [
+   -8992.7,
+   312.7,
+   null
+  ],
+  [
+   -6765.0,
+   -5.9,
+   null
+  ],
+  [
+   -9388.2,
+   -2133.0,
+   null
+  ],
+  [
+   -9409.9,
+   -2048.0,
+   null
+  ],
+  [
+   -9394.3,
+   -2053.9,
+   null
+  ],
+  [
+   -9440.6,
+   -2050.3,
+   null
+  ],
+  [
+   -9468.6,
+   347.4,
+   null
+  ],
+  [
+   -9033.9,
+   3603.7,
+   null
+  ],
+  [
+   -7233.8,
+   3683.3,
+   null
+  ],
+  [
+   -7119.6,
+   3778.3,
+   null
+  ],
+  [
+   -5738.7,
+   2764.9,
+   null
+  ],
+  [
+   -5648.9,
+   -308.9,
+   null
+  ],
+  [
+   -8267.7,
+   5452.9,
+   null
+  ],
+  [
+   -7512.5,
+   3259.2,
+   null
+  ],
+  [
+   -7510.3,
+   3262.4,
+   null
+  ],
+  [
+   -9404.4,
+   -2553.9,
+   null
+  ],
+  [
+   -9311.7,
+   -2644.1,
+   null
+  ],
+  [
+   -9315.6,
+   -2628.4,
+   null
+  ],
+  [
+   -9342.6,
+   -2552.6,
+   null
+  ],
+  [
+   -9318.4,
+   -2621.4,
+   null
+  ],
+  [
+   -9323.7,
+   -2653.8,
+   null
+  ],
+  [
+   -9347.5,
+   -2487.2,
+   null
+  ],
+  [
+   -9313.3,
+   -2636.7,
+   null
+  ],
+  [
+   -10020.0,
+   5789.2,
+   null
+  ],
+  [
+   -9016.0,
+   -7503.7,
+   null
+  ],
+  [
+   -8942.7,
+   -961.7,
+   null
+  ]
+ ],
+ "placesUpdated": "2026-12-22",
+ "places": [
+  {
+   "id": "muensing-biohotel-schlossgut-oberambach",
+   "name": "Biohotel Schlossgut Oberambach",
+   "category": "city",
+   "kind": "Hotel",
+   "x": -9026.8,
+   "y": -402.8,
+   "top": 83.8,
+   "building": 686,
+   "near": "Mühlweg",
+   "website": "https://www.schlossgut.de/",
+   "lat": 47.87106,
+   "lon": 11.34334,
+   "osm": "way/37769390"
+  },
+  {
+   "id": "muensing-eckenkreuz",
+   "name": "Eckenkreuz",
+   "category": "city",
+   "kind": "Church",
+   "x": -5584.1,
+   "y": 2838.4,
+   "top": 108.8,
+   "near": "Wolfratshausener Straße",
+   "lat": 47.89924,
+   "lon": 11.39068,
+   "osm": "way/418297257"
+  },
+  {
+   "id": "muensing-feuerwehr-degerndorf",
+   "name": "Feuerwehr Degerndorf",
+   "category": "city",
+   "kind": "Fire station",
+   "x": -6133.6,
+   "y": 1214.2,
+   "top": 108.9,
+   "building": 3967,
+   "address": "Windberg 16",
+   "lat": 47.8848,
+   "lon": 11.38267,
+   "osm": "node/8289407370"
+  },
+  {
+   "id": "muensing-freiwillige-feuerwehr-ammerland",
+   "name": "Freiwillige Feuerwehr Ammerland",
+   "category": "city",
+   "kind": "Fire station",
+   "x": -9451.4,
+   "y": 2967.1,
+   "top": 33.4,
+   "building": 1170,
+   "address": "Kapellenweg",
+   "lat": 47.90147,
+   "lon": 11.33903,
+   "osm": "way/1303326295"
+  },
+  {
+   "id": "muensing-freiwillige-feuerwehr-holzhausen",
+   "name": "Freiwillige Feuerwehr Holzhausen",
+   "category": "city",
+   "kind": "Fire station",
+   "x": -8611.8,
+   "y": 553.3,
+   "top": 64.6,
+   "building": 777,
+   "near": "Breitangerweg",
+   "lat": 47.87954,
+   "lon": 11.34928,
+   "osm": "node/2279318399"
+  },
+  {
+   "id": "muensing-freiwillige-feuerwehr-muensing",
+   "name": "Freiwillige Feuerwehr Münsing",
+   "category": "city",
+   "kind": "Fire station",
+   "x": -7451.7,
+   "y": 3176.0,
+   "top": 97.5,
+   "building": 2720,
+   "address": "Am Labbach 13",
+   "lat": 47.9028,
+   "lon": 11.36585,
+   "osm": "node/2279397424"
+  },
+  {
+   "id": "muensing-freiwillige-feuerwehr-st-heinrich",
+   "name": "Freiwillige Feuerwehr St. Heinrich",
+   "category": "city",
+   "kind": "Fire station",
+   "x": -9172.9,
+   "y": -5182.1,
+   "top": 26.7,
+   "building": 225,
+   "address": "Buchscharnstraße 6",
+   "website": "https://bos-fahrzeuge.info/D26262",
+   "lat": 47.82813,
+   "lon": 11.33946,
+   "osm": "way/429538524"
+  },
+  {
+   "id": "muensing-gemeinde-muensing",
+   "name": "Gemeinde Münsing",
+   "category": "city",
+   "kind": "Town hall",
+   "x": -7381.0,
+   "y": 3178.3,
+   "top": 99.2,
+   "building": 3558,
+   "address": "Weipertshausener Straße 5",
+   "lat": 47.9028,
+   "lon": 11.3668,
+   "osm": "node/2279397837"
+  },
+  {
+   "id": "muensing-gemeindebad",
+   "name": "Gemeindebad",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -10032.4,
+   "y": 4644.6,
+   "top": 17.9,
+   "building": 1532,
+   "near": "Nördliche Seestraße",
+   "lat": 47.91671,
+   "lon": 11.33194,
+   "osm": "node/413979683"
+  },
+  {
+   "id": "muensing-gemeindesaal-pallaufsaal-muensing",
+   "name": "Gemeindesaal Pallaufsaal Münsing",
+   "category": "city",
+   "kind": "Community centre",
+   "x": -7381.6,
+   "y": 3171.5,
+   "top": 99.2,
+   "building": 3558,
+   "address": "Am Labbach 13",
+   "lat": 47.90274,
+   "lon": 11.36679,
+   "osm": "node/2195427373"
+  },
+  {
+   "id": "muensing-hotel-am-see",
+   "name": "Hotel am See",
+   "category": "city",
+   "kind": "Hotel",
+   "x": -9840.8,
+   "y": 3137.4,
+   "top": 28.4,
+   "building": 1267,
+   "address": "Südliche Seestraße 4",
+   "hours": "Mo 11:45-14:45,17:00-20:00; Th-Su 11:45-14:30,17:00-20:00",
+   "phone": "+49 8177 9315-0",
+   "website": "http://www.hotel-am-see.net/",
+   "lat": 47.9031,
+   "lon": 11.3339,
+   "osm": "way/289941394"
+  },
+  {
+   "id": "muensing-kapelle-luigenkam",
+   "name": "Kapelle Luigenkam",
+   "category": "city",
+   "kind": "Church",
+   "x": -9140.0,
+   "y": -1229.9,
+   "top": 59.3,
+   "near": "Luigenkamer Weg",
+   "lat": 47.86365,
+   "lon": 11.3415,
+   "osm": "way/686097178"
+  },
+  {
+   "id": "muensing-landgasthof-schoentag",
+   "name": "Landgasthof Schöntag",
+   "category": "city",
+   "kind": "Hotel",
+   "x": -9210.4,
+   "y": -5521.8,
+   "top": 26.8,
+   "building": 74,
+   "address": "Beuerberger Straße 7",
+   "phone": "+49 8801 90610",
+   "website": "https://schoentag-starnbergersee.de/hotel/",
+   "lat": 47.82509,
+   "lon": 11.33882,
+   "osm": "way/287743454"
+  },
+  {
+   "id": "muensing-landhotel-huber-am-see",
+   "name": "Landhotel Huber am See",
+   "category": "city",
+   "kind": "Hotel",
+   "x": -9756.6,
+   "y": -423.2,
+   "top": 26.3,
+   "building": 504,
+   "address": "Holzbergstraße 7",
+   "hours": "Mo-Su 07:00-24:00",
+   "phone": "+49 8177 932-0",
+   "website": "https://www.landhotel-huber.de/",
+   "lat": 47.87107,
+   "lon": 11.33358,
+   "osm": "way/237089826"
+  },
+  {
+   "id": "muensing-lourdes-kapelle",
+   "name": "Lourdes-Kapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": -9675.7,
+   "y": 2954.8,
+   "top": 23.1,
+   "address": "Kapellenweg 8",
+   "hours": "24/7",
+   "website": "https://www.toelzer-land.de/lourdes-kapelle-in-ammerland.",
+   "lat": 47.90142,
+   "lon": 11.33603,
+   "osm": "node/2934751704"
+  },
+  {
+   "id": "muensing-maria-dank-kapelle",
+   "name": "Maria-Dank-Kapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": -6778.4,
+   "y": -29.9,
+   "top": 151.1,
+   "building": 2161,
+   "near": "Am Weiher",
+   "lat": 47.87379,
+   "lon": 11.37354,
+   "osm": "way/347175267"
+  },
+  {
+   "id": "muensing-mariae-himmelfahrt",
+   "name": "Mariä Himmelfahrt",
+   "category": "city",
+   "kind": "Church",
+   "x": -7372.5,
+   "y": 3228.9,
+   "top": 131.9,
+   "building": 2602,
+   "address": "Am Kirchberg 2",
+   "lat": 47.90325,
+   "lon": 11.36693,
+   "osm": "way/286653642"
+  },
+  {
+   "id": "muensing-muttergotteskapelle",
+   "name": "Muttergotteskapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": -9661.5,
+   "y": -861.9,
+   "top": 31.3,
+   "building": 492,
+   "address": "Seeuferstraße 23",
+   "lat": 47.8671,
+   "lon": 11.33468,
+   "osm": "way/345572947"
+  },
+  {
+   "id": "muensing-pension-kistler",
+   "name": "Pension Kistler",
+   "category": "city",
+   "kind": "Guest house",
+   "x": -6328.4,
+   "y": 543.5,
+   "top": 120.3,
+   "building": 2101,
+   "address": "Dorfstraße 12",
+   "phone": "+49 8171 78567",
+   "website": "https://www.pension-kistler.de/",
+   "lat": 47.87882,
+   "lon": 11.37979,
+   "osm": "node/1049974161"
+  },
+  {
+   "id": "muensing-post",
+   "name": "Post",
+   "category": "city",
+   "kind": "Post office",
+   "x": -6296.0,
+   "y": 3483.4,
+   "top": 103.0,
+   "building": 3172,
+   "address": "Am Schlichtfeld 13",
+   "lat": 47.90524,
+   "lon": 11.38143,
+   "osm": "node/5131220721"
+  },
+  {
+   "id": "muensing-public-toilet-buchscharnstrasse",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9183.8,
+   "y": -5388.3,
+   "top": 25.8,
+   "building": 101,
+   "near": "Buchscharnstraße",
+   "lat": 47.82628,
+   "lon": 11.33923,
+   "osm": "node/12008978263",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-public-toilet-schmiedgasse",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -7224.3,
+   "y": 3245.0,
+   "top": 87.3,
+   "building": 2686,
+   "near": "Schmiedgasse",
+   "lat": 47.90335,
+   "lon": 11.36892,
+   "osm": "node/3827624403",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-public-toilet-am-schwaiblbach",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9361.5,
+   "y": -2305.5,
+   "top": 25.8,
+   "building": 298,
+   "near": "Am Schwaiblbach",
+   "lat": 47.85404,
+   "lon": 11.3381,
+   "osm": "node/4395501532",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-public-toilet-seeleitn",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9785.8,
+   "y": 252.8,
+   "top": 15.8,
+   "near": "Seeleitn",
+   "lat": 47.87716,
+   "lon": 11.33347,
+   "osm": "node/8121423767",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-public-toilet-buchscharnstrasse-2",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9431.0,
+   "y": -4843.8,
+   "top": 16.7,
+   "building": 262,
+   "near": "Buchscharnstraße",
+   "lat": 47.83124,
+   "lon": 11.33615,
+   "osm": "way/1431583109",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-public-toilet-buchscharnstrasse-3",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9341.6,
+   "y": -4893.9,
+   "top": 17.9,
+   "building": 263,
+   "near": "Buchscharnstraße",
+   "lat": 47.83077,
+   "lon": 11.33732,
+   "osm": "way/288797097",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-sankt-koloman",
+   "name": "Sankt Koloman",
+   "category": "city",
+   "kind": "Church",
+   "x": -8537.4,
+   "y": 5640.4,
+   "top": 102.0,
+   "building": 1918,
+   "address": "Weipertshausen 31",
+   "lat": 47.92525,
+   "lon": 11.35234,
+   "osm": "way/308805479"
+  },
+  {
+   "id": "muensing-sankt-peter",
+   "name": "Sankt Peter",
+   "category": "city",
+   "kind": "Church",
+   "x": -9350.6,
+   "y": 3177.2,
+   "top": 61.1,
+   "building": 1358,
+   "address": "Elzerberg 27",
+   "lat": 47.90333,
+   "lon": 11.34047,
+   "osm": "way/289946545"
+  },
+  {
+   "id": "muensing-schlosskapelle-heilige-drei-koenige",
+   "name": "Schlosskapelle Heilige Drei Könige",
+   "category": "city",
+   "kind": "Church",
+   "x": -9768.0,
+   "y": 3373.3,
+   "top": 31.1,
+   "building": 1238,
+   "address": "Nördliche Seestraße 11",
+   "lat": 47.90521,
+   "lon": 11.33497,
+   "osm": "way/289941398"
+  },
+  {
+   "id": "muensing-schullandheim-seeheim",
+   "name": "Schullandheim Seeheim",
+   "category": "city",
+   "kind": "Guest house",
+   "x": -9740.3,
+   "y": 436.0,
+   "top": 44.6,
+   "building": 582,
+   "address": "Seeleitn 57",
+   "lat": 47.87879,
+   "lon": 11.33415,
+   "osm": "node/10979150105"
+  },
+  {
+   "id": "muensing-sparkasse-muensing",
+   "name": "Sparkasse Münsing",
+   "category": "city",
+   "kind": "Bank",
+   "x": -7209.5,
+   "y": 3181.0,
+   "top": 97.0,
+   "building": 2556,
+   "near": "Hauptstraße",
+   "hours": "Mo,Th 08:30-12:30, Mo 14:00-16:00, Th 14:00-18:00",
+   "lat": 47.90278,
+   "lon": 11.36909,
+   "osm": "node/2279398586"
+  },
+  {
+   "id": "muensing-st-johann-baptist-holzhausen",
+   "name": "St. Johann Baptist Holzhausen",
+   "category": "city",
+   "kind": "Church",
+   "x": -8979.5,
+   "y": 295.7,
+   "top": 114.1,
+   "building": 745,
+   "address": "Dörfel 10",
+   "lat": 47.87732,
+   "lon": 11.34426,
+   "osm": "way/162600628"
+  },
+  {
+   "id": "muensing-st-kastulus",
+   "name": "St. Kastulus",
+   "category": "city",
+   "kind": "Church",
+   "x": -8300.0,
+   "y": -1918.7,
+   "top": 96.9,
+   "building": 433,
+   "near": "Schallenkamer Straße",
+   "lat": 47.85723,
+   "lon": 11.35244,
+   "osm": "way/125088479"
+  },
+  {
+   "id": "muensing-st-maria-sankt-heinrich",
+   "name": "St. Maria Sankt Heinrich",
+   "category": "city",
+   "kind": "Church",
+   "x": -9262.6,
+   "y": -5525.2,
+   "top": 41.9,
+   "building": 102,
+   "address": "Beuerberger Straße 3",
+   "lat": 47.82507,
+   "lon": 11.33812,
+   "osm": "way/287743447"
+  },
+  {
+   "id": "muensing-st-michael",
+   "name": "St. Michael",
+   "category": "city",
+   "kind": "Church",
+   "x": -6267.3,
+   "y": 787.4,
+   "top": 138.7,
+   "building": 2118,
+   "address": "Kirchberg 3",
+   "lat": 47.881,
+   "lon": 11.3807,
+   "osm": "way/347317212"
+  },
+  {
+   "id": "muensing-st-vitus",
+   "name": "St. Vitus",
+   "category": "city",
+   "kind": "Church",
+   "x": -8944.2,
+   "y": 2810.1,
+   "top": 74.2,
+   "building": 1125,
+   "near": "Staudach",
+   "lat": 47.89992,
+   "lon": 11.34575,
+   "osm": "way/136385804"
+  },
+  {
+   "id": "muensing-volksbank-muenchen-land-eg",
+   "name": "Volksbank München Land eG",
+   "category": "city",
+   "kind": "Bank",
+   "x": -7259.9,
+   "y": 3277.4,
+   "top": 94.3,
+   "building": 3503,
+   "near": "Am Kirchberg",
+   "lat": 47.90366,
+   "lon": 11.36846,
+   "osm": "node/5107827440"
+  },
+  {
+   "id": "muensing-wc-1",
+   "name": "WC 1",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9495.6,
+   "y": -2013.7,
+   "top": 16.6,
+   "building": 401,
+   "near": "Am Schwaiblbach",
+   "lat": 47.8567,
+   "lon": 11.33643,
+   "osm": "way/441852717"
+  },
+  {
+   "id": "muensing-wc-3",
+   "name": "WC 3",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9306.7,
+   "y": -2477.3,
+   "top": 19.6,
+   "near": "Am Schwaiblbach",
+   "hours": "24/7",
+   "lat": 47.85248,
+   "lon": 11.33876,
+   "osm": "way/369472494"
+  },
+  {
+   "id": "muensing-wc-4",
+   "name": "WC 4",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9297.6,
+   "y": -2735.6,
+   "top": 19.3,
+   "building": 299,
+   "near": "Sankt-Heinricher-Straße",
+   "lat": 47.85016,
+   "lon": 11.33878,
+   "osm": "way/441852142"
+  },
+  {
+   "id": "muensing-wc-5",
+   "name": "WC 5",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9220.2,
+   "y": -2973.8,
+   "top": 22.2,
+   "building": 303,
+   "near": "Sankt-Heinricher-Straße",
+   "lat": 47.848,
+   "lon": 11.33972,
+   "osm": "way/441852141"
+  },
+  {
+   "id": "muensing-wc-6",
+   "name": "WC 6",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9233.6,
+   "y": -3128.0,
+   "top": 20.8,
+   "near": "Sankt-Heinricher-Straße",
+   "lat": 47.84661,
+   "lon": 11.33948,
+   "osm": "way/441852143"
+  },
+  {
+   "id": "muensing-wc-7",
+   "name": "WC 7",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -9286.4,
+   "y": -3369.2,
+   "top": 18.6,
+   "building": 276,
+   "near": "Buchscharnstraße",
+   "lat": 47.84446,
+   "lon": 11.33867,
+   "osm": "way/1391354295"
+  },
+  {
+   "id": "muensing-ammerlander-fischhalle",
+   "name": "Ammerlander Fischhalle",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -9803.8,
+   "y": 3219.2,
+   "top": 28.0,
+   "building": 1251,
+   "address": "Nördliche Seestraße 5",
+   "hours": "Tu-Su 10:00-20:00",
+   "phone": "+49 8177 929 994",
+   "website": "http://www.ammerlander-fischhalle.de/",
+   "lat": 47.90383,
+   "lon": 11.33442,
+   "osm": "node/4574927133"
+  },
+  {
+   "id": "muensing-beach-bar",
+   "name": "Beach Bar",
+   "category": "food",
+   "kind": "Takeaway",
+   "x": -9461.2,
+   "y": -4841.4,
+   "top": 16.5,
+   "building": 279,
+   "address": "Buchscharnstraße 9",
+   "hours": "Sa-Su 10:30+",
+   "phone": "+498801550",
+   "website": "https://kleines-seehaus.de/",
+   "lat": 47.83127,
+   "lon": 11.33575,
+   "osm": "node/3647372038"
+  },
+  {
+   "id": "muensing-buchscharner-seewirt",
+   "name": "Buchscharner Seewirt",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -9254.5,
+   "y": -3291.7,
+   "top": 27.1,
+   "building": 268,
+   "near": "Buchscharnstraße",
+   "phone": "+49 8801 2409",
+   "website": "https://www.buchscharner-seewirt.com/",
+   "lat": 47.84515,
+   "lon": 11.33913,
+   "osm": "node/247264534"
+  },
+  {
+   "id": "muensing-buchsee",
+   "name": "Buchsee",
+   "category": "food",
+   "kind": "Beer garden",
+   "x": -6691.5,
+   "y": 5177.6,
+   "top": 90.6,
+   "building": 3601,
+   "address": "Buchsee 1",
+   "lat": 47.92058,
+   "lon": 11.37684,
+   "osm": "node/376025638"
+  },
+  {
+   "id": "muensing-cafe-waldhauser",
+   "name": "Cafe Waldhauser",
+   "category": "food",
+   "kind": "Café",
+   "x": -8167.0,
+   "y": 792.2,
+   "top": 69.5,
+   "building": 2314,
+   "near": "Brunnenstraße",
+   "hours": "Fr-Su 13:00-19:00",
+   "lat": 47.88156,
+   "lon": 11.35532,
+   "osm": "node/1096180822"
+  },
+  {
+   "id": "muensing-central-weine-und-speisen",
+   "name": "Central - Weine und Speisen",
+   "category": "food",
+   "kind": "Café",
+   "x": -7200.3,
+   "y": 3275.8,
+   "top": 95.2,
+   "building": 2561,
+   "address": "Bachstraße 1a",
+   "hours": "11:00-19:00,11:00-22:00,10:00-17:00",
+   "phone": "+49 8177 929687",
+   "website": "https://central-weine-speisen.de/",
+   "lat": 47.90363,
+   "lon": 11.36926,
+   "osm": "node/1263722912"
+  },
+  {
+   "id": "muensing-eishuette-stracciatella",
+   "name": "Eishütte Stracciatella",
+   "category": "food",
+   "kind": "Ice cream",
+   "x": -7223.3,
+   "y": 3234.2,
+   "top": 87.3,
+   "building": 2686,
+   "address": "Schmiedgasse 3",
+   "lat": 47.90326,
+   "lon": 11.36893,
+   "osm": "node/5528211221"
+  },
+  {
+   "id": "muensing-fischerei-matthias-sebald",
+   "name": "Fischerei Matthias Sebald",
+   "category": "food",
+   "kind": "Takeaway",
+   "x": -9734.9,
+   "y": 3516.8,
+   "top": 31.0,
+   "building": 1244,
+   "address": "Nördliche Seestraße 22",
+   "hours": "Tu-Fr 08:00-18:00; Sa 08:00-14:30",
+   "phone": "+49 8177 9132",
+   "website": "https://www.bootsverleih-fischerei.de/",
+   "lat": 47.90649,
+   "lon": 11.33547,
+   "osm": "node/811975652"
+  },
+  {
+   "id": "muensing-gasthaus-fischerrosl",
+   "name": "Gasthaus Fischerrosl",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -9290.0,
+   "y": -5523.1,
+   "top": 27.9,
+   "building": 103,
+   "address": "Beuerberger Straße 1",
+   "hours": "Tu-Su 11:30-23:00",
+   "phone": "+49 8801 746",
+   "website": "https://fischerrosl.de/",
+   "lat": 47.8251,
+   "lon": 11.33776,
+   "osm": "way/287743461"
+  },
+  {
+   "id": "muensing-gasthaus-gerer",
+   "name": "Gasthaus Gerer",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -9600.7,
+   "y": 2986.2,
+   "top": 33.3,
+   "building": 1215,
+   "address": "Ammerlander Hauptstraße 22",
+   "hours": "Tu-Fr 09:00-14:00,17:00-23:00; Th off; Sa,Su 09:00-23:00",
+   "phone": "+49 8177 700",
+   "website": "https://gasthaus-gerer.de/",
+   "lat": 47.90168,
+   "lon": 11.33705,
+   "osm": "node/1259860858"
+  },
+  {
+   "id": "muensing-landgasthof-schoentag-2",
+   "name": "Landgasthof Schöntag",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -9192.2,
+   "y": -5522.5,
+   "top": 28.4,
+   "building": 139,
+   "address": "Beuerberger Straße 7",
+   "hours": "Mo-Su 11:00-24:00",
+   "phone": "+49 8801 906130",
+   "website": "https://schoentag-starnbergersee.de/gasthaus/",
+   "lat": 47.82508,
+   "lon": 11.33906,
+   "osm": "way/287743456"
+  },
+  {
+   "id": "muensing-landhotel-huber-am-see-2",
+   "name": "Landhotel Huber am See",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -9750.0,
+   "y": -446.7,
+   "top": 26.3,
+   "building": 504,
+   "address": "Holzbergstraße 7",
+   "hours": "Mo-Su 11:30-14:15,17:30-21:45",
+   "phone": "+49 8177 932-0",
+   "website": "https://www.landhotel-huber.de/",
+   "lat": 47.87086,
+   "lon": 11.33366,
+   "osm": "node/7619299031"
+  },
+  {
+   "id": "muensing-pinocchio",
+   "name": "Pinocchio",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -7610.3,
+   "y": 2838.0,
+   "top": 92.6,
+   "building": 2384,
+   "address": "Hartlweg 14",
+   "hours": "Tu-Su 11:45-14:15,17:30-21:30",
+   "phone": "+49 8177 9989240",
+   "website": "https://www.pinocchio-muensing.com/",
+   "lat": 47.8998,
+   "lon": 11.3636,
+   "osm": "node/274260432"
+  },
+  {
+   "id": "muensing-schwaiblbar",
+   "name": "Schwaiblbar",
+   "category": "food",
+   "kind": "Café",
+   "x": -9352.5,
+   "y": -2310.0,
+   "top": 25.8,
+   "building": 298,
+   "address": "Am Schwaiblbach 3",
+   "lat": 47.854,
+   "lon": 11.33822,
+   "osm": "way/345575881"
+  },
+  {
+   "id": "muensing-seekiosk-alpenblick",
+   "name": "Seekiosk Alpenblick",
+   "category": "food",
+   "kind": "Takeaway",
+   "x": -9280.3,
+   "y": -2952.3,
+   "top": 21.3,
+   "building": 300,
+   "near": "Sankt-Heinricher-Straße",
+   "lat": 47.84821,
+   "lon": 11.33892,
+   "osm": "node/4395467348"
+  },
+  {
+   "id": "muensing-strand-bar-kitchen",
+   "name": "Strand Bar & Kitchen",
+   "category": "food",
+   "kind": "Beer garden",
+   "x": -9337.8,
+   "y": -5399.6,
+   "top": 16.6,
+   "building": 73,
+   "near": "Buchscharnstraße",
+   "lat": 47.82622,
+   "lon": 11.33717,
+   "osm": "way/184624350"
+  },
+  {
+   "id": "muensing-zum-altwirt",
+   "name": "Zum Altwirt",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -7310.6,
+   "y": 3179.7,
+   "top": 102.9,
+   "building": 2533,
+   "address": "Hauptstraße 2",
+   "hours": "We-Su 10:00-21:00",
+   "phone": "+49 8177 242",
+   "website": "https://www.altwirt-muensing.de/",
+   "lat": 47.90279,
+   "lon": 11.36774,
+   "osm": "node/376033221"
+  },
+  {
+   "id": "muensing-zum-fischmeister-bierbichler",
+   "name": "Zum Fischmeister - Bierbichler",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -9651.4,
+   "y": -973.2,
+   "top": 27.5,
+   "building": 495,
+   "address": "Seeuferstraße 31",
+   "hours": "Mo, We, Th 17:00-23:00; Fr, Sa, Su, PH 12:00-23:00; Tu off",
+   "website": "https://www.zumfischmeister.com/",
+   "lat": 47.8661,
+   "lon": 11.33477,
+   "osm": "node/1232303361"
+  },
+  {
+   "id": "muensing-zum-kleinen-seehaus",
+   "name": "Zum Kleinen Seehaus",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -9451.9,
+   "y": -4850.2,
+   "top": 16.6,
+   "building": 280,
+   "address": "Buchscharnstraße 9",
+   "hours": "Mo off; Tu-Su 17:00-24:00; Su 12:00-14:30",
+   "phone": "+498801550",
+   "website": "https://kleines-seehaus.de/",
+   "lat": 47.83119,
+   "lon": 11.33587,
+   "osm": "way/267507258"
+  },
+  {
+   "id": "muensing-alkan",
+   "name": "Alkan",
+   "category": "grocery",
+   "kind": "Greengrocer",
+   "x": -6948.2,
+   "y": 3196.8,
+   "top": 101.2,
+   "building": 3505,
+   "near": "Hauptstraße",
+   "lat": 47.90285,
+   "lon": 11.37259,
+   "osm": "node/9626531260"
+  },
+  {
+   "id": "muensing-ambach-kiosk",
+   "name": "Ambach Kiosk",
+   "category": "grocery",
+   "kind": "Kiosk",
+   "x": -9662.1,
+   "y": -943.3,
+   "top": 21.1,
+   "building": 535,
+   "near": "Seeuferstraße",
+   "lat": 47.86637,
+   "lon": 11.33464,
+   "osm": "node/8121423749"
+  },
+  {
+   "id": "muensing-baeckerei-graf",
+   "name": "Bäckerei Graf",
+   "category": "grocery",
+   "kind": "Bakery",
+   "x": -9622.3,
+   "y": 3021.4,
+   "top": 39.1,
+   "building": 1282,
+   "address": "Ammerlander Hauptstraße 15",
+   "hours": "Tu-Fr 06:00-16:00; Sa 06:00-12:00; Su 07:00-12:00",
+   "lat": 47.902,
+   "lon": 11.33677,
+   "osm": "node/4581349621"
+  },
+  {
+   "id": "muensing-baeckerei-kruemel-korn",
+   "name": "Bäckerei Krümel & Korn",
+   "category": "grocery",
+   "kind": "Bakery",
+   "x": -7229.9,
+   "y": 3153.3,
+   "top": 98.0,
+   "building": 2529,
+   "address": "Hauptstraße 6",
+   "hours": "Mo 06:00-12:30; Tu-Fr 06:00-18:00; Sa 06:00-12:00",
+   "phone": "+49 8177 281",
+   "website": "https://www.kruemelundkorn.de/",
+   "lat": 47.90253,
+   "lon": 11.36881,
+   "osm": "node/1743212233"
+  },
+  {
+   "id": "muensing-edeka-graf",
+   "name": "EDEKA Graf",
+   "category": "grocery",
+   "kind": "Supermarket",
+   "x": -7162.7,
+   "y": 3279.2,
+   "top": 95.7,
+   "building": 2809,
+   "address": "Bachstraße 3",
+   "hours": "Mo-Sa 07:00-12:30, Mo,Tu,Th,Fr 14:15-18:00",
+   "website": "https://www.edeka.de",
+   "lat": 47.90365,
+   "lon": 11.36976,
+   "osm": "node/5533490221"
+  },
+  {
+   "id": "muensing-fischermichel-kiosk-bootsverleih",
+   "name": "Fischermichel Kiosk & Bootsverleih",
+   "category": "grocery",
+   "kind": "Kiosk",
+   "x": -9872.3,
+   "y": 3027.8,
+   "top": 18.9,
+   "building": 1802,
+   "address": "Südliche Seestraße 9a",
+   "website": "https://www.fischermichel.de",
+   "lat": 47.90213,
+   "lon": 11.33343,
+   "osm": "node/7914145370"
+  },
+  {
+   "id": "muensing-kiosk-nord",
+   "name": "Kiosk Nord",
+   "category": "grocery",
+   "kind": "Kiosk",
+   "x": -9349.2,
+   "y": -2109.4,
+   "top": 21.7,
+   "building": 397,
+   "near": "Am Schwaiblbach",
+   "lat": 47.8558,
+   "lon": 11.33834,
+   "osm": "node/4395501573"
+  },
+  {
+   "id": "muensing-loth-hof-laden",
+   "name": "Loth Hof Laden",
+   "category": "grocery",
+   "kind": "Convenience store",
+   "x": -6700.6,
+   "y": 3337.0,
+   "top": 105.3,
+   "building": 2940,
+   "address": "Biberweg 1",
+   "hours": "Tu-Fr 09:30-18:00, Sa 09:00-13:30",
+   "phone": "+49 8177 9977867",
+   "website": "https://lothhof-laden.de/",
+   "lat": 47.90404,
+   "lon": 11.37596,
+   "osm": "node/2316842631"
+  },
+  {
+   "id": "muensing-metzgerei-altwirt-muensing",
+   "name": "Metzgerei Altwirt Münsing",
+   "category": "grocery",
+   "kind": "Butcher",
+   "x": -7308.7,
+   "y": 3168.4,
+   "top": 102.1,
+   "building": 2657,
+   "address": "Hauptstraße 2",
+   "hours": "Tu-Th 07:00-12:30,14:30-18:00; Fr 07:00-18:00; Sa 07:00-12:30; Su,PH off",
+   "lat": 47.90269,
+   "lon": 11.36776,
+   "osm": "node/2279326863"
+  },
+  {
+   "id": "muensing-schlossgaertnerei-weidenkam",
+   "name": "Schlossgärtnerei Weidenkam",
+   "category": "grocery",
+   "kind": "Greengrocer",
+   "x": -8626.5,
+   "y": -864.1,
+   "top": 72.2,
+   "building": 694,
+   "near": "Sankt-Heinricher-Straße",
+   "lat": 47.8668,
+   "lon": 11.3485,
+   "osm": "node/2279316578"
+  },
+  {
+   "id": "muensing-arztpraxis-dr-lohse-dr-oezden",
+   "name": "Arztpraxis Dr. Lohse / Dr. Özden",
+   "category": "health",
+   "kind": "Doctor",
+   "x": -7257.2,
+   "y": 3129.5,
+   "top": 99.3,
+   "building": 2530,
+   "address": "Degerndorfer Straße 3",
+   "hours": "Mo-Fr 08:00-12:00, Mo-Th 15:30-18:00",
+   "phone": "+49 8177 246",
+   "lat": 47.90233,
+   "lon": 11.36844,
+   "osm": "node/5528290621"
+  },
+  {
+   "id": "muensing-ganzheitliche-praxis-dr-med-sandra-wolf",
+   "name": "Ganzheitliche Praxis Dr. med. Sandra Wolf",
+   "category": "health",
+   "kind": "Doctor",
+   "x": -9594.0,
+   "y": 17.6,
+   "top": 59.2,
+   "building": 592,
+   "address": "Simetsbergweg 17",
+   "phone": "+49 8177 2889940",
+   "website": "https://www.ganzheitlichepraxis-wolf.de/",
+   "lat": 47.87499,
+   "lon": 11.33594,
+   "osm": "node/8121423748"
+  },
+  {
+   "id": "muensing-hausarztpraxis-muensing",
+   "name": "Hausarztpraxis Münsing",
+   "category": "health",
+   "kind": "Doctor",
+   "x": -7022.7,
+   "y": 3276.7,
+   "top": 97.0,
+   "building": 2982,
+   "address": "Bachstraße 11",
+   "phone": "+49 8177 1211",
+   "website": "https://hausarztpraxis-muensing.de",
+   "lat": 47.90358,
+   "lon": 11.37163,
+   "osm": "node/5527986531"
+  },
+  {
+   "id": "muensing-heilpraxis-sebald",
+   "name": "Heilpraxis Sebald",
+   "category": "health",
+   "kind": "Alternative",
+   "x": -6266.5,
+   "y": 3413.1,
+   "top": 102.9,
+   "building": 3335,
+   "address": "Am Schlichtfeld 6",
+   "phone": "+49 8177 9984980",
+   "website": "https://naturheilpraxissebald.de/",
+   "lat": 47.9046,
+   "lon": 11.3818,
+   "osm": "node/5528543921"
+  },
+  {
+   "id": "muensing-heilpraxis-voelk",
+   "name": "Heilpraxis Völk",
+   "category": "health",
+   "kind": "Alternative",
+   "x": -6429.3,
+   "y": 3219.0,
+   "top": 106.8,
+   "building": 2851,
+   "address": "Am Griesbichl 4a",
+   "phone": "+49 8177 997731",
+   "lat": 47.9029,
+   "lon": 11.37954,
+   "osm": "node/5528534221"
+  },
+  {
+   "id": "muensing-ostufer-apotheke-muensing",
+   "name": "Ostufer Apotheke Münsing",
+   "category": "health",
+   "kind": "Pharmacy",
+   "x": -7043.7,
+   "y": 3191.7,
+   "top": 100.0,
+   "building": 2971,
+   "address": "Hauptstraße 19",
+   "hours": "Mo-Fr 08:30-12:30,14:30-18:30; Sa 08:00-12:30",
+   "phone": "+49 8177 310",
+   "website": "https://www.ostufer-apotheke.de/",
+   "lat": 47.90283,
+   "lon": 11.37131,
+   "osm": "node/2279398585"
+  },
+  {
+   "id": "muensing-physiotherapie-anni-voit",
+   "name": "Physiotherapie Anni Voit",
+   "category": "health",
+   "kind": "Physiotherapist",
+   "x": -7106.7,
+   "y": 3288.2,
+   "top": 96.3,
+   "building": 2979,
+   "address": "Bachstraße 3a",
+   "lat": 47.90371,
+   "lon": 11.37051,
+   "osm": "node/5528385525"
+  },
+  {
+   "id": "muensing-zahnaerzte",
+   "name": "Zahnärzte",
+   "category": "health",
+   "kind": "Dentist",
+   "x": -7139.5,
+   "y": 3131.0,
+   "top": 97.7,
+   "building": 3001,
+   "address": "Hauptstraße 12",
+   "phone": "+49 8177 1081",
+   "lat": 47.90231,
+   "lon": 11.37001,
+   "osm": "node/5528449324"
+  },
+  {
+   "id": "muensing-buchsee-2",
+   "name": "Buchsee",
+   "category": "play",
+   "kind": "Park",
+   "x": -6882.3,
+   "y": 5157.1,
+   "top": 79.6,
+   "near": "Buchsee",
+   "lat": 47.92045,
+   "lon": 11.37428,
+   "osm": "way/351505127"
+  },
+  {
+   "id": "muensing-playground-buchscharnstrasse",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -9194.2,
+   "y": -5415.7,
+   "top": 19.9,
+   "near": "Buchscharnstraße",
+   "lat": 47.82604,
+   "lon": 11.33908,
+   "osm": "node/12008978259",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-playground-buchscharnstrasse-2",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -9453.1,
+   "y": -4832.6,
+   "top": 14.3,
+   "near": "Buchscharnstraße",
+   "lat": 47.83135,
+   "lon": 11.33586,
+   "osm": "node/2924573593",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-playground-am-schwaiblbach",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -9343.8,
+   "y": -2442.9,
+   "top": 17.6,
+   "near": "Am Schwaiblbach",
+   "lat": 47.8528,
+   "lon": 11.33828,
+   "osm": "node/4395501530",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-playground-kloiberweg",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -9353.2,
+   "y": 3620.4,
+   "top": 50.4,
+   "near": "Kloiberweg",
+   "lat": 47.90731,
+   "lon": 11.34061,
+   "osm": "way/1046844802",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-playground-hartlweg",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -7638.7,
+   "y": 2819.7,
+   "top": 88.1,
+   "near": "Hartlweg",
+   "lat": 47.89965,
+   "lon": 11.36321,
+   "osm": "way/1082077177",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-spielplatz-am-dorfplatz",
+   "name": "Spielplatz am Dorfplatz",
+   "category": "play",
+   "kind": "Playground",
+   "x": -6371.6,
+   "y": 671.4,
+   "top": 103.9,
+   "near": "Bachweg",
+   "lat": 47.87998,
+   "lon": 11.37926,
+   "osm": "way/1348576230"
+  },
+  {
+   "id": "muensing-grundschule-muensing",
+   "name": "Grundschule Münsing",
+   "category": "school",
+   "kind": "School",
+   "x": -7499.6,
+   "y": 3173.5,
+   "top": 108.2,
+   "building": 2593,
+   "address": "Weipertshausener Straße 7",
+   "lat": 47.90279,
+   "lon": 11.36521,
+   "osm": "way/1046844803"
+  },
+  {
+   "id": "muensing-kindergarten-st-georg",
+   "name": "Kindergarten St. Georg",
+   "category": "school",
+   "kind": "Kindergarten",
+   "x": -8947.4,
+   "y": 198.3,
+   "top": 78.0,
+   "building": 987,
+   "near": "Kirchbergstraße",
+   "lat": 47.87644,
+   "lon": 11.34465,
+   "osm": "node/1301274780"
+  },
+  {
+   "id": "muensing-autohaus-may",
+   "name": "Autohaus May",
+   "category": "shop",
+   "kind": "Car repair",
+   "x": -7244.5,
+   "y": 3199.6,
+   "top": 93.9,
+   "building": 3375,
+   "address": "Schmiedgasse 1",
+   "phone": "+49 8177 268",
+   "lat": 47.90295,
+   "lon": 11.36863,
+   "osm": "node/5528226035"
+  },
+  {
+   "id": "muensing-beautystudio-oswald",
+   "name": "Beautystudio Oswald",
+   "category": "shop",
+   "kind": "Beauty salon",
+   "x": -7125.9,
+   "y": 3173.9,
+   "top": 98.5,
+   "building": 3002,
+   "address": "Hauptstraße 13",
+   "lat": 47.90269,
+   "lon": 11.37021,
+   "osm": "node/5528437721"
+  },
+  {
+   "id": "muensing-bestattung-julia-doehla",
+   "name": "Bestattung Julia Döhla",
+   "category": "shop",
+   "kind": "Funeral director",
+   "x": -9430.5,
+   "y": 3539.6,
+   "top": 52.8,
+   "building": 1308,
+   "address": "Kloiberweg 12",
+   "hours": "24/7",
+   "phone": "+49 152 38911791",
+   "website": "https://bestattung-doehla.de/",
+   "lat": 47.90661,
+   "lon": 11.33955,
+   "osm": "node/12101203031"
+  },
+  {
+   "id": "muensing-charly-s-yoga",
+   "name": "Charly`s Yoga",
+   "category": "shop",
+   "kind": "Beauty salon",
+   "x": -7233.3,
+   "y": 2979.6,
+   "top": 100.9,
+   "building": 3309,
+   "address": "Hauserweg 32",
+   "phone": "+49 171 9981306",
+   "lat": 47.90097,
+   "lon": 11.36869,
+   "osm": "node/5528476223"
+  },
+  {
+   "id": "muensing-fischerei-reichart",
+   "name": "Fischerei Reichart",
+   "category": "shop",
+   "kind": "Seafood",
+   "x": -9795.7,
+   "y": 1189.5,
+   "top": 22.8,
+   "building": 1006,
+   "address": "Seeleitn 27",
+   "lat": 47.88558,
+   "lon": 11.33371,
+   "osm": "node/8121423754"
+  },
+  {
+   "id": "muensing-fischerei-strobl",
+   "name": "Fischerei Strobl",
+   "category": "shop",
+   "kind": "Seafood",
+   "x": -9641.4,
+   "y": -927.7,
+   "top": 20.9,
+   "building": 532,
+   "near": "Seeuferstraße",
+   "phone": "+49 8177 489",
+   "website": "https://www.strobl-ambach.de/",
+   "lat": 47.8665,
+   "lon": 11.33492,
+   "osm": "node/8121423750"
+  },
+  {
+   "id": "muensing-friseursalon-oswald",
+   "name": "Friseursalon Oswald",
+   "category": "shop",
+   "kind": "Hairdresser",
+   "x": -7133.9,
+   "y": 3172.6,
+   "top": 98.5,
+   "building": 3002,
+   "address": "Hauptstraße 13",
+   "phone": "+49 8177 341",
+   "lat": 47.90268,
+   "lon": 11.3701,
+   "osm": "node/5528384823"
+  },
+  {
+   "id": "muensing-fusspflege-karin-petersberger",
+   "name": "Fußpflege Karin Petersberger",
+   "category": "shop",
+   "kind": "Beauty salon",
+   "x": -7775.8,
+   "y": 2752.3,
+   "top": 99.7,
+   "building": 2358,
+   "address": "Hartlweg 15",
+   "phone": "+49 8177 9110",
+   "lat": 47.89908,
+   "lon": 11.36135,
+   "osm": "node/5528273621"
+  },
+  {
+   "id": "muensing-isabellas-frisierstube",
+   "name": "Isabellas Frisierstube",
+   "category": "shop",
+   "kind": "Hairdresser",
+   "x": -7607.6,
+   "y": 3668.7,
+   "top": 88.3,
+   "building": 2777,
+   "address": "Weipertshausener Straße 20",
+   "phone": "+49 8177 8000",
+   "lat": 47.90727,
+   "lon": 11.36397,
+   "osm": "node/4242798444"
+  },
+  {
+   "id": "muensing-kosmetikstudio-angelika-fuchs",
+   "name": "Kosmetikstudio Angelika Fuchs",
+   "category": "shop",
+   "kind": "Beauty salon",
+   "x": -7141.0,
+   "y": 3170.6,
+   "top": 98.5,
+   "building": 3002,
+   "address": "Hauptstraße 13",
+   "hours": "Tu-Fr 08:30-12:00,13:30-18:00; Sa 08:30-12:00",
+   "lat": 47.90266,
+   "lon": 11.37,
+   "osm": "node/5335825041"
+  },
+  {
+   "id": "muensing-land-markt-graf",
+   "name": "Land Markt Graf",
+   "category": "shop",
+   "kind": "Garden centre",
+   "x": -6856.5,
+   "y": 2281.7,
+   "top": 117.7,
+   "building": 2420,
+   "address": "Degerndorfer Straße 38",
+   "hours": "Mo-Fr 08:00-12:00, 13:30-17:30; Sa 08:00-12:00",
+   "phone": "+49 8177 92400",
+   "website": "https://www.landwirtschaftliches-lagerhaus.de/",
+   "lat": 47.89459,
+   "lon": 11.37344,
+   "osm": "way/107213916"
+  },
+  {
+   "id": "muensing-matthias-hirn-fischerei",
+   "name": "Matthias Hirn Fischerei",
+   "category": "shop",
+   "kind": "Seafood",
+   "x": -9691.8,
+   "y": -521.2,
+   "top": 28.6,
+   "building": 868,
+   "address": "Holzbergstraße 2",
+   "website": "https://www.hirn-ambach.de",
+   "lat": 47.87017,
+   "lon": 11.33441,
+   "osm": "node/8121423751"
+  },
+  {
+   "id": "muensing-mazda-graf",
+   "name": "Mazda Graf",
+   "category": "shop",
+   "kind": "Car dealer",
+   "x": -6562.9,
+   "y": 3346.8,
+   "top": 107.8,
+   "building": 2821,
+   "address": "Weilbachweg 2",
+   "website": "http://auto-graf-gmbh.de/",
+   "lat": 47.90409,
+   "lon": 11.37781,
+   "osm": "node/1728141136"
+  },
+  {
+   "id": "muensing-basketball-court-hartlweg",
+   "name": "Basketball court",
+   "category": "sport",
+   "kind": "Basketball court",
+   "x": -7595.3,
+   "y": 2968.7,
+   "top": 85.7,
+   "near": "Hartlweg",
+   "lat": 47.90097,
+   "lon": 11.36385,
+   "osm": "way/107213984",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-beachvolleyball",
+   "name": "Beachvolleyball",
+   "category": "sport",
+   "kind": "Beach volleyball",
+   "x": -7682.1,
+   "y": 2871.5,
+   "top": 87.1,
+   "near": "Hartlweg",
+   "lat": 47.90012,
+   "lon": 11.36265,
+   "osm": "way/340141222"
+  },
+  {
+   "id": "muensing-football-pitch-hartlweg",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -7659.5,
+   "y": 2950.9,
+   "top": 87.1,
+   "near": "Hartlweg",
+   "lat": 47.90083,
+   "lon": 11.36298,
+   "osm": "way/107214218",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-football-pitch-hartlweg-2",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -7652.1,
+   "y": 2859.1,
+   "top": 87.3,
+   "near": "Hartlweg",
+   "lat": 47.9,
+   "lon": 11.36305,
+   "osm": "way/297136674",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-football-pitch-beuerberger-strasse",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -9008.1,
+   "y": -5395.7,
+   "top": 21.0,
+   "near": "Beuerberger Straße",
+   "lat": 47.82617,
+   "lon": 11.34157,
+   "osm": "way/345581231",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-football-pitch-hartlweg-3",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -7744.8,
+   "y": 2858.9,
+   "top": 88.3,
+   "near": "Hartlweg",
+   "lat": 47.90003,
+   "lon": 11.36181,
+   "osm": "way/926176693",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-heiner-s-sup-schule",
+   "name": "Heiner’s SUP Schule",
+   "category": "sport",
+   "kind": "Sports centre",
+   "x": -9793.4,
+   "y": -433.1,
+   "top": 15.8,
+   "address": "Holzbergstraße 7",
+   "website": "https://www.heinerssupschule.de",
+   "lat": 47.87099,
+   "lon": 11.33309,
+   "osm": "node/12980856601"
+  },
+  {
+   "id": "muensing-horse-riding-windberg",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": -6123.0,
+   "y": 1168.9,
+   "top": 102.2,
+   "near": "Windberg",
+   "lat": 47.88439,
+   "lon": 11.38279,
+   "osm": "way/340141421",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-sportplatz-degerndorf",
+   "name": "Sportplatz Degerndorf",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -6126.9,
+   "y": 1097.8,
+   "top": 102.9,
+   "near": "Windberg",
+   "lat": 47.88375,
+   "lon": 11.38271,
+   "osm": "way/340141419"
+  },
+  {
+   "id": "muensing-sportplatz-muensing",
+   "name": "Sportplatz Münsing",
+   "category": "sport",
+   "kind": "Sports centre",
+   "x": -7674.9,
+   "y": 2864.3,
+   "top": 92.6,
+   "building": 2384,
+   "near": "Hartlweg",
+   "lat": 47.90006,
+   "lon": 11.36274,
+   "osm": "way/37770673"
+  },
+  {
+   "id": "muensing-table-tennis-am-schwaiblbach",
+   "name": "Table tennis",
+   "category": "sport",
+   "kind": "Table tennis",
+   "x": -9335.6,
+   "y": -2441.9,
+   "top": 18.1,
+   "near": "Am Schwaiblbach",
+   "lat": 47.85281,
+   "lon": 11.33839,
+   "osm": "node/3731597768",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-table-tennis-beuerberger-strasse",
+   "name": "Table tennis",
+   "category": "sport",
+   "kind": "Table tennis",
+   "x": -9316.7,
+   "y": -2651.2,
+   "top": 17.9,
+   "near": "Beuerberger Straße",
+   "lat": 47.85092,
+   "lon": 11.33856,
+   "osm": "node/3731597771",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-table-tennis-sankt-heinricher-strasse",
+   "name": "Table tennis",
+   "category": "sport",
+   "kind": "Table tennis",
+   "x": -9304.9,
+   "y": -2883.2,
+   "top": 17.3,
+   "near": "Sankt-Heinricher-Straße",
+   "lat": 47.84883,
+   "lon": 11.33862,
+   "osm": "node/4395467386",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-table-tennis-sankt-heinricher-strasse-2",
+   "name": "Table tennis",
+   "category": "sport",
+   "kind": "Table tennis",
+   "x": -9296.4,
+   "y": -2881.7,
+   "top": 17.9,
+   "near": "Sankt-Heinricher-Straße",
+   "lat": 47.84885,
+   "lon": 11.33874,
+   "osm": "node/4395467387",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "muensing-buchsee-3",
+   "name": "Buchsee",
+   "category": "swim",
+   "kind": "Swimming pool",
+   "x": -6813.7,
+   "y": 5324.4,
+   "top": 69.5,
+   "near": "Buchsee",
+   "lat": 47.92193,
+   "lon": 11.37527,
+   "osm": "way/33187159"
+  },
+  {
+   "id": "muensing-herren-im-bad",
+   "name": "Herren im Bad",
+   "category": "swim",
+   "kind": "Swimming pool",
+   "x": -7232.3,
+   "y": 3238.8,
+   "top": 87.3,
+   "building": 2686,
+   "near": "Schmiedgasse",
+   "website": "https://www.tourismus.muensing.de/die-geschichte-von-muensing",
+   "lat": 47.9033,
+   "lon": 11.36881,
+   "osm": "node/8291582062"
+  },
+  {
+   "id": "muensing-abzw-achwiesen",
+   "name": "Abzw. Achwiesen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -4118.1,
+   "y": 2078.3,
+   "top": 29.9,
+   "near": "Achwiesen",
+   "lat": 47.892,
+   "lon": 11.40996,
+   "osm": "node/2026689155"
+  },
+  {
+   "id": "muensing-abzweig-ammerland",
+   "name": "Abzweig Ammerland",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -7591.1,
+   "y": 3361.0,
+   "top": 92.0,
+   "near": "Weipertshausener Straße",
+   "lat": 47.9045,
+   "lon": 11.36407,
+   "osm": "node/260730611"
+  },
+  {
+   "id": "muensing-am-kirchberg",
+   "name": "Am Kirchberg",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -7218.9,
+   "y": 3232.3,
+   "top": 86.2,
+   "near": "Schmiedgasse",
+   "lat": 47.90324,
+   "lon": 11.36899,
+   "osm": "node/3855765860"
+  },
+  {
+   "id": "muensing-ambach",
+   "name": "Ambach",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -9676.6,
+   "y": -393.8,
+   "top": 20.8,
+   "near": "Holzbergstraße",
+   "lat": 47.87131,
+   "lon": 11.33466,
+   "osm": "node/443043521"
+  },
+  {
+   "id": "muensing-ambach-sued",
+   "name": "Ambach Süd",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -9114.6,
+   "y": -1948.0,
+   "top": 28.1,
+   "near": "Sankt-Heinricher-Straße",
+   "lat": 47.85719,
+   "lon": 11.34154,
+   "osm": "node/2024510136"
+  },
+  {
+   "id": "muensing-ambach-badeplatz",
+   "name": "Ambach, Badeplatz",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -9201.0,
+   "y": -2667.1,
+   "top": 20.0,
+   "near": "Beuerberger Straße",
+   "lat": 47.85075,
+   "lon": 11.3401,
+   "osm": "node/2024505674"
+  },
+  {
+   "id": "muensing-ammerland",
+   "name": "Ammerland",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -9842.4,
+   "y": 3093.0,
+   "top": 16.0,
+   "near": "Südliche Seestraße",
+   "lat": 47.90271,
+   "lon": 11.33386,
+   "osm": "node/260730619"
+  },
+  {
+   "id": "muensing-attenkam",
+   "name": "Attenkam",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -7556.3,
+   "y": 416.4,
+   "top": 95.2,
+   "near": "Attenkam",
+   "lat": 47.87802,
+   "lon": 11.36333,
+   "osm": "node/2024534902"
+  },
+  {
+   "id": "muensing-bergkramerhof",
+   "name": "Bergkramerhof",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -4777.4,
+   "y": 3306.7,
+   "top": 102.1,
+   "near": "Münsinger Straße",
+   "lat": 47.90323,
+   "lon": 11.40166,
+   "osm": "node/1387919072"
+  },
+  {
+   "id": "muensing-degerndorf",
+   "name": "Degerndorf",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -6341.0,
+   "y": 683.6,
+   "top": 104.0,
+   "near": "Dorfstraße",
+   "lat": 47.88008,
+   "lon": 11.37968,
+   "osm": "node/3855765560"
+  },
+  {
+   "id": "muensing-degerndorf-abzweigung",
+   "name": "Degerndorf, Abzweigung",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -3831.8,
+   "y": 2483.3,
+   "top": 13.6,
+   "near": "Bruckmaier",
+   "lat": 47.89556,
+   "lon": 11.41396,
+   "osm": "node/3855710068"
+  },
+  {
+   "id": "muensing-ev-charging-hartlweg",
+   "name": "EV charging",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": -7586.5,
+   "y": 2835.0,
+   "top": 88.2,
+   "near": "Hartlweg",
+   "lat": 47.89977,
+   "lon": 11.36391,
+   "osm": "node/11898041249",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-ev-charging-holzbergstrasse",
+   "name": "EV charging",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": -9734.1,
+   "y": -431.2,
+   "top": 18.1,
+   "near": "Holzbergstraße",
+   "lat": 47.87099,
+   "lon": 11.33388,
+   "osm": "node/12141893090",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-ev-charging-am-labbach",
+   "name": "EV charging",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": -7416.9,
+   "y": 3163.7,
+   "top": 88.7,
+   "near": "Am Labbach",
+   "lat": 47.90268,
+   "lon": 11.36631,
+   "osm": "node/14258031629",
+   "unnamed": true
+  },
+  {
+   "id": "muensing-gasthaus-neuwirt",
+   "name": "Gasthaus Neuwirt",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -6833.9,
+   "y": 3216.4,
+   "top": 89.3,
+   "near": "Hauptstraße",
+   "lat": 47.90299,
+   "lon": 11.37413,
+   "osm": "node/1387919167"
+  },
+  {
+   "id": "muensing-gewerbegebiet",
+   "name": "Gewerbegebiet",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -6294.3,
+   "y": 3316.0,
+   "top": 96.7,
+   "near": "Wolfratshausener Straße",
+   "lat": 47.90374,
+   "lon": 11.38138,
+   "osm": "node/1387919085"
+  },
+  {
+   "id": "muensing-holzhausen-bei-ambach",
+   "name": "Holzhausen (bei Ambach)",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -8583.1,
+   "y": 545.9,
+   "top": 57.8,
+   "near": "Sankt-Heinricher-Straße",
+   "lat": 47.87946,
+   "lon": 11.34966,
+   "osm": "node/827342903"
+  },
+  {
+   "id": "muensing-holzhausen-brunnenstrasse-20",
+   "name": "Holzhausen, Brunnenstraße 20",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -8336.7,
+   "y": 725.8,
+   "top": 54.8,
+   "near": "Brunnenstraße",
+   "lat": 47.88101,
+   "lon": 11.35302,
+   "osm": "node/827342906"
+  },
+  {
+   "id": "muensing-pischetsried-badeplatz",
+   "name": "Pischetsried, Badeplatz",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -9201.6,
+   "y": -5030.2,
+   "top": 19.2,
+   "near": "Buchscharnstraße",
+   "lat": 47.8295,
+   "lon": 11.33914,
+   "osm": "node/3855712661"
+  },
+  {
+   "id": "muensing-sankt-heinrich",
+   "name": "Sankt Heinrich",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -9336.7,
+   "y": -5599.8,
+   "top": 16.5,
+   "near": "Seeshaupter Straße",
+   "lat": 47.82442,
+   "lon": 11.3371,
+   "osm": "node/2024505673"
+  },
+  {
+   "id": "muensing-seeheim-abzweigung",
+   "name": "Seeheim, Abzweigung",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -9063.2,
+   "y": 504.6,
+   "top": 66.8,
+   "near": "Ambacher Straße",
+   "lat": 47.87922,
+   "lon": 11.34323,
+   "osm": "node/1387919131"
+  },
+  {
+   "id": "muensing-weipertshausen",
+   "name": "Weipertshausen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -8268.8,
+   "y": 5455.4,
+   "top": 78.9,
+   "near": "Weipertshausen",
+   "lat": 47.92351,
+   "lon": 11.35586,
+   "osm": "node/5536517989"
+  },
+  {
+   "id": "muensing-wimpasing",
+   "name": "Wimpasing",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -9241.1,
+   "y": 2998.6,
+   "top": 31.8,
+   "near": "Ammerlander Hauptstraße",
+   "lat": 47.90169,
+   "lon": 11.34186,
+   "osm": "node/260730591"
+  }
+ ]
+}

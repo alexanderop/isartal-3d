@@ -22,6 +22,7 @@ import detailsUrl from "../data/details.bin?url";
 import { loadCity, loadDetails, refineCity, type City, type Street } from "./city";
 import { initialSaver, watchFlight } from "./quality";
 import { useLocation } from "./location";
+import { distanceToOutline, valleyDistance } from "./overview";
 import { kindLabel } from "./kinds";
 import { buildingTap, inspectBuilding } from "./inspection";
 import { declutter } from "./labels";
@@ -132,11 +133,30 @@ let streets: Street[] = [];
 const cities = new Map<string, City>();
 const arrivals = new Map<string, Promise<void>>();
 const arriving = ref("");
-/** Keep the departure and destination visible throughout a flight and the entire valley in overview. */
+const terrainFiles = import.meta.glob<string>("../../.cache/valley/*.bin", { query: "?url", import: "default", eager: true });
+const landscapes = new Map<string, Promise<void>>();
+function landscape(view: CityScene, key: string) {
+  const running = landscapes.get(key);
+  if (running) return running;
+  const url = terrainFiles[`../../.cache/valley/distant-${key}.bin`];
+  const pending = loadCity(url, loading.signal).then(city => {
+    if (!loading.signal.aborted) view.addLandscape(city);
+  }).catch((error: unknown) => {
+    if (!loading.signal.aborted) console.error(error);
+  });
+  landscapes.set(key, pending);
+  return pending;
+}
+
+/** Keep the departure and destination visible throughout a flight. */
 function bringNearby(view: CityScene) {
   if (stop.value || opening.value || view.flying() || arriving.value) return;
   const here = view.view();
-  if (here.distance > 18_000) return;
+  for (const { key } of towns) {
+    if (landscapes.has(key) || (cities.has(key) && here.distance < 15_000)) continue;
+    if (here.distance > 15_000 || distanceToOutline(key, here.x, here.y) < here.distance * 1.5) void landscape(view, key);
+  }
+  if (here.distance >= valleyDistance) return;
   const route = riding.value?.path.within.map(([, , place]) => timetable.value?.towns[place] ?? first.key) ?? [];
   const keep = residentTowns(here, narrow.value, cities, town.value, route);
   for (const key of keep) if (!arrivals.has(key)) void bring(key);
@@ -327,7 +347,8 @@ function updateStreets(view: CityScene) {
 
 /** Names the summits once the camera looks far enough up to see them. */
 function updatePeaks(view: CityScene) {
-  const low = view.view().tilt < 24;
+  const { tilt, distance } = view.view();
+  const low = tilt < 24 && distance < valleyDistance;
   const taken: number[] = [];
   peaks.value.forEach((peak, i) => {
     const name = peakNames.value?.[i];
@@ -361,7 +382,7 @@ function updateBuses(view: CityScene) {
     const { key } = riding.value;
     ride.value = { following: view.following() === key, gone: !list.some(({ trip }) => trip.key === key) };
   }
-  const wanted = !opening.value && !openOnly.value && (!filtering.value || category.value === "transport");
+  const wanted = view.view().distance < valleyDistance && !opening.value && !openOnly.value && (!filtering.value || category.value === "transport");
   busTags.value?.forEach((tag, i) => {
     const bus = wanted ? list[i] : undefined;
     const point = bus && view.project(bus.x, bus.y, 0);
@@ -414,7 +435,7 @@ function getOff() {
 
 function updatePins() {
   const view = scene.value;
-  if (!view || !pins.value || !root.value) return;
+  if (!view || !root.value) return;
   const { clientWidth, clientHeight } = root.value;
   const obstacles = [...root.value.querySelectorAll(":scope > :is(.panel, .tools, .credits, .clock, .status)")]
     .map(element => element.getBoundingClientRect())
@@ -431,7 +452,11 @@ function updatePins() {
   projectLocation(view, locationDot.value);
   // The panel follows the camera from town to town.
   const here = view.townHere();
-  if (here && !arriving.value && !stop.value) town.value = [...cities].find(([, city]) => city === here)?.[0] ?? town.value;
+  if (here && !arriving.value && !stop.value && distance < valleyDistance) {
+    // Older models already contain some of the adjacent forest and floodplain.
+    const inside = distanceToOutline(town.value, camera.x, camera.y) === 0;
+    if (!inside) town.value = [...cities].find(([, city]) => city === here)?.[0] ?? town.value;
+  }
   bringNearby(view);
   const close = new Set(nearby.value.map(({ place }) => place));
   const spoken = (place: Place) =>
@@ -440,11 +465,11 @@ function updatePins() {
   const quiet = (place: Place) => Boolean(selected.value) && !spoken(place);
   const nameless = (place: Place) => !spoken(place) && distance > 2600 && !landmarks.value.includes(place.id);
   // Vue does not keep these elements in the order of the list, so each one carries its place.
-  const markers = pins.value.flatMap((pin) => {
+  const markers = (pins.value ?? []).flatMap((pin) => {
     const place = placeById.value.get(pin.dataset.id ?? "");
     if (!place) return [];
     const point = view.project(place.x, place.y, place.top + 1);
-    const visible = point.visible && shown.value.has(place);
+    const visible = distance < valleyDistance && point.visible && shown.value.has(place);
     pin.hidden = !visible;
     if (!visible) return [];
     const chosen = place === selected.value;
@@ -470,7 +495,7 @@ function updatePins() {
     if (!district) return;
     const point = view.project(district.x, district.y, district.ground + 60);
     const reach = { town: [1800, 40000], suburb: [1500, 12000], village: [900, 9000], water: [500, 9000] }[district.size] ?? [600, 4500];
-    name.hidden = !point.visible || distance < reach[0] || distance > reach[1];
+    name.hidden = distance >= valleyDistance || !point.visible || distance < reach[0] || distance > reach[1];
     name.style.transform = `translate(${point.x.toFixed(1)}px, ${point.y.toFixed(1)}px) translate(-50%, -50%)`;
   });
 }
@@ -895,20 +920,20 @@ async function start() {
     state.value = "failed";
   }
 }
-/** From Wolfratshausen to Bad Tölz in one picture, turned along the longer side of the screen. */
+/** Frame the entire valley without constructing every building and tree. */
 async function showValley() {
+  const view = scene.value;
+  if (!view) return;
   getOff();
   selected.value = category.value = undefined;
   openOnly.value = false;
   query.value = "";
-  arriving.value = cities.size < towns.length ? "the whole valley" : "";
-  for (const { key } of towns) await bring(key);
+  arriving.value = "the whole valley";
+  await Promise.all(towns.map(({ key }) => landscape(view, key)));
+  if (arriving.value !== "the whole valley" || loading.signal.aborted) return;
   arriving.value = "";
   remember();
-  const [left, south] = [0, 1].map((side) => Math.min(...towns.map(({ area }) => area[side])));
-  const [right, north] = [2, 3].map((side) => Math.max(...towns.map(({ area }) => area[side])));
-  const size = Math.hypot(right - left, north - south);
-  scene.value?.fly({ x: (left + right) / 2, y: (south + north) / 2, tilt: 52, ...(narrow.value ? { distance: size * 1.35, heading: 327 } : { distance: size * 1.2, heading: 57 }) }, 3200);
+  view.showValley();
 }
 /** The map works without its backdrop, so a failed download only leaves the horizon empty. */
 async function addMountains(view: CityScene) {
@@ -1042,7 +1067,7 @@ onBeforeUnmount(() => {
         <a href="https://alexop.dev/lab/" class="icon" :aria-label="tr('Back to the Lab on alexop.dev', 'Zurück zum Lab auf alexop.dev')"><CityIcon name="back" /></a>
         <div>
           <h1>{{ info.name }}</h1>
-          <p>{{ town === first.key ? tr("My town in 3D", "Meine Stadt in 3D") : tr("Next door in 3D", "Nachbarort in 3D") }}<template v-if="places.length"> · {{ places.length }} {{ tr("places", "Orte") }}</template></p>
+          <p>{{ town === first.key ? tr("My town in 3D", "Meine Stadt in 3D") : tr("Next door in 3D", "Nachbarort in 3D") }}<template v-if="places.length"> · {{ places.length }} {{ places.length === 1 ? tr("place", "Ort") : tr("places", "Orte") }}</template></p>
         </div>
         <button class="icon language" :aria-label="tr('Switch to German', 'Auf Englisch wechseln')"
           :title="tr('Deutsch', 'English')" @click="language = language === 'en' ? 'de' : 'en'">
@@ -1166,7 +1191,7 @@ onBeforeUnmount(() => {
           </button>
           <h3 v-if="lines.length">{{ tr("Ride along", "Mitfahren") }} · {{ driving.length }} {{ tr("in service", "unterwegs") }}</h3>
           <BusLines v-if="lines.length" :lines="lines" @board="boardLine" />
-          <h3>{{ tr("Start here", "Hier starten") }}</h3>
+          <h3 v-if="suggestions.length">{{ tr("Start here", "Hier starten") }}</h3>
         </template>
         <button v-if="rows.length && state === 'ready'" class="skip-controls" @click="viewToggle?.focus()">{{ tr("Skip to map controls", "Zur Kartensteuerung springen") }}</button>
         <ul id="map-results" ref="resultList" class="list" :class="{ idle: !filtering && !sortByDistance }" @keydown.up="moveResult" @keydown.down="moveResult">

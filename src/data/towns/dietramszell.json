@@ -1,0 +1,2863 @@
+{
+ "districts": [
+  {
+   "name": "Ascholding",
+   "size": "village",
+   "x": 2430,
+   "y": 1962,
+   "ground": 29
+  },
+  {
+   "name": "Emmerkofen",
+   "size": "hamlet",
+   "x": 5782,
+   "y": 226,
+   "ground": 161
+  },
+  {
+   "name": "Humbach",
+   "size": "hamlet",
+   "x": 5901,
+   "y": -486,
+   "ground": 155
+  },
+  {
+   "name": "Kleineglsee",
+   "size": "hamlet",
+   "x": 6045,
+   "y": 391,
+   "ground": 163
+  },
+  {
+   "name": "Kolbing",
+   "size": "hamlet",
+   "x": 9413,
+   "y": 5459,
+   "ground": 133
+  },
+  {
+   "name": "Dietramszell",
+   "size": "village",
+   "x": 9824,
+   "y": -2064,
+   "ground": 133
+  },
+  {
+   "name": "Peretshofen",
+   "size": "village",
+   "x": 4915,
+   "y": -1657,
+   "ground": 143
+  },
+  {
+   "name": "Manhartshofen",
+   "size": "hamlet",
+   "x": 6839,
+   "y": -1974,
+   "ground": 139
+  },
+  {
+   "name": "Bairawies",
+   "size": "village",
+   "x": 5523,
+   "y": -3937,
+   "ground": 51
+  },
+  {
+   "name": "Thalham",
+   "size": "village",
+   "x": 12867,
+   "y": 2000,
+   "ground": 133
+  },
+  {
+   "name": "Lochen",
+   "size": "village",
+   "x": 10039,
+   "y": 1810,
+   "ground": 152
+  },
+  {
+   "name": "Linden",
+   "size": "village",
+   "x": 9258,
+   "y": 2406,
+   "ground": 156
+  },
+  {
+   "name": "Baiernrain",
+   "size": "village",
+   "x": 10702,
+   "y": 3728,
+   "ground": 130
+  },
+  {
+   "name": "Fraßhausen",
+   "size": "hamlet",
+   "x": 8577,
+   "y": 5161,
+   "ground": 134
+  },
+  {
+   "name": "Podling",
+   "size": "hamlet",
+   "x": 5059,
+   "y": 248,
+   "ground": 132
+  },
+  {
+   "name": "Steinsberg",
+   "size": "hamlet",
+   "x": 4399,
+   "y": -778,
+   "ground": 128
+  },
+  {
+   "name": "Unterleiten",
+   "size": "hamlet",
+   "x": 6044,
+   "y": -5804,
+   "ground": 48
+  },
+  {
+   "name": "Einöd",
+   "size": "hamlet",
+   "x": 4398,
+   "y": -2599,
+   "ground": 43
+  },
+  {
+   "name": "Tattenkofen",
+   "size": "hamlet",
+   "x": 3866,
+   "y": -852,
+   "ground": 43
+  },
+  {
+   "name": "Jasberg",
+   "size": "hamlet",
+   "x": 12577,
+   "y": 2550,
+   "ground": 163
+  },
+  {
+   "name": "Dietenhausen",
+   "size": "hamlet",
+   "x": 11984,
+   "y": 89,
+   "ground": 156
+  },
+  {
+   "name": "Schlickenried",
+   "size": "hamlet",
+   "x": 10061,
+   "y": 884,
+   "ground": 158
+  },
+  {
+   "name": "Ried",
+   "size": "hamlet",
+   "x": 9885,
+   "y": -617,
+   "ground": 146
+  },
+  {
+   "name": "Hechenberg",
+   "size": "village",
+   "x": 6446,
+   "y": -5322,
+   "ground": 129
+  },
+  {
+   "name": "Föggenbeuern",
+   "size": "village",
+   "x": 7478,
+   "y": 524,
+   "ground": 137
+  },
+  {
+   "name": "Obermühlthal",
+   "size": "village",
+   "x": 9177,
+   "y": -3026,
+   "ground": 94
+  },
+  {
+   "name": "Punding",
+   "size": "hamlet",
+   "x": 5950,
+   "y": -2612,
+   "ground": 138
+  },
+  {
+   "name": "Hölching",
+   "size": "hamlet",
+   "x": 7093,
+   "y": 1149,
+   "ground": 151
+  },
+  {
+   "name": "Kappelsberg",
+   "size": "hamlet",
+   "x": 5390,
+   "y": -3219,
+   "ground": 115
+  },
+  {
+   "name": "Rampertshofen",
+   "size": "hamlet",
+   "x": 4996,
+   "y": -2379,
+   "ground": 131
+  },
+  {
+   "name": "Thankirchen",
+   "size": "hamlet",
+   "x": 7919,
+   "y": -1682,
+   "ground": 132
+  },
+  {
+   "name": "Niederreuth",
+   "size": "hamlet",
+   "x": 8362,
+   "y": -3519,
+   "ground": 122
+  },
+  {
+   "name": "Spöttberg",
+   "size": "hamlet",
+   "x": 8167,
+   "y": -3996,
+   "ground": 162
+  },
+  {
+   "name": "Helfertsried",
+   "size": "hamlet",
+   "x": 7847,
+   "y": -4432,
+   "ground": 141
+  },
+  {
+   "name": "Walleiten",
+   "size": "hamlet",
+   "x": 7529,
+   "y": -3958,
+   "ground": 150
+  },
+  {
+   "name": "Reuth",
+   "size": "hamlet",
+   "x": 7584,
+   "y": 2560,
+   "ground": 146
+  },
+  {
+   "name": "Untermühlthal",
+   "size": "village",
+   "x": 8751,
+   "y": -2683,
+   "ground": 80
+  },
+  {
+   "name": "Haarschwaige",
+   "size": "hamlet",
+   "x": 1035,
+   "y": 2588,
+   "ground": 84
+  },
+  {
+   "name": "Habichau",
+   "size": "hamlet",
+   "x": 8330,
+   "y": -5576,
+   "ground": 81
+  },
+  {
+   "name": "Au",
+   "size": "hamlet",
+   "x": 8936,
+   "y": -5152,
+   "ground": 129
+  },
+  {
+   "name": "Bergerhof",
+   "size": "hamlet",
+   "x": 8672,
+   "y": -5202,
+   "ground": 136
+  },
+  {
+   "name": "Schönegg",
+   "size": "village",
+   "x": 9273,
+   "y": -1519,
+   "ground": 136
+  },
+  {
+   "name": "Sonnenhof",
+   "size": "hamlet",
+   "x": 9965,
+   "y": -2588,
+   "ground": 129
+  },
+  {
+   "name": "Berg",
+   "size": "village",
+   "x": 9651,
+   "y": 4287,
+   "ground": 155
+  },
+  {
+   "name": "Wiesschuster",
+   "size": "hamlet",
+   "x": 8387,
+   "y": 4823,
+   "ground": 139
+  },
+  {
+   "name": "Gilgenhof",
+   "size": "hamlet",
+   "x": 6187,
+   "y": -5796,
+   "ground": 53
+  },
+  {
+   "name": "Mühlwastl",
+   "size": "hamlet",
+   "x": 5643,
+   "y": -5096,
+   "ground": 56
+  },
+  {
+   "name": "Trischberg",
+   "size": "hamlet",
+   "x": 9644,
+   "y": -3554,
+   "ground": 150
+  },
+  {
+   "name": "Osten",
+   "size": "hamlet",
+   "x": 10938,
+   "y": -1275,
+   "ground": 161
+  },
+  {
+   "name": "Großeglsee",
+   "size": "village",
+   "x": 6420,
+   "y": 76,
+   "ground": 162
+  },
+  {
+   "name": "Erlach",
+   "size": "village",
+   "x": 12987,
+   "y": 3791,
+   "ground": 122
+  },
+  {
+   "name": "Steingau",
+   "size": "village",
+   "x": 12549,
+   "y": 3750,
+   "ground": 112
+  },
+  {
+   "name": "Gastwies",
+   "size": "hamlet",
+   "x": 10250,
+   "y": -2200,
+   "ground": 106
+  },
+  {
+   "name": "Leismühl",
+   "size": "hamlet",
+   "x": 8006,
+   "y": -2656,
+   "ground": 70
+  },
+  {
+   "name": "Leiten",
+   "size": "hamlet",
+   "x": 10067,
+   "y": 4758,
+   "ground": 158
+  },
+  {
+   "name": "Isar",
+   "size": "water",
+   "x": 5885,
+   "y": -6408,
+   "ground": 44
+  }
+ ],
+ "benches": [
+  [
+   4660.6,
+   -1585.3,
+   null
+  ],
+  [
+   9608.7,
+   -2144.6,
+   null
+  ],
+  [
+   7793.4,
+   -4488.5,
+   null
+  ],
+  [
+   10433.1,
+   -2454.6,
+   null
+  ],
+  [
+   1896.2,
+   1659.9,
+   null
+  ],
+  [
+   3179.2,
+   869.7,
+   null
+  ],
+  [
+   10181.0,
+   -1518.1,
+   null
+  ],
+  [
+   3426.0,
+   -503.2,
+   null
+  ],
+  [
+   2097.3,
+   799.3,
+   null
+  ],
+  [
+   9899.6,
+   -2229.1,
+   null
+  ],
+  [
+   9928.3,
+   -2209.1,
+   null
+  ],
+  [
+   9923.9,
+   -2184.8,
+   null
+  ],
+  [
+   12847.0,
+   2617.8,
+   null
+  ],
+  [
+   10211.5,
+   -3114.5,
+   null
+  ],
+  [
+   3221.2,
+   872.7,
+   null
+  ],
+  [
+   6210.0,
+   -90.5,
+   null
+  ],
+  [
+   3552.3,
+   -829.4,
+   null
+  ],
+  [
+   4540.3,
+   -1175.1,
+   null
+  ],
+  [
+   3421.3,
+   -501.3,
+   null
+  ],
+  [
+   3354.8,
+   -263.6,
+   null
+  ],
+  [
+   7966.9,
+   -4026.2,
+   null
+  ],
+  [
+   6732.6,
+   -5130.9,
+   null
+  ],
+  [
+   10599.7,
+   -2589.7,
+   null
+  ],
+  [
+   10607.4,
+   -2578.8,
+   null
+  ],
+  [
+   10625.8,
+   -2516.4,
+   null
+  ],
+  [
+   10692.6,
+   1572.6,
+   null
+  ],
+  [
+   11750.0,
+   -575.4,
+   null
+  ],
+  [
+   8029.2,
+   3811.7,
+   null
+  ],
+  [
+   9517.3,
+   2018.7,
+   null
+  ],
+  [
+   7705.1,
+   -1760.2,
+   null
+  ],
+  [
+   6568.5,
+   -1881.2,
+   null
+  ],
+  [
+   6845.3,
+   -5499.1,
+   null
+  ],
+  [
+   9532.4,
+   -2599.5,
+   null
+  ],
+  [
+   8560.0,
+   -3338.3,
+   null
+  ],
+  [
+   8828.6,
+   -3222.4,
+   null
+  ],
+  [
+   4843.7,
+   -1763.5,
+   null
+  ],
+  [
+   2222.9,
+   1790.9,
+   null
+  ],
+  [
+   10756.9,
+   -2538.8,
+   null
+  ],
+  [
+   10596.5,
+   -2604.5,
+   null
+  ],
+  [
+   10853.9,
+   4571.8,
+   null
+  ],
+  [
+   7028.2,
+   1486.8,
+   null
+  ],
+  [
+   9454.2,
+   -2208.7,
+   null
+  ],
+  [
+   9547.0,
+   -2429.3,
+   null
+  ],
+  [
+   9688.9,
+   -3189.2,
+   null
+  ],
+  [
+   9697.8,
+   -3168.0,
+   null
+  ],
+  [
+   9706.8,
+   -3148.0,
+   null
+  ],
+  [
+   9308.5,
+   -3245.9,
+   null
+  ],
+  [
+   11068.2,
+   4512.8,
+   null
+  ],
+  [
+   9719.2,
+   2624.5,
+   null
+  ],
+  [
+   9615.0,
+   2593.5,
+   null
+  ],
+  [
+   10586.1,
+   -2612.7,
+   null
+  ],
+  [
+   11012.2,
+   -2585.2,
+   null
+  ],
+  [
+   11012.2,
+   -2582.9,
+   null
+  ],
+  [
+   11011.5,
+   -2580.4,
+   null
+  ],
+  [
+   2995.0,
+   1199.8,
+   null
+  ],
+  [
+   2244.3,
+   320.5,
+   null
+  ],
+  [
+   11364.7,
+   3388.0,
+   null
+  ],
+  [
+   11359.8,
+   3387.8,
+   null
+  ],
+  [
+   13556.6,
+   3649.0,
+   null
+  ],
+  [
+   10193.5,
+   -3093.4,
+   null
+  ],
+  [
+   6512.6,
+   -433.5,
+   null
+  ],
+  [
+   11037.4,
+   -2360.3,
+   null
+  ],
+  [
+   11041.2,
+   -2356.8,
+   null
+  ],
+  [
+   11045.0,
+   -2356.3,
+   null
+  ],
+  [
+   10760.2,
+   -2527.2,
+   null
+  ],
+  [
+   10392.2,
+   -2285.2,
+   null
+  ],
+  [
+   11305.7,
+   -217.6,
+   null
+  ],
+  [
+   10834.4,
+   -2452.7,
+   null
+  ],
+  [
+   1932.6,
+   1083.7,
+   null
+  ],
+  [
+   9212.5,
+   2376.4,
+   null
+  ],
+  [
+   10980.9,
+   -2351.2,
+   null
+  ],
+  [
+   10960.3,
+   -2318.3,
+   null
+  ],
+  [
+   10873.4,
+   -2263.8,
+   null
+  ],
+  [
+   10918.4,
+   -2307.0,
+   null
+  ],
+  [
+   10760.4,
+   -2407.4,
+   null
+  ],
+  [
+   10938.5,
+   -2438.6,
+   null
+  ],
+  [
+   10915.6,
+   -2461.2,
+   null
+  ],
+  [
+   10885.2,
+   -2500.3,
+   null
+  ],
+  [
+   10910.5,
+   -2359.0,
+   null
+  ],
+  [
+   10984.9,
+   -2681.7,
+   null
+  ],
+  [
+   10912.6,
+   -2832.9,
+   null
+  ],
+  [
+   11105.4,
+   -2649.9,
+   null
+  ],
+  [
+   11102.1,
+   -2764.0,
+   null
+  ],
+  [
+   11057.4,
+   -2764.2,
+   null
+  ],
+  [
+   10991.7,
+   -2807.6,
+   null
+  ],
+  [
+   9862.6,
+   -2038.2,
+   null
+  ],
+  [
+   9877.5,
+   -2001.0,
+   null
+  ],
+  [
+   9000.6,
+   -3146.8,
+   null
+  ],
+  [
+   10760.0,
+   -2526.2,
+   null
+  ]
+ ],
+ "placesUpdated": "2026-12-22",
+ "places": [
+  {
+   "id": "dietramszell-atm-eglinger-strasse",
+   "name": "ATM",
+   "category": "city",
+   "kind": "ATM",
+   "x": 2947.6,
+   "y": 2086.5,
+   "top": 45.4,
+   "building": 865,
+   "near": "Eglinger Straße",
+   "hours": "24/7",
+   "lat": 47.89005,
+   "lon": 11.5044,
+   "osm": "node/9547825936",
+   "unnamed": true
+  },
+  {
+   "id": "dietramszell-beim-huber-in-linden",
+   "name": "Beim Huber in Linden",
+   "category": "city",
+   "kind": "Hotel",
+   "x": 9135.8,
+   "y": 2276.7,
+   "top": 165.6,
+   "building": 3305,
+   "address": "Dietramszeller Straße 9",
+   "phone": "+49 8027 585",
+   "website": "https://www.huber-schmankerl.de/",
+   "lat": 47.88993,
+   "lon": 11.58718,
+   "osm": "node/2060453852"
+  },
+  {
+   "id": "dietramszell-bio-landhotel-moarwirt",
+   "name": "Bio-Landhotel Moarwirt",
+   "category": "city",
+   "kind": "Hotel",
+   "x": 6449.7,
+   "y": -5352.5,
+   "top": 129.3,
+   "address": "Sonnenlängstraße 26",
+   "phone": "+49 8027 1008",
+   "website": "https://moarwirt.de",
+   "lat": 47.82216,
+   "lon": 11.54792,
+   "osm": "node/5975641102"
+  },
+  {
+   "id": "dietramszell-demenz-wohngemeinschaft-klangstein",
+   "name": "Demenz-Wohngemeinschaft „Klangstein“",
+   "category": "city",
+   "kind": "Social services",
+   "x": 9190.3,
+   "y": -1742.5,
+   "top": 142.4,
+   "building": 2896,
+   "address": "Am Kreuzfeld 6",
+   "website": "https://www.maro-genossenschaft.de/projekte/ambulant-betreute-demenz-und-pflege-wohngemeinschaften-dietramszell/",
+   "lat": 47.85379,
+   "lon": 11.58611,
+   "osm": "node/9521525984"
+  },
+  {
+   "id": "dietramszell-deutsche-post-filiale",
+   "name": "Deutsche Post Filiale",
+   "category": "city",
+   "kind": "Post office",
+   "x": 9476.4,
+   "y": -1657.7,
+   "top": 146.1,
+   "building": 2476,
+   "near": "Münchner Straße",
+   "hours": "Mo-Sa 08:30-12:30, Th 14:00-17:00, Sa 09:00-12:00",
+   "lat": 47.85446,
+   "lon": 11.58997,
+   "osm": "node/12244666402"
+  },
+  {
+   "id": "dietramszell-dorfkapelle",
+   "name": "Dorfkapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": 7443.6,
+   "y": 505.5,
+   "top": 147.5,
+   "building": 1807,
+   "address": "Föggenbeuern",
+   "lat": 47.87452,
+   "lon": 11.56378,
+   "osm": "node/12825156990"
+  },
+  {
+   "id": "dietramszell-feuerwehrhaus-ascholding",
+   "name": "Feuerwehrhaus Ascholding",
+   "category": "city",
+   "kind": "Fire station",
+   "x": 2998.8,
+   "y": 2071.6,
+   "top": 43.1,
+   "building": 931,
+   "address": "Eglinger Straße 12",
+   "lat": 47.88991,
+   "lon": 11.50508,
+   "osm": "way/1197155027"
+  },
+  {
+   "id": "dietramszell-freiwillige-feuerwehr-dietramszell",
+   "name": "Freiwillige Feuerwehr Dietramszell",
+   "category": "city",
+   "kind": "Fire station",
+   "x": 9228.6,
+   "y": -1684.2,
+   "top": 137.1,
+   "building": 2464,
+   "address": "Wolfratshauser Straße 5",
+   "lat": 47.8543,
+   "lon": 11.58665,
+   "osm": "way/379969815"
+  },
+  {
+   "id": "dietramszell-freiwillige-feuerwehr-foeggenbeuern",
+   "name": "Freiwillige Feuerwehr Föggenbeuern",
+   "category": "city",
+   "kind": "Fire station",
+   "x": 5909.7,
+   "y": -330.9,
+   "top": 168.5,
+   "building": 1577,
+   "near": "Humbach",
+   "lat": 47.86745,
+   "lon": 11.54292,
+   "osm": "node/10887591013"
+  },
+  {
+   "id": "dietramszell-freiwillige-feuerwehr-hechenberg",
+   "name": "Freiwillige Feuerwehr Hechenberg",
+   "category": "city",
+   "kind": "Fire station",
+   "x": 6404.0,
+   "y": -5286.4,
+   "top": 132.1,
+   "near": "Am Burgstall",
+   "lat": 47.82277,
+   "lon": 11.54734,
+   "osm": "way/632999766"
+  },
+  {
+   "id": "dietramszell-gasthaus-baiernrain",
+   "name": "Gasthaus Baiernrain",
+   "category": "city",
+   "kind": "Guest house",
+   "x": 10664.8,
+   "y": 3543.8,
+   "top": 142.1,
+   "building": 4321,
+   "address": "Lehrer-Vogl-Weg 1",
+   "website": "https://www.hotel-toelzerland.com/",
+   "lat": 47.90086,
+   "lon": 11.60819,
+   "osm": "node/2935396858"
+  },
+  {
+   "id": "dietramszell-heilige-maria",
+   "name": "Heilige Maria",
+   "category": "city",
+   "kind": "Church",
+   "x": 13107.6,
+   "y": 3746.3,
+   "top": 122.0,
+   "building": 4793,
+   "near": "Am Bichl",
+   "lat": 47.90193,
+   "lon": 11.64093,
+   "osm": "node/454503300"
+  },
+  {
+   "id": "dietramszell-hoermannhof",
+   "name": "Hörmannhof",
+   "category": "city",
+   "kind": "Guest house",
+   "x": 9236.2,
+   "y": 2221.8,
+   "top": 160.9,
+   "building": 3128,
+   "address": "Dietramszeller Straße 6",
+   "phone": "+49 8027 907380",
+   "website": "https://hoermannhof.de/",
+   "lat": 47.88941,
+   "lon": 11.5885,
+   "osm": "node/12218893730"
+  },
+  {
+   "id": "dietramszell-kapelle",
+   "name": "Kapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": 9472.6,
+   "y": -2718.3,
+   "top": 102.5,
+   "building": 2323,
+   "near": "Tölzer Straße",
+   "lat": 47.84493,
+   "lon": 11.58944,
+   "osm": "node/1780567148"
+  },
+  {
+   "id": "dietramszell-kloster-dietramszell",
+   "name": "Kloster Dietramszell",
+   "category": "city",
+   "kind": "Church",
+   "x": 9973.6,
+   "y": -2138.8,
+   "top": 138.9,
+   "building": 3667,
+   "near": "Werner-Gebhardt-Weg",
+   "lat": 47.84999,
+   "lon": 11.59639,
+   "osm": "node/2306562247"
+  },
+  {
+   "id": "dietramszell-klosterkirche-dietramszell",
+   "name": "Klosterkirche Dietramszell",
+   "category": "city",
+   "kind": "Church",
+   "x": 9948.6,
+   "y": -2180.9,
+   "top": 171.1,
+   "building": 3663,
+   "near": "Münchner Straße",
+   "lat": 47.84962,
+   "lon": 11.59604,
+   "osm": "node/764872223"
+  },
+  {
+   "id": "dietramszell-klosterkirche-mariae-himmelfahrt",
+   "name": "Klosterkirche Mariae Himmelfahrt",
+   "category": "city",
+   "kind": "Church",
+   "x": 9930.1,
+   "y": -2157.1,
+   "top": 133.5,
+   "building": 3664,
+   "address": "Klosterplatz 3a",
+   "lat": 47.84984,
+   "lon": 11.5958,
+   "osm": "node/1303807135"
+  },
+  {
+   "id": "dietramszell-maria-elend",
+   "name": "Maria Elend",
+   "category": "city",
+   "kind": "Church",
+   "x": 10202.2,
+   "y": -3127.6,
+   "top": 161.3,
+   "building": 3578,
+   "near": "Am Weiherfeld",
+   "lat": 47.84103,
+   "lon": 11.599,
+   "osm": "way/54550196"
+  },
+  {
+   "id": "dietramszell-mariae-geburt",
+   "name": "Mariä Geburt",
+   "category": "city",
+   "kind": "Church",
+   "x": 4909.5,
+   "y": -1599.8,
+   "top": 181.1,
+   "building": 1057,
+   "address": "Humbacher Straße 14",
+   "lat": 47.85634,
+   "lon": 11.52901,
+   "osm": "way/107291655"
+  },
+  {
+   "id": "dietramszell-mariae-geburt-2",
+   "name": "Mariä Geburt",
+   "category": "city",
+   "kind": "Church",
+   "x": 9433.6,
+   "y": -2218.8,
+   "top": 161.4,
+   "building": 2488,
+   "near": "Kreuzbichlweg",
+   "lat": 47.84943,
+   "lon": 11.58915,
+   "osm": "way/47322693"
+  },
+  {
+   "id": "dietramszell-michaelskapelle",
+   "name": "Michaelskapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": 9999.0,
+   "y": -1781.5,
+   "top": 155.9,
+   "building": 3909,
+   "address": "Am Schwaiganger 21",
+   "lat": 47.85319,
+   "lon": 11.59689,
+   "osm": "node/764870693"
+  },
+  {
+   "id": "dietramszell-pestkapelle",
+   "name": "Pestkapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": 5108.6,
+   "y": -4006.7,
+   "top": 50.4,
+   "near": "Bierhäuslweg",
+   "lat": 47.83465,
+   "lon": 11.53061,
+   "osm": "way/481812460"
+  },
+  {
+   "id": "dietramszell-pflege-wohngemeinschaft-mosaik",
+   "name": "Pflege-Wohngemeinschaft „Mosaik“",
+   "category": "city",
+   "kind": "Social services",
+   "x": 9175.5,
+   "y": -1750.2,
+   "top": 142.4,
+   "building": 2896,
+   "address": "Am Kreuzfeld 8",
+   "website": "https://www.maro-genossenschaft.de/projekte/ambulant-betreute-demenz-und-pflege-wohngemeinschaften-dietramszell/",
+   "lat": 47.85372,
+   "lon": 11.58591,
+   "osm": "node/9521525983"
+  },
+  {
+   "id": "dietramszell-raiffeisenbank-im-oberland-eg",
+   "name": "Raiffeisenbank im Oberland eG",
+   "category": "city",
+   "kind": "Bank",
+   "x": 9668.0,
+   "y": -1825.6,
+   "top": 142.0,
+   "building": 2561,
+   "address": "Raiffeisenplatz 2",
+   "website": "https://www.oberlandbank.de/",
+   "lat": 47.8529,
+   "lon": 11.59245,
+   "osm": "way/379991020"
+  },
+  {
+   "id": "dietramszell-rathaus-dietramszell",
+   "name": "Rathaus Dietramszell",
+   "category": "city",
+   "kind": "Town hall",
+   "x": 9798.6,
+   "y": -2276.6,
+   "top": 125.3,
+   "building": 3669,
+   "address": "Klosterplatz 10",
+   "phone": "+49 8027 9058-0",
+   "website": "https://www.dietramszell.de",
+   "lat": 47.8488,
+   "lon": 11.594,
+   "osm": "node/12824944796"
+  },
+  {
+   "id": "dietramszell-sankt-stephan-kapelle",
+   "name": "Sankt-Stephan-Kapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": 4483.3,
+   "y": -2716.4,
+   "top": 45.8,
+   "near": "Einöd",
+   "lat": 47.84643,
+   "lon": 11.52283,
+   "osm": "way/481812468"
+  },
+  {
+   "id": "dietramszell-st-anna",
+   "name": "St. Anna",
+   "category": "city",
+   "kind": "Church",
+   "x": 5952.6,
+   "y": -368.7,
+   "top": 180.8,
+   "building": 1612,
+   "near": "Humbach",
+   "lat": 47.8671,
+   "lon": 11.54348,
+   "osm": "way/56640714"
+  },
+  {
+   "id": "dietramszell-st-georg",
+   "name": "St. Georg",
+   "category": "city",
+   "kind": "Church",
+   "x": 3223.5,
+   "y": 877.8,
+   "top": 77.3,
+   "building": 119,
+   "near": "Feldstraße",
+   "lat": 47.87911,
+   "lon": 11.50756,
+   "osm": "node/1072932770"
+  },
+  {
+   "id": "dietramszell-st-georg-2",
+   "name": "St. Georg",
+   "category": "city",
+   "kind": "Church",
+   "x": 4875.0,
+   "y": -2380.8,
+   "top": 146.8,
+   "building": 1038,
+   "near": "Auf der Tränke",
+   "lat": 47.84933,
+   "lon": 11.5282,
+   "osm": "way/188918294"
+  },
+  {
+   "id": "dietramszell-st-katharina",
+   "name": "St. Katharina",
+   "category": "city",
+   "kind": "Church",
+   "x": 12801.2,
+   "y": 2638.7,
+   "top": 197.7,
+   "building": 4598,
+   "near": "Jasberg",
+   "lat": 47.89207,
+   "lon": 11.63633,
+   "osm": "way/31766336"
+  },
+  {
+   "id": "dietramszell-st-katharina-2",
+   "name": "St. Katharina",
+   "category": "city",
+   "kind": "Church",
+   "x": 7837.9,
+   "y": -1589.8,
+   "top": 170.4,
+   "building": 2129,
+   "address": "Thankirchen 7",
+   "lat": 47.85557,
+   "lon": 11.56812,
+   "osm": "way/61156781"
+  },
+  {
+   "id": "dietramszell-st-leonhard",
+   "name": "St. Leonhard",
+   "category": "city",
+   "kind": "Church",
+   "x": 9015.3,
+   "y": -390.9,
+   "top": 148.4,
+   "building": 2999,
+   "near": "Kirschgarten",
+   "lat": 47.86599,
+   "lon": 11.58438,
+   "osm": "node/289171119"
+  },
+  {
+   "id": "dietramszell-st-leonhard-2",
+   "name": "St. Leonhard",
+   "category": "city",
+   "kind": "Church",
+   "x": 2936.9,
+   "y": 1853.3,
+   "top": 70.6,
+   "building": 622,
+   "address": "Kirchplatz 3",
+   "lat": 47.88796,
+   "lon": 11.50416,
+   "osm": "way/92421448"
+  },
+  {
+   "id": "dietramszell-st-maria-magdalena",
+   "name": "St. Maria Magdalena",
+   "category": "city",
+   "kind": "Church",
+   "x": 10137.3,
+   "y": 1822.4,
+   "top": 185.9,
+   "building": 4051,
+   "address": "Lindener Straße 2",
+   "lat": 47.88554,
+   "lon": 11.60036,
+   "osm": "way/87966404"
+  },
+  {
+   "id": "dietramszell-st-martin",
+   "name": "St. Martin",
+   "category": "city",
+   "kind": "Church",
+   "x": 12667.3,
+   "y": 3703.6,
+   "top": 144.4,
+   "building": 4728,
+   "near": "Otterfinger Straße",
+   "lat": 47.90168,
+   "lon": 11.63503,
+   "osm": "way/87287609"
+  },
+  {
+   "id": "dietramszell-st-peter-und-paul",
+   "name": "St. Peter und Paul",
+   "category": "city",
+   "kind": "Church",
+   "x": 10705.0,
+   "y": 3823.9,
+   "top": 158.6,
+   "building": 4303,
+   "address": "Lehrer-Vogl-Weg 16",
+   "lat": 47.90336,
+   "lon": 11.60885,
+   "osm": "way/347030700"
+  },
+  {
+   "id": "dietramszell-st-valentin",
+   "name": "St. Valentin",
+   "category": "city",
+   "kind": "Church",
+   "x": 6348.8,
+   "y": -5325.3,
+   "top": 132.5,
+   "near": "Am Burgstall",
+   "lat": 47.82243,
+   "lon": 11.54659,
+   "osm": "node/1471775690"
+  },
+  {
+   "id": "dietramszell-totenkerkerkirche",
+   "name": "Totenkerkerkirche",
+   "category": "city",
+   "kind": "Church",
+   "x": 9450.3,
+   "y": -2228.2,
+   "top": 148.5,
+   "building": 2666,
+   "near": "Kreuzbichlweg",
+   "lat": 47.84934,
+   "lon": 11.58937,
+   "osm": "way/47322694"
+  },
+  {
+   "id": "dietramszell-zu-den-sieben-schmerzen-marien",
+   "name": "Zu den sieben Schmerzen Marien",
+   "category": "city",
+   "kind": "Church",
+   "x": 9271.7,
+   "y": 2371.6,
+   "top": 192.3,
+   "building": 3039,
+   "near": "Kindergartenweg",
+   "lat": 47.89074,
+   "lon": 11.58904,
+   "osm": "node/774528532"
+  },
+  {
+   "id": "dietramszell-biergarten-moarwirt",
+   "name": "Biergarten Moarwirt",
+   "category": "food",
+   "kind": "Beer garden",
+   "x": 6415.3,
+   "y": -5370.1,
+   "top": 129.2,
+   "near": "Am Burgstall",
+   "hours": "Jan-Feb Mo-We closed \"Ruhetag\"; Jan-Feb Th-Su 12:00+; Mar-Oct Mo-Tu closed \"Ruhetag\"; Mar-Oct We-Su 12:00+; Nov Mo-We closed \"Ruhetag\"; Nov Th-Su 12:00+; Dec Mo-Tu closed \"Ruhetag\"; Dec We-Su 12:00+; Dec 24 closed \"Ruhetag\"",
+   "phone": "+49 8027 1008",
+   "website": "https://moarwirt.de",
+   "lat": 47.82201,
+   "lon": 11.54745,
+   "osm": "way/632997094"
+  },
+  {
+   "id": "dietramszell-cafe-konditorei-schwalbe",
+   "name": "Cafe Konditorei Schwalbe",
+   "category": "food",
+   "kind": "Café",
+   "x": 9446.1,
+   "y": -1640.3,
+   "top": 145.4,
+   "building": 2474,
+   "near": "Münchner Straße",
+   "hours": "Th 08:00-17:00; Fr 07:00-17:00; Sa 07:30-17:00; Su 08:00-17:00",
+   "lat": 47.85463,
+   "lon": 11.58957,
+   "osm": "node/2405539840"
+  },
+  {
+   "id": "dietramszell-gasthaus-holzwirt",
+   "name": "Gasthaus \"Holzwirt\"",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 1831.0,
+   "y": 2400.2,
+   "top": 44.3,
+   "building": 724,
+   "address": "Am Holz 22",
+   "phone": "+49 8171 78366",
+   "lat": 47.8932,
+   "lon": 11.48961,
+   "osm": "node/274623058"
+  },
+  {
+   "id": "dietramszell-gasthaus-andrae",
+   "name": "Gasthaus Andrä",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 10131.9,
+   "y": 1760.0,
+   "top": 165.6,
+   "building": 4078,
+   "near": "Steingauer Straße",
+   "lat": 47.88498,
+   "lon": 11.60026,
+   "osm": "way/290004781"
+  },
+  {
+   "id": "dietramszell-gasthaus-baiernrain-2",
+   "name": "Gasthaus Baiernrain",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 10669.9,
+   "y": 3543.2,
+   "top": 142.1,
+   "building": 4321,
+   "address": "Lehrer-Vogl-Weg 1",
+   "hours": "We-Su 11:00-22:30",
+   "website": "https://www.hotel-toelzerland.com/",
+   "lat": 47.90085,
+   "lon": 11.60826,
+   "osm": "node/763209190"
+  },
+  {
+   "id": "dietramszell-gasthaus-geiger",
+   "name": "Gasthaus Geiger",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 5850.7,
+   "y": -484.1,
+   "top": 167.3,
+   "building": 1581,
+   "near": "Humbach",
+   "hours": "We-Su",
+   "phone": "+49 8027 250",
+   "website": "https://www.geiger-gasthaus.de/",
+   "lat": 47.86609,
+   "lon": 11.54207,
+   "osm": "node/783814386"
+  },
+  {
+   "id": "dietramszell-gasthaus-huber",
+   "name": "Gasthaus Huber",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 4906.0,
+   "y": -1633.8,
+   "top": 153.7,
+   "building": 1066,
+   "address": "Humbacher Straße 13",
+   "phone": "+49 8027 259",
+   "lat": 47.85604,
+   "lon": 11.52894,
+   "osm": "way/188924527"
+  },
+  {
+   "id": "dietramszell-gasthaus-peiss",
+   "name": "Gasthaus Peiß",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 9315.1,
+   "y": -1558.2,
+   "top": 147.8,
+   "building": 2751,
+   "address": "Münchner Straße 24",
+   "hours": "Mo-Tu 11:00-22:00; Fr-Su 11:00-22:00",
+   "phone": "+49 8027 229",
+   "website": "https://www.gasthof-peiss.de/",
+   "lat": 47.85541,
+   "lon": 11.58786,
+   "osm": "way/89572740"
+  },
+  {
+   "id": "dietramszell-gasthaus-steinbacher",
+   "name": "Gasthaus Steinbacher",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 12548.0,
+   "y": 3647.1,
+   "top": 124.7,
+   "building": 4690,
+   "address": "Otterfinger Straße 1",
+   "hours": "Mo,Fr 17:00-22:00; Sa 11:30-22:00; Su 09:30-22:00",
+   "lat": 47.90121,
+   "lon": 11.63341,
+   "osm": "node/1780567107"
+  },
+  {
+   "id": "dietramszell-klosterschaenke",
+   "name": "Klosterschänke",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 9916.4,
+   "y": -2279.0,
+   "top": 122.7,
+   "building": 3668,
+   "near": "Klosterplatz",
+   "hours": "Mo,Tu off; We-Su 10:00+",
+   "phone": "+49 8027 904500",
+   "website": "https://www.klosterschaenke-dietramszell.de/",
+   "lat": 47.84875,
+   "lon": 11.59557,
+   "osm": "node/746687301"
+  },
+  {
+   "id": "dietramszell-landgasthof-lacherdinger",
+   "name": "Landgasthof Lacherdinger",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 2878.1,
+   "y": 1822.3,
+   "top": 42.7,
+   "building": 810,
+   "address": "Hauptstraße 7",
+   "hours": "Mo 11:00-14:00,17:00-21:00; Th,Fr 10:00-14:00,17:00-21:00; Sa,Su 11:00-21:00",
+   "phone": "+49 8171 29559",
+   "website": "https://gasthof-lacherdinger.de/",
+   "lat": 47.8877,
+   "lon": 11.50336,
+   "osm": "node/34821458"
+  },
+  {
+   "id": "dietramszell-lausbua-eis-espresso-bar",
+   "name": "Lausbua Eis Espresso Bar",
+   "category": "food",
+   "kind": "Café",
+   "x": 9895.4,
+   "y": -2206.0,
+   "top": 121.3,
+   "building": 3675,
+   "address": "Am Richteranger 2",
+   "lat": 47.84941,
+   "lon": 11.59532,
+   "osm": "node/1339953515"
+  },
+  {
+   "id": "dietramszell-moarwirt",
+   "name": "Moarwirt",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 6435.5,
+   "y": -5363.5,
+   "top": 129.5,
+   "address": "Sonnenlängstraße 26",
+   "hours": "Jan-Feb Mo-We closed \"Ruhetag\"; Jan-Feb Th-Su 12:00+; Mar-Oct Mo-Tu closed \"Ruhetag\"; Mar-Oct We-Su 12:00+; Nov Mo-We closed \"Ruhetag\"; Nov Th-Su 12:00+; Dec Mo-Tu closed \"Ruhetag\"; Dec We-Su 12:00+; Dec 24 closed \"Ruhetag\"",
+   "phone": "+49 8027 1008",
+   "website": "https://moarwirt.de",
+   "lat": 47.82206,
+   "lon": 11.54773,
+   "osm": "node/385926172"
+  },
+  {
+   "id": "dietramszell-p-tisserie-cafe-liebelei",
+   "name": "Pâtisserie Café Liebelei",
+   "category": "food",
+   "kind": "Café",
+   "x": 5522.4,
+   "y": -3910.8,
+   "top": 53.4,
+   "address": "Dorfstraße 30",
+   "hours": "We 11:00-17:00; Th 09:00-22:00; Fr 09:00-17:00; Su[1] 09:00-17:00",
+   "phone": "+49 15154057234",
+   "website": "https://patisserie-liebelei.de/",
+   "lat": 47.83539,
+   "lon": 11.53618,
+   "osm": "way/188940817"
+  },
+  {
+   "id": "dietramszell-aktivhof-weihermuehle",
+   "name": "Aktivhof Weihermühle",
+   "category": "grocery",
+   "kind": "Butcher",
+   "x": 4088.6,
+   "y": 1004.5,
+   "top": 44.2,
+   "near": "In der Ail",
+   "phone": "+49 177 323 11 69",
+   "website": "http://www.aktivschaf.de",
+   "lat": 47.88,
+   "lon": 11.51918,
+   "osm": "node/5732447185"
+  },
+  {
+   "id": "dietramszell-edeka",
+   "name": "EDEKA",
+   "category": "grocery",
+   "kind": "Supermarket",
+   "x": 2935.4,
+   "y": 2116.4,
+   "top": 45.4,
+   "building": 865,
+   "address": "Eglinger Straße 5a",
+   "hours": "Mo-Sa 07:00-19:00",
+   "phone": "+4981716490680",
+   "website": "https://www.edeka.de/eh/s%C3%BCdbayern/edeka-m%C3%A4rz-eglinger-stra%C3%9Fe-5a/index.jsp",
+   "lat": 47.89033,
+   "lon": 11.50425,
+   "osm": "way/902606983"
+  },
+  {
+   "id": "dietramszell-erlacher-blumen-und-bauernladl",
+   "name": "Erlacher Blumen- und Bauernladl",
+   "category": "grocery",
+   "kind": "Farm shop",
+   "x": 13204.5,
+   "y": 3665.8,
+   "top": 126.7,
+   "building": 4778,
+   "address": "Palnkamer Weg 7",
+   "hours": "Fr 09:00-12:00, 14:00-17:00; Sa 09:00-12:30",
+   "lat": 47.90117,
+   "lon": 11.64219,
+   "osm": "node/9157283061"
+  },
+  {
+   "id": "dietramszell-getraenke-binder",
+   "name": "Getränke Binder",
+   "category": "grocery",
+   "kind": "Drinks market",
+   "x": 9648.4,
+   "y": -1825.8,
+   "top": 138.6,
+   "building": 2560,
+   "address": "Raiffeisenplatz 2",
+   "hours": "Mo-Sa 09:00-13:00, Mo,Tu,Th,Fr 14:00-18:00",
+   "lat": 47.8529,
+   "lon": 11.59219,
+   "osm": "node/12837931683"
+  },
+  {
+   "id": "dietramszell-hofladen-jasberg",
+   "name": "Hofladen Jasberg",
+   "category": "grocery",
+   "kind": "Farm shop",
+   "x": 12740.9,
+   "y": 2639.1,
+   "top": 178.8,
+   "building": 4600,
+   "address": "Jasberg 1",
+   "hours": "Sa 08:30-12:00",
+   "phone": "+49 8024 2340",
+   "lat": 47.89209,
+   "lon": 11.63552,
+   "osm": "node/6249717890"
+  },
+  {
+   "id": "dietramszell-p-tisserie-cafe-liebelei-2",
+   "name": "Pâtisserie Café Liebelei",
+   "category": "grocery",
+   "kind": "Supermarket",
+   "x": 5520.1,
+   "y": -3907.4,
+   "top": 53.3,
+   "address": "Dorfstraße 30",
+   "hours": "We 11:00-17:00; Th 09:00-22:00; Fr 09:00-17:00; Su[1] 09:00-17:00",
+   "phone": "+49 15154057234",
+   "lat": 47.83542,
+   "lon": 11.53615,
+   "osm": "node/5453777004"
+  },
+  {
+   "id": "dietramszell-verkaufshaeuschen",
+   "name": "Verkaufshäuschen",
+   "category": "grocery",
+   "kind": "Farm shop",
+   "x": 12750.9,
+   "y": 2579.2,
+   "top": 173.1,
+   "near": "Jasberg",
+   "lat": 47.89155,
+   "lon": 11.63563,
+   "osm": "node/13873459228"
+  },
+  {
+   "id": "dietramszell-wohlgefuehl",
+   "name": "Wohlgefühl",
+   "category": "grocery",
+   "kind": "Bakery",
+   "x": 9891.6,
+   "y": -2195.1,
+   "top": 121.3,
+   "building": 3675,
+   "address": "Am Richteranger 2",
+   "hours": "Tu,Th 07:00-13:30; Sa 07:00-12:00",
+   "lat": 47.84951,
+   "lon": 11.59527,
+   "osm": "node/1339953517"
+  },
+  {
+   "id": "dietramszell-physiowild",
+   "name": "PhysioWild",
+   "category": "health",
+   "kind": "Physiotherapist",
+   "x": 9450.6,
+   "y": -1671.0,
+   "top": 145.6,
+   "building": 2475,
+   "address": "Münchner Straße 19",
+   "hours": "\"nach Vereinbarung\"",
+   "lat": 47.85435,
+   "lon": 11.58962,
+   "osm": "way/184672432"
+  },
+  {
+   "id": "dietramszell-playground-schlossstrasse",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": 2173.0,
+   "y": 2296.1,
+   "top": 28.5,
+   "near": "Schloßstraße",
+   "lat": 47.89216,
+   "lon": 11.49414,
+   "osm": "way/1083632281",
+   "unnamed": true
+  },
+  {
+   "id": "dietramszell-playground-sonnenlaengstrasse",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": 6428.7,
+   "y": -5391.1,
+   "top": 127.4,
+   "near": "Sonnenlängstraße",
+   "lat": 47.82182,
+   "lon": 11.54762,
+   "osm": "way/632997098",
+   "unnamed": true
+  },
+  {
+   "id": "dietramszell-grund-und-mittelschule-dietramszell",
+   "name": "Grund- und Mittelschule Dietramszell",
+   "category": "school",
+   "kind": "School",
+   "x": 9761.5,
+   "y": -2347.1,
+   "top": 122.8,
+   "building": 2491,
+   "near": "Tölzer Straße",
+   "lat": 47.84818,
+   "lon": 11.59347,
+   "osm": "way/119203021"
+  },
+  {
+   "id": "dietramszell-kindergarten-ascholding",
+   "name": "Kindergarten Ascholding",
+   "category": "school",
+   "kind": "Kindergarten",
+   "x": 2569.4,
+   "y": 1841.7,
+   "top": 40.8,
+   "building": 213,
+   "address": "Isarstraße 24",
+   "hours": "Mo-Th 07:30-16:00; Fr 07:30-14:30; PH closed",
+   "phone": "+49 8171 26648",
+   "lat": 47.88796,
+   "lon": 11.49924,
+   "osm": "way/189251625"
+  },
+  {
+   "id": "dietramszell-kindergarten-linden-i",
+   "name": "Kindergarten Linden I",
+   "category": "school",
+   "kind": "Kindergarten",
+   "x": 9398.5,
+   "y": 2332.1,
+   "top": 172.4,
+   "building": 3356,
+   "address": "Kindergartenweg 10",
+   "hours": "Mo-Fr 07:30-14:00; PH closed",
+   "phone": "+49 8027 672",
+   "lat": 47.89035,
+   "lon": 11.59072,
+   "osm": "way/95128774"
+  },
+  {
+   "id": "dietramszell-kindergarten-linden-ii",
+   "name": "Kindergarten Linden II",
+   "category": "school",
+   "kind": "Kindergarten",
+   "x": 9341.1,
+   "y": 2338.6,
+   "top": 178.7,
+   "building": 3050,
+   "address": "Kindergartenweg 8",
+   "hours": "Mo-Fr 07:30-14:00; PH closed",
+   "phone": "+49 8027 672",
+   "lat": 47.89042,
+   "lon": 11.58995,
+   "osm": "way/713565532"
+  },
+  {
+   "id": "dietramszell-kindertagesstaette-isarkinder-ascholding",
+   "name": "Kindertagesstätte \"Isarkinder\" Ascholding",
+   "category": "school",
+   "kind": "Kindergarten",
+   "x": 2940.8,
+   "y": 2037.8,
+   "top": 44.7,
+   "building": 867,
+   "address": "Eglinger Straße 3",
+   "phone": "+49 8171 26648",
+   "website": "https://www.dietramszell.de/verzeichnis/visitenkarte.php?mandat=218970",
+   "lat": 47.88962,
+   "lon": 11.50429,
+   "osm": "way/1069594154"
+  },
+  {
+   "id": "dietramszell-montessori-schule-dietramszell",
+   "name": "Montessori-Schule Dietramszell",
+   "category": "school",
+   "kind": "School",
+   "x": 9944.4,
+   "y": -2223.2,
+   "top": 135.8,
+   "building": 3662,
+   "near": "Münchner Straße",
+   "lat": 47.84924,
+   "lon": 11.59597,
+   "osm": "node/1339953149"
+  },
+  {
+   "id": "dietramszell-schullandheim",
+   "name": "Schullandheim",
+   "category": "school",
+   "kind": "School",
+   "x": 5919.3,
+   "y": -3152.8,
+   "top": 96.3,
+   "building": 1391,
+   "near": "Dorfstraße",
+   "lat": 47.84209,
+   "lon": 11.54181,
+   "osm": "node/734438514"
+  },
+  {
+   "id": "dietramszell-autosattlerei-polsterei-daniel-waldinger",
+   "name": "Autosattlerei & Polsterei Daniel Waldinger",
+   "category": "shop",
+   "kind": "Car repair",
+   "x": 3118.9,
+   "y": 2034.5,
+   "top": 46.5,
+   "building": 799,
+   "address": "Grabenwiese 8",
+   "phone": "+49 17620215166",
+   "website": "https://www.sattlerei-daniel-waldinger.de/",
+   "lat": 47.88954,
+   "lon": 11.50667,
+   "osm": "node/9382221120"
+  },
+  {
+   "id": "dietramszell-baumschule-fellner",
+   "name": "Baumschule Fellner",
+   "category": "shop",
+   "kind": "Garden centre",
+   "x": 3405.0,
+   "y": 1704.9,
+   "top": 36.1,
+   "address": "WeiherbachStraße 1",
+   "hours": "Mo-Fr 09:00-18:00; Sa 09:00-16:00",
+   "website": "https://www.baumschule-fellner.de",
+   "lat": 47.88649,
+   "lon": 11.51035,
+   "osm": "node/4795095075"
+  },
+  {
+   "id": "dietramszell-danninger-karosseriebau-u-kraftfahrzeugservice-gmbh",
+   "name": "Danninger Karosseriebau u. Kraftfahrzeugservice GmbH",
+   "category": "shop",
+   "kind": "Car repair",
+   "x": 3058.4,
+   "y": 2075.8,
+   "top": 44.2,
+   "building": 860,
+   "address": "Grabenwiese 2",
+   "phone": "+49 8171 9999542",
+   "website": "https://www.auto-danninger.com/",
+   "lat": 47.88993,
+   "lon": 11.50588,
+   "osm": "node/9227314491"
+  },
+  {
+   "id": "dietramszell-fabricar",
+   "name": "FabriCar",
+   "category": "shop",
+   "kind": "Car repair",
+   "x": 3096.6,
+   "y": 2031.9,
+   "top": 46.5,
+   "building": 799,
+   "address": "Grabenwiese 8",
+   "website": "https://www.fabricar.de/",
+   "lat": 47.88952,
+   "lon": 11.50637,
+   "osm": "node/9382174837"
+  },
+  {
+   "id": "dietramszell-hofladen-zum-bertenbauer",
+   "name": "Hofladen zum Bertenbauer",
+   "category": "shop",
+   "kind": "Country store",
+   "x": 9198.1,
+   "y": -1418.3,
+   "top": 147.1,
+   "building": 2684,
+   "near": "Münchner Straße",
+   "hours": "Tu-Fr 08:00-12:00, Tu-Fr 14:00-18:30, Sa 08:00-14:00",
+   "lat": 47.8567,
+   "lon": 11.58636,
+   "osm": "node/12244707553"
+  },
+  {
+   "id": "dietramszell-kfz-technik-iglhaut",
+   "name": "KFZ-Technik Iglhaut",
+   "category": "shop",
+   "kind": "Car repair",
+   "x": 9297.8,
+   "y": -2869.4,
+   "top": 103.0,
+   "building": 2283,
+   "near": "Tölzer Straße",
+   "hours": "Mo-Fr 08:00-18:00",
+   "lat": 47.84363,
+   "lon": 11.58704,
+   "osm": "node/2725025013"
+  },
+  {
+   "id": "dietramszell-pescado-angelshop",
+   "name": "Pescado Angelshop",
+   "category": "shop",
+   "kind": "Fishing",
+   "x": 6896.9,
+   "y": 1740.3,
+   "top": 151.3,
+   "building": 1895,
+   "near": "Hölching",
+   "phone": "+49 8027 295",
+   "website": "https://www.lehrgang-fischerpruefung.de",
+   "lat": 47.88578,
+   "lon": 11.55702,
+   "osm": "node/6703484149"
+  },
+  {
+   "id": "dietramszell-sissi-s-schmuckkastl",
+   "name": "Sissi´s Schmuckkastl",
+   "category": "shop",
+   "kind": "Jeweller",
+   "x": 9552.6,
+   "y": -1689.1,
+   "top": 144.1,
+   "building": 2443,
+   "address": "Münchner Straße 13",
+   "website": "https://sissis-schmuckkastl.sumupstore.com/",
+   "lat": 47.85416,
+   "lon": 11.59097,
+   "osm": "node/600386375"
+  },
+  {
+   "id": "dietramszell-sittenauer-reisen",
+   "name": "Sittenauer Reisen",
+   "category": "shop",
+   "kind": "Travel agency",
+   "x": 9078.8,
+   "y": -1592.7,
+   "top": 143.9,
+   "building": 2498,
+   "address": "Wolfratshauser Straße 11",
+   "lat": 47.85517,
+   "lon": 11.58469,
+   "osm": "way/379969758"
+  },
+  {
+   "id": "dietramszell-trachten-redl",
+   "name": "Trachten Redl",
+   "category": "shop",
+   "kind": "Clothes shop",
+   "x": 4446.4,
+   "y": -2699.6,
+   "top": 45.9,
+   "address": "Einöd 2",
+   "hours": "Mo-Fr 10:00 - 19:00; Sa 10:00 - 16:00; PH off",
+   "website": "https://www.trachten-redl.de/",
+   "lat": 47.84659,
+   "lon": 11.52234,
+   "osm": "node/5200230091"
+  },
+  {
+   "id": "dietramszell-basketball-court-toelzer-strasse",
+   "name": "Basketball court",
+   "category": "sport",
+   "kind": "Basketball court",
+   "x": 9585.8,
+   "y": -2468.2,
+   "top": 107.3,
+   "near": "Tölzer Straße",
+   "lat": 47.84714,
+   "lon": 11.59107,
+   "osm": "way/322741345",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-beach-volleyball-schlossstrasse",
+   "name": "Beach volleyball",
+   "category": "sport",
+   "kind": "Beach volleyball",
+   "x": 2177.4,
+   "y": 2224.2,
+   "top": 28.2,
+   "near": "Schloßstraße",
+   "lat": 47.89152,
+   "lon": 11.49417,
+   "osm": "way/1083632370",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-football-pitch-kindergartenweg",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": 9356.8,
+   "y": 2367.1,
+   "top": 169.9,
+   "near": "Kindergartenweg",
+   "lat": 47.89068,
+   "lon": 11.59018,
+   "osm": "way/1383614093",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-football-pitch-hauptstrasse",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": 3240.6,
+   "y": 1710.1,
+   "top": 35.6,
+   "near": "Hauptstraße",
+   "lat": 47.88659,
+   "lon": 11.50815,
+   "osm": "way/242857689",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-football-pitch-frasshauser-strasse",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": 11220.8,
+   "y": 2898.8,
+   "top": 128.3,
+   "near": "Fraßhauser Straße",
+   "lat": 47.89489,
+   "lon": 11.61533,
+   "osm": "way/28060240",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-football-pitch-dorfstrasse",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": 5888.8,
+   "y": -3230.5,
+   "top": 82.2,
+   "near": "Dorfstraße",
+   "lat": 47.8414,
+   "lon": 11.54137,
+   "osm": "way/704138418",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-football-pitch-kirschgarten",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": 8907.3,
+   "y": -251.0,
+   "top": 121.6,
+   "near": "Kirschgarten",
+   "lat": 47.86728,
+   "lon": 11.583,
+   "osm": "way/72611859",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-football-pitch-schlossstrasse",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": 2234.7,
+   "y": 2265.5,
+   "top": 28.6,
+   "near": "Schloßstraße",
+   "lat": 47.89187,
+   "lon": 11.49495,
+   "osm": "way/77992959",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-horse-riding-schlossstrasse",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": 2323.3,
+   "y": 2268.0,
+   "top": 29.2,
+   "near": "Schloßstraße",
+   "lat": 47.89187,
+   "lon": 11.49613,
+   "osm": "way/1083630817",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-horse-riding-schlossstrasse-2",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": 2116.2,
+   "y": 2307.2,
+   "top": 28.1,
+   "near": "Schloßstraße",
+   "lat": 47.89228,
+   "lon": 11.49338,
+   "osm": "way/1083631930",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-horse-riding-schlossstrasse-3",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": 2136.5,
+   "y": 2246.1,
+   "top": 28.0,
+   "near": "Schloßstraße",
+   "lat": 47.89173,
+   "lon": 11.49363,
+   "osm": "way/1083632623",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-horse-riding-am-weiherfeld",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": 10037.5,
+   "y": -2552.0,
+   "top": 134.1,
+   "near": "Am Weiherfeld",
+   "lat": 47.84626,
+   "lon": 11.59706,
+   "osm": "way/1292148734",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-horse-riding-am-weiherfeld-2",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": 9868.8,
+   "y": -3424.9,
+   "top": 168.2,
+   "near": "Am Weiherfeld",
+   "lat": 47.83846,
+   "lon": 11.59442,
+   "osm": "way/929545418",
+   "unnamed": true
+  },
+  {
+   "id": "dietramszell-sv-ascholding",
+   "name": "SV Ascholding",
+   "category": "sport",
+   "kind": "Ice stock",
+   "x": 2198.7,
+   "y": 2355.3,
+   "top": 28.5,
+   "near": "Schloßstraße",
+   "lat": 47.89269,
+   "lon": 11.49451,
+   "osm": "way/191627272"
+  },
+  {
+   "id": "dietramszell-sv-baiernrain-linden",
+   "name": "SV Baiernrain-Linden",
+   "category": "sport",
+   "kind": "Ice stock",
+   "x": 11179.5,
+   "y": 2961.5,
+   "top": 128.8,
+   "near": "Fraßhauser Straße",
+   "lat": 47.89546,
+   "lon": 11.6148,
+   "osm": "way/225613785"
+  },
+  {
+   "id": "dietramszell-table-tennis-dorfstrasse",
+   "name": "Table tennis",
+   "category": "sport",
+   "kind": "Table tennis",
+   "x": 5896.1,
+   "y": -3203.1,
+   "top": 84.1,
+   "near": "Dorfstraße",
+   "lat": 47.84164,
+   "lon": 11.54148,
+   "osm": "node/6611622081",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-table-tennis-dorfstrasse-2",
+   "name": "Table tennis",
+   "category": "sport",
+   "kind": "Table tennis",
+   "x": 5905.4,
+   "y": -3207.3,
+   "top": 82.9,
+   "near": "Dorfstraße",
+   "lat": 47.8416,
+   "lon": 11.5416,
+   "osm": "node/6611622084",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-table-tennis-dorfstrasse-3",
+   "name": "Table tennis",
+   "category": "sport",
+   "kind": "Table tennis",
+   "x": 5908.4,
+   "y": -3187.3,
+   "top": 84.0,
+   "near": "Dorfstraße",
+   "lat": 47.84178,
+   "lon": 11.54165,
+   "osm": "node/6611642387",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-tennis-court-schlickenrieder-strasse",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": 9966.9,
+   "y": 677.4,
+   "top": 155.9,
+   "near": "Schlickenrieder Straße",
+   "lat": 47.8753,
+   "lon": 11.59757,
+   "osm": "way/347030635",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-tennis-court-schlossstrasse",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": 2165.0,
+   "y": 2354.1,
+   "top": 28.3,
+   "near": "Schloßstraße",
+   "lat": 47.89269,
+   "lon": 11.49406,
+   "osm": "way/79674980",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "dietramszell-tsv-dietramszell",
+   "name": "TSV Dietramszell",
+   "category": "sport",
+   "kind": "Ice stock",
+   "x": 8855.9,
+   "y": -284.8,
+   "top": 122.5,
+   "near": "Kirschgarten",
+   "lat": 47.86699,
+   "lon": 11.5823,
+   "osm": "way/225613786"
+  },
+  {
+   "id": "dietramszell-schotterbank",
+   "name": "Schotterbank",
+   "category": "swim",
+   "kind": "Swimming pool",
+   "x": 4851.0,
+   "y": -4199.2,
+   "top": 40.5,
+   "near": "Bierhäuslweg",
+   "lat": 47.833,
+   "lon": 11.52709,
+   "osm": "node/486618442"
+  },
+  {
+   "id": "dietramszell-ascholding-kirche",
+   "name": "Ascholding, Kirche",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 2898.7,
+   "y": 1852.6,
+   "top": 33.0,
+   "near": "Kirchplatz",
+   "lat": 47.88797,
+   "lon": 11.50364,
+   "osm": "node/861920165"
+  },
+  {
+   "id": "dietramszell-au-dietramszell",
+   "name": "Au (Dietramszell)",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 8991.6,
+   "y": -5157.7,
+   "top": 129.3,
+   "near": "Bergerhof",
+   "lat": 47.82315,
+   "lon": 11.58193,
+   "osm": "node/1780567033"
+  },
+  {
+   "id": "dietramszell-baiernrain",
+   "name": "Baiernrain",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 10675.4,
+   "y": 3511.9,
+   "top": 131.3,
+   "near": "Birschlingweg",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.90057,
+   "lon": 11.60831,
+   "osm": "node/861771359"
+  },
+  {
+   "id": "dietramszell-bairawies-abzweig",
+   "name": "Bairawies, Abzweig",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 5114.9,
+   "y": -3951.1,
+   "top": 50.5,
+   "near": "Bierhäuslweg",
+   "lat": 47.83515,
+   "lon": 11.53072,
+   "osm": "node/2028010836"
+  },
+  {
+   "id": "dietramszell-berg",
+   "name": "Berg",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9680.3,
+   "y": 4306.6,
+   "top": 156.3,
+   "near": "Berg",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.90801,
+   "lon": 11.59537,
+   "osm": "node/861763888"
+  },
+  {
+   "id": "dietramszell-einfahrt-schule",
+   "name": "Einfahrt Schule",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9862.1,
+   "y": -2302.8,
+   "top": 106.1,
+   "near": "Tölzer Straße",
+   "lat": 47.84855,
+   "lon": 11.59483,
+   "osm": "node/1780567069"
+  },
+  {
+   "id": "dietramszell-einoed",
+   "name": "Einöd",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 4466.9,
+   "y": -2693.1,
+   "top": 45.6,
+   "near": "Einöd",
+   "lat": 47.84665,
+   "lon": 11.52262,
+   "osm": "node/2028010833"
+  },
+  {
+   "id": "dietramszell-emmerkofen",
+   "name": "Emmerkofen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 5836.3,
+   "y": 114.3,
+   "top": 158.3,
+   "near": "Emmerkofen",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.87148,
+   "lon": 11.54214,
+   "osm": "node/861842220"
+  },
+  {
+   "id": "dietramszell-enbw-mobility",
+   "name": "EnBW mobility",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": 2980.6,
+   "y": 2131.3,
+   "top": 35.8,
+   "address": "Eglinger Straße 8",
+   "lat": 47.89045,
+   "lon": 11.50486,
+   "osm": "node/9224710993"
+  },
+  {
+   "id": "dietramszell-erlach",
+   "name": "Erlach",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 13178.5,
+   "y": 3940.0,
+   "top": 117.2,
+   "near": "Jasberger Weg",
+   "lat": 47.90365,
+   "lon": 11.64197,
+   "osm": "node/1780567086"
+  },
+  {
+   "id": "dietramszell-ev-charging-eglinger-strasse",
+   "name": "EV charging",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": 2951.9,
+   "y": 2059.1,
+   "top": 35.8,
+   "near": "Eglinger Straße",
+   "hours": "24/7",
+   "lat": 47.88981,
+   "lon": 11.50445,
+   "osm": "node/9547834006",
+   "unnamed": true
+  },
+  {
+   "id": "dietramszell-frasshausen",
+   "name": "Fraßhausen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 8559.6,
+   "y": 5172.1,
+   "top": 136.2,
+   "near": "Endlhauser Straße",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.91613,
+   "lon": 11.58078,
+   "osm": "node/861760534"
+  },
+  {
+   "id": "dietramszell-foeggenbeuern",
+   "name": "Föggenbeuern",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 7337.9,
+   "y": 463.2,
+   "top": 143.8,
+   "near": "Föggenbeuern",
+   "lat": 47.87417,
+   "lon": 11.56235,
+   "osm": "node/8804000847"
+  },
+  {
+   "id": "dietramszell-habichau",
+   "name": "Habichau",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 8963.3,
+   "y": -5423.6,
+   "top": 115.4,
+   "near": "Bergerhof",
+   "lat": 47.82077,
+   "lon": 11.58144,
+   "osm": "node/1780567117"
+  },
+  {
+   "id": "dietramszell-hechenberg-abzweig",
+   "name": "Hechenberg, Abzweig",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 6289.2,
+   "y": -5792.8,
+   "top": 57.4,
+   "near": "Sonnenlängstraße",
+   "lat": 47.81825,
+   "lon": 11.54559,
+   "osm": "node/2028009253"
+  },
+  {
+   "id": "dietramszell-helfertsried",
+   "name": "Helfertsried",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9061.7,
+   "y": -4431.8,
+   "top": 116.6,
+   "near": "Bergerhof",
+   "lat": 47.82965,
+   "lon": 11.58319,
+   "osm": "node/1780567135"
+  },
+  {
+   "id": "dietramszell-humbach",
+   "name": "Humbach",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 5859.2,
+   "y": -501.1,
+   "top": 156.9,
+   "near": "Humbach",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.86594,
+   "lon": 11.54217,
+   "osm": "node/861850135"
+  },
+  {
+   "id": "dietramszell-humbach-abzweig-peretshofen",
+   "name": "Humbach, Abzweig Peretshofen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 5849.2,
+   "y": -592.2,
+   "top": 152.9,
+   "near": "Humbach",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.86512,
+   "lon": 11.542,
+   "osm": "node/861868775"
+  },
+  {
+   "id": "dietramszell-kloster",
+   "name": "Kloster",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9916.5,
+   "y": -2169.9,
+   "top": 114.8,
+   "near": "Münchner Straße",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.84973,
+   "lon": 11.59562,
+   "osm": "node/746687288"
+  },
+  {
+   "id": "dietramszell-linden",
+   "name": "Linden",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9192.4,
+   "y": 2082.2,
+   "top": 147.3,
+   "near": "Lochener Straße",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.88816,
+   "lon": 11.58785,
+   "osm": "node/861785208"
+  },
+  {
+   "id": "dietramszell-lochen-bei-dietramszell",
+   "name": "Lochen (bei Dietramszell)",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9928.4,
+   "y": 1878.6,
+   "top": 154.6,
+   "near": "Lindener Straße",
+   "lat": 47.88611,
+   "lon": 11.59759,
+   "osm": "node/1780567157"
+  },
+  {
+   "id": "dietramszell-manhartshofen-abzweig",
+   "name": "Manhartshofen, Abzweig",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 7040.3,
+   "y": -1254.1,
+   "top": 135.4,
+   "near": "Thankirchen",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.85882,
+   "lon": 11.55761,
+   "osm": "node/861861515"
+  },
+  {
+   "id": "dietramszell-obermuehlthal",
+   "name": "Obermühlthal",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9183.3,
+   "y": -2996.3,
+   "top": 95.5,
+   "near": "Tölzer Straße",
+   "lat": 47.84252,
+   "lon": 11.58546,
+   "osm": "node/1780567197"
+  },
+  {
+   "id": "dietramszell-obermuehlthal-maureranger",
+   "name": "Obermühlthal, Maureranger",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9387.0,
+   "y": -2757.8,
+   "top": 100.0,
+   "near": "Am Maureranger",
+   "lat": 47.8446,
+   "lon": 11.58828,
+   "osm": "node/1780567174"
+  },
+  {
+   "id": "dietramszell-peretshofen",
+   "name": "Peretshofen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 4937.0,
+   "y": -1635.3,
+   "top": 144.6,
+   "near": "Humbacher Straße",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.85602,
+   "lon": 11.52936,
+   "osm": "node/861878129"
+  },
+  {
+   "id": "dietramszell-raiffeisenstrasse",
+   "name": "Raiffeisenstraße",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9688.8,
+   "y": -1822.7,
+   "top": 135.1,
+   "near": "Münchner Straße",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.85292,
+   "lon": 11.59273,
+   "osm": "node/861823642"
+  },
+  {
+   "id": "dietramszell-schule",
+   "name": "Schule",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9806.8,
+   "y": -2324.3,
+   "top": 107.0,
+   "near": "Tölzer Straße",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.84837,
+   "lon": 11.59408,
+   "osm": "node/746687276"
+  },
+  {
+   "id": "dietramszell-schoenegg",
+   "name": "Schönegg",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9370.9,
+   "y": -1642.8,
+   "top": 138.1,
+   "near": "Münchner Straße",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.85463,
+   "lon": 11.58857,
+   "osm": "node/746687257"
+  },
+  {
+   "id": "dietramszell-staubachhof",
+   "name": "Staubachhof",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 6722.9,
+   "y": -6455.8,
+   "top": 60.3,
+   "near": "Rimslrain",
+   "lat": 47.81216,
+   "lon": 11.55108,
+   "osm": "node/2028009257"
+  },
+  {
+   "id": "dietramszell-steingau",
+   "name": "Steingau",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 12579.4,
+   "y": 3652.1,
+   "top": 115.6,
+   "near": "Fraßhauser Straße",
+   "lat": 47.90124,
+   "lon": 11.63383,
+   "osm": "node/1780567756"
+  },
+  {
+   "id": "dietramszell-strobl-anwesen",
+   "name": "Strobl, Anwesen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 3687.0,
+   "y": -239.1,
+   "top": 46.8,
+   "near": "Tattenkofener Straße",
+   "lat": 47.86893,
+   "lon": 11.51327,
+   "osm": "node/861969546"
+  },
+  {
+   "id": "dietramszell-tattenkofen",
+   "name": "Tattenkofen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 3968.4,
+   "y": -996.7,
+   "top": 55.3,
+   "near": "Tattenkofen",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.86204,
+   "lon": 11.5167,
+   "osm": "node/861969488"
+  },
+  {
+   "id": "dietramszell-thankirchen-abzweig",
+   "name": "Thankirchen, Abzweig",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 7966.7,
+   "y": -1288.2,
+   "top": 127.6,
+   "near": "Thankirchen",
+   "website": "https://www.mvv-muenchen.de/",
+   "lat": 47.85824,
+   "lon": 11.56997,
+   "osm": "node/1719568968"
+  },
+  {
+   "id": "dietramszell-unterleiten-landhaus-klein",
+   "name": "Unterleiten, Landhaus Klein",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 5302.6,
+   "y": -4653.3,
+   "top": 51.9,
+   "near": "Dorfstraße",
+   "lat": 47.82878,
+   "lon": 11.53292,
+   "osm": "node/2028010834"
+  },
+  {
+   "id": "dietramszell-unterleiten-landhaus-klein-2",
+   "name": "Unterleiten, Landhaus Klein",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 5310.5,
+   "y": -4820.4,
+   "top": 50.1,
+   "near": "Dorfstraße",
+   "lat": 47.82728,
+   "lon": 11.53295,
+   "osm": "node/3809163265"
+  },
+  {
+   "id": "dietramszell-unterleiten-ort",
+   "name": "Unterleiten, Ort",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 5998.5,
+   "y": -5458.5,
+   "top": 51.5,
+   "near": "Am Burgstall",
+   "lat": 47.82134,
+   "lon": 11.54185,
+   "osm": "node/2028010835"
+  },
+  {
+   "id": "dietramszell-wolfratshauser-strasse",
+   "name": "Wolfratshauser Straße",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 9084.3,
+   "y": -1550.8,
+   "top": 133.0,
+   "near": "Wolfratshauser Straße",
+   "lat": 47.85554,
+   "lon": 11.58478,
+   "osm": "node/1780567775"
+  }
+ ]
+}

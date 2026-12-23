@@ -1,16 +1,26 @@
 import { expect, it } from "vitest";
 import { overview } from "./overview";
-import { towns } from "./towns";
+import { homeOf, towns } from "./towns";
 
-it("includes a selectable outline and a centre for every built town", () => {
-  const { regions } = overview(towns);
+it("includes selectable outlines and distinct numbered badges for every area", () => {
+  const { regions, width, height, project } = overview(towns);
   expect(regions.map(region => region.key)).toEqual(towns.map(town => town.key));
-  for (const region of regions) {
-    expect(region.points.split(" ").length).toBeGreaterThan(3);
-    expect(region.top).toBeGreaterThan(0);
-    expect(region.top).toBeLessThan(1);
-    expect(region.left).toBeGreaterThan(0);
-    expect(region.left).toBeLessThan(1);
+  for (const { polygons, badge } of regions) {
+    expect(polygons.length).toBeGreaterThan(0);
+    for (const points of polygons) expect(points.split(" ").length).toBeGreaterThan(2);
+    expect(badge.x).toBeGreaterThan(10);
+    expect(badge.x).toBeLessThan(width - 10);
+    expect(badge.y).toBeGreaterThan(10);
+    expect(badge.y).toBeLessThan(height - 10);
+    for (const town of towns) for (const phone of [true, false]) {
+      const home = homeOf(town, phone);
+      const point = project(home.x, home.y);
+      expect(Math.hypot(point.x - badge.x, point.y - badge.y)).toBeGreaterThanOrEqual(25);
+    }
+    for (const other of regions) {
+      if (other.badge === badge) continue;
+      expect(Math.hypot(badge.x - other.badge.x, badge.y - other.badge.y)).toBeGreaterThan(22);
+    }
   }
 });
 

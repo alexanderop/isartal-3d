@@ -210,6 +210,7 @@ export function createPlan(timetable: Timetable, date: Date) {
     */
     lines(key: string) {
       const town = timetable.towns.indexOf(key);
+      if (town < 0) return []; // -1 marks stops outside the map in older feeds.
       const local = list.filter(({ trip }) => trip.calls.some((call) => call.town === town));
       const trains = new Set(local.filter(({ trip }) => trip.rail).map(({ trip }) => trip.line));
       const names = [...new Set(local.map(({ trip }) => trip.line))].toSorted((a, b) =>

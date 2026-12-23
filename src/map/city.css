@@ -1120,8 +1120,7 @@ html:has(.city-map) {
     & .panel.compact:not(.dragging) {
       max-height: 25dvh;
       gap: 7px;
-      & > :not(.sheet-handle, .search, .towns, .details),
-      & .towns > button:not(.overview-trigger) {
+      & > :not(.sheet-handle, .search, .towns, .details) {
         display: none;
       }
       &.preview {
@@ -1141,6 +1140,7 @@ html:has(.city-map) {
       & .panel.compact:not(.dragging, .preview) {
         display: grid;
         grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+        & .towns > button:not(.overview-trigger) { display: none; }
         padding-bottom: 6px;
         & .sheet-handle {
           grid-column: 1 / -1;

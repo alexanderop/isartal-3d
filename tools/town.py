@@ -14,12 +14,12 @@ every new town.
 Sources
   OpenStreetMap (ODbL): places, streets, land use, municipal boundary.
   Bayerische Vermessungsverwaltung (CC BY 4.0): LoD2 buildings, DGM1 terrain, DOM20 surface,
-  DOP40 aerial photos for roof colours and tree types.
+  DOP40 aerial photos for roof colours and tree types. Regional builds use DGM5 and LoD2
+  with mapped woodland and a deterministic roof palette.
 
 Writes src/data/towns/<key>.bin (gzip, see src/map/city.ts for the reader), <key>.json with the places
-and the town's rectangle in src/data/areas.json. Every town is a file of its own, because its 16-bit
-coordinates reach 6.5 km from the middle. A first run downloads 2 to 5 GB and keeps the tenth that
-matters in .cache. Use uv run tools/places.py to refresh only the places.
+and the town's rectangle in src/data/areas.json. Each file uses a local scale to fit its
+coordinates into 16 bits. Downloaded tiles are cached in .cache. Use uv run tools/places.py to refresh only the places.
 """
 
 import gzip
@@ -37,6 +37,7 @@ from pathlib import Path
 
 from place_ids import assign_ids
 
+import regional
 import mapbox_earcut as earcut
 import numpy as np
 import pyproj
@@ -204,7 +205,9 @@ def finished(key):
     """Outline of a town as it was built, in UTM."""
     head, section = read_model(key)
     edge = section("edge").reshape(3, -1)[:2].T * head["unit"]
-    return shapely.make_valid(Polygon(edge + ORIGIN[:2] + head.get("offset", (0, 0))[:2]))
+    edge += ORIGIN[:2] + np.array(head.get("offset", (0, 0))[:2])
+    ends = head.get("edgeEnds", [len(edge)])
+    return unary_union([shapely.make_valid(Polygon(edge[a:b])) for a, b in zip([0] + ends, ends)])
 
 
 def write_overview():
@@ -214,7 +217,8 @@ def write_overview():
         key = entry["key"]
         if not (OUT / f"{key}.bin").exists():
             continue
-        shape = max(polygons(finished(key)), key=lambda polygon: polygon.area).simplify(110)
+        shape, *islands = sorted(polygons(finished(key)), key=lambda polygon: -polygon.area)
+        shape = shape.simplify(110)
         edge = [[round(x - ORIGIN[0]), round(y - ORIGIN[1])] for x, y in shape.exterior.coords]
         districts = json.loads((OUT / f"{key}.json").read_text())["districts"]
         centre = next(([d["x"], d["y"]] for d in districts if d["name"] == entry["name"]), None)
@@ -222,6 +226,13 @@ def write_overview():
             point = shape.representative_point()
             centre = [round(point.x - ORIGIN[0]), round(point.y - ORIGIN[1])]
         shapes[key] = {"centre": centre, "edge": edge}
+        if entry.get("nature"):
+            edge, *islands = read_model(key)[0]["boundary"]
+            shapes[key] = {"centre": centre, "edge": edge, "islands": islands}
+        elif islands:
+            shapes[key]["islands"] = [[[round(x - ORIGIN[0]), round(y - ORIGIN[1])]
+                                       for x, y in island.simplify(60).exterior.coords]
+                                      for island in islands if island.area > 10000]
     (DATA / "overview.json").write_text(json.dumps(shapes, separators=(",", ":")) + "\n")
 
 
@@ -420,6 +431,8 @@ def classify(tags):
         if amenity == "charging_station":
             return category, kind
         return (category, kind) if named or amenity in ("toilets", "atm", "marketplace") else None
+    if leisure == "slipway" and named:
+        return "play", "Boat launch"
     if leisure == "playground":
         return "play", "Playground"
     if leisure == "park" and named:
@@ -500,7 +513,7 @@ def read_places(elements, town, streets, buildings, ground_at, town_key):
             "top": round(float(top - ORIGIN[2]), 1),
             "building": building,
             "address": address,
-            "near": None if address else names[nearest[0]],
+            "near": None if address else names[nearest[0]] if len(nearest) else None,
             "hours": tags.get("opening_hours"),
             "phone": tags.get("phone") or tags.get("contact:phone"),
             "website": website(tags.get("website") or tags.get("contact:website"), town_key),
@@ -712,11 +725,12 @@ def terrain_height(grid, left, bottom, base, step):
 def main(KEY):
     TOWN = TOWNS[KEYS.index(KEY)]
     FIRST = KEY == KEYS[0]
+    wide = TOWN.get("regional", False)
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     global X0, Y0, X1, Y1
     place_elements = overpass(f"osm-places-{KEY}.json", QUERY_PLACES.format(ags=TOWN["ags"]))
-    town = next(polygon(e) for e in place_elements if e["type"] == "relation" and e["tags"].get("admin_level") == "8")
+    town = next(polygon(e) for e in place_elements if e["type"] == "relation" and e["tags"].get("de:amtlicher_gemeindeschluessel") == TOWN["ags"])
     parts = [town.buffer(TOWN.get("margin", 120))]
     for extra in TOWN.get("extra", []):
         parts.append((LineString if extra["shape"] == "road" else Polygon)(extra["points"]).buffer(extra["buffer"]))
@@ -724,10 +738,12 @@ def main(KEY):
     for key in KEYS[: KEYS.index(KEY)]:
         outline = outline.difference(finished(key))
     pieces = sorted(polygons(outline), key=lambda p: -p.area)
-    outline = pieces[0]
-    if len(pieces) > 1 and pieces[1].area > 5e5:
-        print(f"left out a separate piece of {pieces[1].area / 1e6:.1f} km²")
-    outline = Polygon(outline.exterior).simplify(1.5)
+    if wide:
+        # Keep disconnected parts, e.g. where the earlier X970 corridor cuts the valley.
+        pieces = [p for p in pieces if p.area >= 10000]
+        outline = unary_union([Polygon(p.exterior).simplify(1.5) for p in pieces])
+    else:
+        outline = Polygon(pieces[0].exterior).simplify(1.5)
     print(f"outline {outline.area / 1e6:.1f} km²")
     west, south, east, north = outline.buffer(60).bounds
     X0, Y0, X1, Y1 = int(west // 1000) * 1000, int(south // 1000) * 1000, int(east // 1000 + 1) * 1000, int(north // 1000 + 1) * 1000
@@ -735,17 +751,26 @@ def main(KEY):
     bbox = ",".join(f"{v:.4f}" for v in (min(c[1] for c in corners), min(c[0] for c in corners), max(c[1] for c in corners), max(c[0] for c in corners)))
     map_elements = overpass(f"osm-map-{KEY}.json", QUERY_MAP % bbox)
     place_elements += overpass(f"osm-bus-{KEY}.json", QUERY_BUS % bbox)
-    tiles, house_tiles = fetch_tiles(outline)
-    image = photo(tiles)
-
-    terrain = raster("dgm", tiles)
-    holes = np.isnan(terrain)
-    terrain[holes] = terrain[tuple(ndimage.distance_transform_edt(holes, return_distances=False, return_indices=True)[:, holes])]
-    x0, y0, x1, y1 = outline.bounds
+    # Features in an earlier model’s margin still need a local elevation sample.
+    coverage = outline.union(town) if wide else outline
+    x0, y0, x1, y1 = coverage.bounds
     left, bottom = math.floor(x0 / STEP) * STEP - STEP, math.floor(y0 / STEP) * STEP - STEP
     columns, rows = math.ceil((x1 - left) / STEP) + 2, math.ceil((y1 - bottom) / STEP) + 2
-    soft = ndimage.gaussian_filter(terrain, 5)
-    grid = soft[np.ix_(bottom - Y0 + np.arange(rows) * STEP, left - X0 + np.arange(columns) * STEP)]
+    # Keep a buffer for roads, roofs and land-use edges crossing the town boundary.
+    unit = max(UNIT, math.ceil((max(columns, rows) * STEP / 2 + 200) / 32766 * 100) / 100)
+    if wide:
+        import tile_data
+        house_tiles = tile_data.house_tiles(outline)
+        grid = tile_data.grid(left, bottom, columns, rows, STEP, coverage)
+    else:
+        tiles, house_tiles = fetch_tiles(outline)
+        image = photo(tiles)
+
+        terrain = raster("dgm", tiles)
+        holes = np.isnan(terrain)
+        terrain[holes] = terrain[tuple(ndimage.distance_transform_edt(holes, return_distances=False, return_indices=True)[:, holes])]
+        soft = ndimage.gaussian_filter(terrain, 5)
+        grid = soft[np.ix_(bottom - Y0 + np.arange(rows) * STEP, left - X0 + np.arange(columns) * STEP)]
     base = float(grid.min())
     centre = (left + (columns - 1) * STEP / 2, bottom + (rows - 1) * STEP / 2, base)
     print("centre", centre)
@@ -759,22 +784,22 @@ def main(KEY):
     shapely.prepare(outline)
     whole = np.zeros((rows - 1, columns - 1), np.uint8)
     rim = []
+    xs = left + np.arange(columns - 1) * STEP
     for j in range(rows - 1):
-        for i in range(columns - 1):
-            x, y = left + i * STEP, bottom + j * STEP
-            cell = box(x, y, x + STEP, y + STEP)
-            if outline.contains(cell):
-                whole[j, i] = 1
-            elif outline.intersects(cell):
-                for half in ([(x, y), (x + STEP, y), (x, y + STEP)], [(x + STEP, y), (x + STEP, y + STEP), (x, y + STEP)]):
-                    for piece in polygons(outline.intersection(Polygon(half))):
-                        points = np.array(shapely.geometry.polygon.orient(piece).exterior.coords)[:-1]
-                        for k in range(1, len(points) - 1):
-                            if Polygon(points[[0, k, k + 1]]).area > 0.05:
-                                rim.extend(points[[0, k, k + 1]])
+        y = bottom + j * STEP
+        cells = shapely.box(xs, y, xs + STEP, y + STEP)
+        whole[j] = shapely.contains(outline, cells)
+        for i in np.flatnonzero(shapely.intersects(outline, cells) & (whole[j] == 0)):
+            x = int(xs[i])
+            for half in ([(x, y), (x + STEP, y), (x, y + STEP)], [(x + STEP, y), (x + STEP, y + STEP), (x, y + STEP)]):
+                for piece in polygons(outline.intersection(Polygon(half))):
+                    points = np.array(shapely.geometry.polygon.orient(piece).exterior.coords)[:-1]
+                    for k in range(1, len(points) - 1):
+                        if Polygon(points[[0, k, k + 1]]).area > 0.05:
+                            rim.extend(points[[0, k, k + 1]])
     rim = np.array([(x - centre[0], y - centre[1], ground_at(x, y) - base) for x, y in rim])
-    edge = LineString(outline.exterior.coords).segmentize(STEP / 2)
-    edge = np.array([(x - centre[0], y - centre[1], ground_at(x, y) - base) for x, y in edge.coords])
+    edges = [LineString(p.exterior.coords).segmentize(STEP / 2) for p in polygons(outline)]
+    edge = np.array([(x - centre[0], y - centre[1], ground_at(x, y) - base) for part in edges for x, y in part.coords])
 
     buildings = read_buildings(outline, house_tiles)
     print(len(buildings), "buildings")
@@ -786,19 +811,24 @@ def main(KEY):
         building["top"] += shift
         shape = building["vertices"] + (0, 0, shift)
         # Corners are relative to the first one and indices to the previous one: small numbers compress.
-        corners = np.round((shape - centre) / UNIT).astype(int)
+        corners = np.round((shape - centre) / unit).astype(int)
+        assert np.max(np.abs(corners)) < 32767
         origins.append(corners[0])
-        looks.append((*roof_color(image, building["footprint"]), building["facade"]))
+        roof = regional.roof(building) if wide else roof_color(image, building["footprint"])
+        looks.append((*roof, building["facade"]))
         counts.append((len(shape), len(building["triangles"])))
         vertices.append(corners - corners[0])
         indices.extend(np.diff(np.array(building["triangles"]).ravel(), prepend=0))
-    vertices = np.concatenate(vertices)
+    vertices = np.concatenate(vertices) if vertices else np.empty((0, 3))
 
     roads, road_points, streets = [], [], []
     areas = {name: [] for name in AREAS}
     waterways, marks = [], []
+    clear_paths, mapped_trees = [], []
     for element in map_elements + [e for e in place_elements if e.get("tags", {}).get("amenity") == "parking" or e.get("tags", {}).get("leisure") == "playground"]:
         tags = element.get("tags", {})
+        if wide and element["type"] == "node" and tags.get("natural") == "tree":
+            mapped_trees.append(to_utm(element["lon"], element["lat"]))
         if element["type"] == "way" and len(element.get("geometry", [])) > 1:
             line = LineString(ring(element["geometry"]))
             highway = tags.get("highway")
@@ -818,6 +848,8 @@ def main(KEY):
                 bridge = tags.get("bridge") not in (None, "no")
                 for part in lines(outline.intersection(line)):
                     part = part.simplify(0.25)
+                    if wide:
+                        clear_paths.append((part.coords, kind[1]))
                     roads.append((kind[0] + (8 if bridge else 0) + (16 if single else 0), round(kind[1] * 10), len(part.coords)))
                     road_points.extend((x - centre[0], y - centre[1]) for x, y in part.coords)
         name = area_class(tags)
@@ -827,9 +859,11 @@ def main(KEY):
             marks += court(tags, shape, centre, outline)
     areas["water"] += waterways
 
-    surface = raster("dom", tiles)
     forest = unary_union(areas["forest"]).intersection(outline.buffer(20))
-    trees = read_trees(image, surface, terrain, buildings, forest, outline)
+    if wide:
+        trees = regional.trees(outline, forest, areas["water"], clear_paths, buildings, mapped_trees, int(TOWN["ags"]))
+    else:
+        trees = read_trees(image, raster("dom", tiles), terrain, buildings, forest, outline)
     print(len(trees), "trees")
     chunk = ((trees[:, 1] - bottom) // CHUNK).astype(int) * 1000 + ((trees[:, 0] - left) // CHUNK).astype(int)
     trees, chunk = trees[np.argsort(chunk, kind="stable")], np.sort(chunk)
@@ -850,9 +884,13 @@ def main(KEY):
     places = read_places(place_elements, town, streets, buildings, ground_at, KEY)
     print(len(places), "places")
     districts = []
+    if TOWN.get("nature"):
+        point = town.representative_point()
+        districts.append({"name": TOWN["name"], "size": "village", "x": round(point.x - ORIGIN[0]),
+                          "y": round(point.y - ORIGIN[1]), "ground": round(ground_at(point.x, point.y) - ORIGIN[2])})
     for element in map_elements:
         tags = element.get("tags", {})
-        if element["type"] == "node" and tags.get("place") in ("town", "suburb", "village", "hamlet"):
+        if element["type"] == "node" and tags.get("name") and tags.get("place") in ("town", "suburb", "village", "hamlet"):
             x, y = to_utm(element["lon"], element["lat"])
             if town.contains(Point(x, y)):
                 districts.append({"name": tags["name"], "size": tags["place"], "x": round(x - ORIGIN[0]), "y": round(y - ORIGIN[1]), "ground": round(ground_at(x, y) - ORIGIN[2])})
@@ -864,8 +902,8 @@ def main(KEY):
         districts.append({"name": name, "size": "water", "x": round(point.x - ORIGIN[0]), "y": round(point.y - ORIGIN[1]), "ground": round(ground_at(point.x, point.y) - ORIGIN[2])})
 
     def fixed(values):
-        steps = np.round(np.asarray(values) / UNIT)
-        assert np.abs(steps).max() < 32767, "too wide for 16-bit coordinates"
+        steps = np.round(np.asarray(values) / unit)
+        assert np.abs(steps).max(initial=0) < 32767, "too wide for 16-bit coordinates"
         return steps.astype("<i2")
 
     sections = {
@@ -885,7 +923,14 @@ def main(KEY):
         "areaRings": np.array(area_rings, "<u2"),
         "areaPoints": fixed(area_points),
     }
-    header = {"unit": UNIT, "step": STEP, "chunk": CHUNK, "columns": columns, "rows": rows, "areas": AREAS, "marks": marks, "streets": street_labels(streets, outline, centre), "sections": {}}
+    header = {"unit": unit, "step": STEP, "chunk": CHUNK, "columns": columns, "rows": rows, "areas": AREAS, "marks": marks, "streets": street_labels(streets, outline, centre), "sections": {}}
+    if TOWN.get("nature"):
+        # The neighbouring towns already render much of these forests.
+        header["boundary"] = [[[round(x - ORIGIN[0]), round(y - ORIGIN[1])]
+                               for x, y in part.simplify(40).exterior.coords]
+                              for part in sorted(polygons(town), key=lambda p: -p.area)]
+    if len(edges) > 1:
+        header["edgeEnds"] = np.cumsum([len(part.coords) for part in edges]).tolist()
     body = b""
     for name, values in sections.items():
         # Column order compresses about a fifth better than interleaved coordinates.
@@ -909,7 +954,7 @@ def main(KEY):
     path.write_text(atlas_json(KEY, atlas, places, places_date(CACHE / f"osm-places-{KEY}.json")))
     areas_file = DATA / "areas.json"
     areas = json.loads(areas_file.read_text()) if areas_file.exists() else {}
-    areas[KEY] = [round(v) for v in np.subtract(outline.bounds, (ORIGIN[0], ORIGIN[1]) * 2)]
+    areas[KEY] = [round(v) for v in np.subtract(coverage.bounds, (ORIGIN[0], ORIGIN[1]) * 2)]
     areas_file.write_text(json.dumps({key: areas[key] for key in KEYS if key in areas}, indent=2) + "\n")
     write_overview()
     print(f"{KEY}.bin {len(packed) / 1024:.0f} KiB")

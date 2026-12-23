@@ -1,0 +1,2400 @@
+{
+ "districts": [
+  {
+   "name": "Nantesbuch",
+   "size": "hamlet",
+   "x": -2670,
+   "y": -10134,
+   "ground": 58
+  },
+  {
+   "name": "Karpfsee",
+   "size": "hamlet",
+   "x": -2106,
+   "y": -11497,
+   "ground": 43
+  },
+  {
+   "name": "Bernwies",
+   "size": "hamlet",
+   "x": 1977,
+   "y": -10232,
+   "ground": 64
+  },
+  {
+   "name": "Unterbuchen",
+   "size": "hamlet",
+   "x": 2109,
+   "y": -10630,
+   "ground": 66
+  },
+  {
+   "name": "Hohenbirken",
+   "size": "hamlet",
+   "x": -3841,
+   "y": -11741,
+   "ground": 19
+  },
+  {
+   "name": "Mürnsee",
+   "size": "hamlet",
+   "x": -2300,
+   "y": -13167,
+   "ground": 27
+  },
+  {
+   "name": "Reindlschmiede",
+   "size": "hamlet",
+   "x": -1576,
+   "y": -13026,
+   "ground": 27
+  },
+  {
+   "name": "Bad Heilbrunn",
+   "size": "village",
+   "x": -217,
+   "y": -14001,
+   "ground": 106
+  },
+  {
+   "name": "Schönau",
+   "size": "hamlet",
+   "x": -900,
+   "y": -13551,
+   "ground": 44
+  },
+  {
+   "name": "Baumberg",
+   "size": "hamlet",
+   "x": -1429,
+   "y": -15183,
+   "ground": 58
+  },
+  {
+   "name": "Unterkarpfsee",
+   "size": "hamlet",
+   "x": -3001,
+   "y": -12827,
+   "ground": 21
+  },
+  {
+   "name": "Obersteinbach",
+   "size": "hamlet",
+   "x": -1957,
+   "y": -16831,
+   "ground": 81
+  },
+  {
+   "name": "Hinterstallau",
+   "size": "hamlet",
+   "x": 1750,
+   "y": -13822,
+   "ground": 135
+  },
+  {
+   "name": "Ramsau",
+   "size": "hamlet",
+   "x": 669,
+   "y": -12871,
+   "ground": 65
+  },
+  {
+   "name": "Langau",
+   "size": "hamlet",
+   "x": -1620,
+   "y": -14475,
+   "ground": 41
+  },
+  {
+   "name": "Oberbuchen",
+   "size": "hamlet",
+   "x": 2083,
+   "y": -11781,
+   "ground": 75
+  },
+  {
+   "name": "Untersteinbach",
+   "size": "hamlet",
+   "x": -2022,
+   "y": -15867,
+   "ground": 49
+  },
+  {
+   "name": "Achmühl",
+   "size": "hamlet",
+   "x": -1970,
+   "y": -14552,
+   "ground": 23
+  },
+  {
+   "name": "Kiensee",
+   "size": "hamlet",
+   "x": -1947,
+   "y": -13535,
+   "ground": 27
+  },
+  {
+   "name": "Loisach",
+   "size": "water",
+   "x": -3314,
+   "y": -12962,
+   "ground": 11
+  }
+ ],
+ "benches": [
+  [
+   -2029.3,
+   -17000.3,
+   null
+  ],
+  [
+   -2024.9,
+   -16995.7,
+   null
+  ],
+  [
+   -1289.3,
+   -14985.8,
+   null
+  ],
+  [
+   478.5,
+   -14532.4,
+   null
+  ],
+  [
+   1932.6,
+   -14540.2,
+   null
+  ],
+  [
+   -777.6,
+   -14173.6,
+   null
+  ],
+  [
+   2125.5,
+   -13207.7,
+   null
+  ],
+  [
+   -2091.8,
+   -11372.5,
+   null
+  ],
+  [
+   -399.0,
+   -14067.0,
+   140
+  ],
+  [
+   45.6,
+   -13817.5,
+   170
+  ],
+  [
+   321.6,
+   -13642.8,
+   143
+  ],
+  [
+   -357.0,
+   -14092.3,
+   235
+  ],
+  [
+   265.7,
+   -13426.6,
+   60
+  ],
+  [
+   119.4,
+   -13542.2,
+   330
+  ],
+  [
+   -3860.6,
+   -11907.7,
+   null
+  ],
+  [
+   -1678.2,
+   -13049.4,
+   null
+  ],
+  [
+   -4187.2,
+   -11878.8,
+   null
+  ],
+  [
+   -1413.5,
+   -13082.9,
+   null
+  ],
+  [
+   -1068.7,
+   -12948.5,
+   null
+  ],
+  [
+   -81.0,
+   -12908.0,
+   null
+  ],
+  [
+   104.0,
+   -12887.0,
+   null
+  ],
+  [
+   765.4,
+   -12292.7,
+   null
+  ],
+  [
+   1573.9,
+   -15338.8,
+   null
+  ],
+  [
+   1604.6,
+   -15396.6,
+   null
+  ],
+  [
+   617.5,
+   -13003.5,
+   null
+  ],
+  [
+   484.9,
+   -13169.0,
+   null
+  ],
+  [
+   -43.6,
+   -13620.1,
+   null
+  ],
+  [
+   -48.5,
+   -13626.7,
+   null
+  ],
+  [
+   -55.3,
+   -13639.6,
+   null
+  ],
+  [
+   -640.0,
+   -13348.7,
+   135
+  ],
+  [
+   -619.8,
+   -13966.2,
+   15
+  ],
+  [
+   133.0,
+   -13750.9,
+   null
+  ],
+  [
+   128.5,
+   -13783.3,
+   null
+  ],
+  [
+   166.0,
+   -13768.1,
+   null
+  ],
+  [
+   145.4,
+   -13730.8,
+   null
+  ],
+  [
+   148.3,
+   -13729.9,
+   null
+  ],
+  [
+   -3681.9,
+   -12310.2,
+   null
+  ],
+  [
+   -3815.5,
+   -12205.3,
+   null
+  ],
+  [
+   -4155.4,
+   -12099.7,
+   null
+  ],
+  [
+   769.9,
+   -14997.9,
+   null
+  ],
+  [
+   -789.2,
+   -13805.7,
+   null
+  ],
+  [
+   -678.9,
+   -13374.7,
+   120
+  ],
+  [
+   -677.0,
+   -13390.8,
+   300
+  ],
+  [
+   -595.9,
+   -13310.2,
+   140
+  ],
+  [
+   -207.9,
+   -13977.1,
+   220
+  ],
+  [
+   1867.4,
+   -11546.9,
+   null
+  ],
+  [
+   -189.8,
+   -12261.4,
+   null
+  ],
+  [
+   -356.0,
+   -12957.9,
+   null
+  ],
+  [
+   360.2,
+   -13615.1,
+   143
+  ],
+  [
+   -1968.1,
+   -13393.6,
+   null
+  ],
+  [
+   -1548.7,
+   -16635.5,
+   null
+  ],
+  [
+   696.2,
+   -15240.5,
+   null
+  ],
+  [
+   -3258.2,
+   -12711.2,
+   null
+  ],
+  [
+   -1234.2,
+   -16505.3,
+   null
+  ],
+  [
+   -794.8,
+   -16558.1,
+   null
+  ],
+  [
+   582.0,
+   -14222.9,
+   null
+  ],
+  [
+   627.3,
+   -14271.0,
+   null
+  ],
+  [
+   663.8,
+   -15153.5,
+   null
+  ],
+  [
+   881.5,
+   -13499.9,
+   null
+  ],
+  [
+   1235.1,
+   -13349.9,
+   null
+  ],
+  [
+   -3407.7,
+   -13944.7,
+   null
+  ],
+  [
+   -2097.8,
+   -15946.0,
+   null
+  ],
+  [
+   -2993.4,
+   -12874.8,
+   null
+  ],
+  [
+   -3029.6,
+   -12683.8,
+   null
+  ],
+  [
+   1082.4,
+   -13590.5,
+   null
+  ],
+  [
+   -799.4,
+   -14209.4,
+   null
+  ],
+  [
+   -514.1,
+   -14152.6,
+   null
+  ],
+  [
+   75.9,
+   -14342.3,
+   null
+  ],
+  [
+   -1452.7,
+   -13364.2,
+   null
+  ],
+  [
+   -3907.4,
+   -11893.4,
+   null
+  ],
+  [
+   -1619.6,
+   -13576.4,
+   null
+  ],
+  [
+   605.7,
+   -14611.9,
+   null
+  ],
+  [
+   1117.8,
+   -15424.8,
+   null
+  ],
+  [
+   -1274.8,
+   -14103.3,
+   null
+  ],
+  [
+   -1326.9,
+   -14262.8,
+   null
+  ],
+  [
+   -1216.5,
+   -13978.1,
+   null
+  ],
+  [
+   -873.2,
+   -13448.9,
+   null
+  ],
+  [
+   -188.7,
+   -12260.0,
+   null
+  ],
+  [
+   -98.8,
+   -14048.3,
+   null
+  ],
+  [
+   22.1,
+   -13790.9,
+   null
+  ],
+  [
+   27.1,
+   -13788.6,
+   null
+  ],
+  [
+   35.4,
+   -13785.2,
+   null
+  ],
+  [
+   47.5,
+   -13780.6,
+   null
+  ],
+  [
+   57.0,
+   -13777.6,
+   null
+  ],
+  [
+   68.5,
+   -13774.9,
+   null
+  ],
+  [
+   88.8,
+   -13738.5,
+   null
+  ],
+  [
+   72.0,
+   -13738.6,
+   null
+  ],
+  [
+   99.2,
+   -13738.6,
+   null
+  ],
+  [
+   72.5,
+   -13782.1,
+   null
+  ],
+  [
+   -387.0,
+   -14273.0,
+   null
+  ],
+  [
+   -407.0,
+   -14359.9,
+   null
+  ],
+  [
+   -325.8,
+   -14136.2,
+   null
+  ],
+  [
+   -134.6,
+   -14038.5,
+   null
+  ],
+  [
+   -76.1,
+   -13856.9,
+   null
+  ],
+  [
+   -85.9,
+   -13854.9,
+   null
+  ],
+  [
+   -143.4,
+   -13965.2,
+   null
+  ],
+  [
+   254.3,
+   -13688.2,
+   null
+  ],
+  [
+   -311.0,
+   -13908.3,
+   null
+  ],
+  [
+   -397.3,
+   -14015.0,
+   null
+  ],
+  [
+   -607.4,
+   -14037.1,
+   null
+  ],
+  [
+   -295.4,
+   -13883.6,
+   null
+  ],
+  [
+   -411.6,
+   -14052.8,
+   null
+  ],
+  [
+   -410.8,
+   -14078.1,
+   140
+  ],
+  [
+   -29.2,
+   -13845.1,
+   null
+  ],
+  [
+   -0.9,
+   -13841.0,
+   null
+  ],
+  [
+   25.2,
+   -13822.6,
+   null
+  ],
+  [
+   31.7,
+   -13818.5,
+   null
+  ],
+  [
+   -54.8,
+   -13839.5,
+   null
+  ],
+  [
+   -73.4,
+   -13841.8,
+   null
+  ],
+  [
+   -68.3,
+   -13829.2,
+   null
+  ],
+  [
+   -64.5,
+   -13828.3,
+   null
+  ],
+  [
+   -60.3,
+   -13829.3,
+   null
+  ],
+  [
+   -56.8,
+   -13831.3,
+   null
+  ],
+  [
+   -1749.7,
+   -16949.2,
+   null
+  ],
+  [
+   -1950.4,
+   -16725.1,
+   null
+  ],
+  [
+   -1372.0,
+   -14311.7,
+   null
+  ],
+  [
+   1553.8,
+   -15324.5,
+   null
+  ],
+  [
+   914.9,
+   -15024.8,
+   null
+  ],
+  [
+   659.7,
+   -14449.4,
+   null
+  ],
+  [
+   719.9,
+   -16647.8,
+   null
+  ],
+  [
+   913.9,
+   -12694.2,
+   null
+  ],
+  [
+   915.9,
+   -12696.4,
+   null
+  ],
+  [
+   152.1,
+   -13518.4,
+   null
+  ],
+  [
+   115.6,
+   -13617.3,
+   null
+  ],
+  [
+   72.0,
+   -13627.0,
+   null
+  ],
+  [
+   72.3,
+   -13625.8,
+   null
+  ],
+  [
+   73.7,
+   -13616.5,
+   null
+  ],
+  [
+   73.5,
+   -13617.6,
+   null
+  ],
+  [
+   70.9,
+   -13607.7,
+   null
+  ]
+ ],
+ "placesUpdated": "2026-12-22",
+ "places": [
+  {
+   "id": "bad-heilbrunn-antoniuskapelle",
+   "name": "Antoniuskapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": 917.1,
+   "y": -12692.8,
+   "top": 83.1,
+   "building": 2891,
+   "near": "Ramsau",
+   "lat": 47.75779,
+   "lon": 11.47095,
+   "osm": "way/305127172"
+  },
+  {
+   "id": "bad-heilbrunn-christuskirche",
+   "name": "Christuskirche",
+   "category": "city",
+   "kind": "Church",
+   "x": -115.9,
+   "y": -13974.9,
+   "top": 125.5,
+   "building": 1903,
+   "address": "Malachias-Geiger-Weg 10",
+   "lat": 47.74656,
+   "lon": 11.45663,
+   "osm": "way/552273791"
+  },
+  {
+   "id": "bad-heilbrunn-euronet",
+   "name": "Euronet",
+   "category": "city",
+   "kind": "ATM",
+   "x": -323.7,
+   "y": -13924.6,
+   "top": 125.5,
+   "building": 1509,
+   "near": "Badstraße",
+   "lat": 47.74707,
+   "lon": 11.45388,
+   "osm": "node/12812070405"
+  },
+  {
+   "id": "bad-heilbrunn-freiwillige-feuerwehr-bad-heilbrunn",
+   "name": "Freiwillige Feuerwehr Bad Heilbrunn",
+   "category": "city",
+   "kind": "Fire station",
+   "x": 517.3,
+   "y": -13548.1,
+   "top": 101.7,
+   "building": 2346,
+   "address": "Schilcherholzweg 23",
+   "lat": 47.75022,
+   "lon": 11.46525,
+   "osm": "way/545970048"
+  },
+  {
+   "id": "bad-heilbrunn-freiwillige-feuerwehr-muernsee",
+   "name": "Freiwillige Feuerwehr Mürnsee",
+   "category": "city",
+   "kind": "Fire station",
+   "x": -1881.2,
+   "y": -13237.5,
+   "top": 33.8,
+   "building": 1543,
+   "address": "Mürnsee 13b",
+   "website": "https://www.ffw-muernsee.de/",
+   "lat": 47.75369,
+   "lon": 11.43341,
+   "osm": "way/1556772390"
+  },
+  {
+   "id": "bad-heilbrunn-freiwillige-feuerwehr-obersteinbach",
+   "name": "Freiwillige Feuerwehr Obersteinbach",
+   "category": "city",
+   "kind": "Fire station",
+   "x": -2139.3,
+   "y": -16678.1,
+   "top": 79.1,
+   "building": 760,
+   "address": "Steinbachstraße 10",
+   "lat": 47.72284,
+   "lon": 11.42853,
+   "osm": "way/201509695"
+  },
+  {
+   "id": "bad-heilbrunn-gasthof-kronschnabl",
+   "name": "Gasthof Kronschnabl",
+   "category": "city",
+   "kind": "Hotel",
+   "x": -415.3,
+   "y": -14153.5,
+   "top": 107.4,
+   "building": 1477,
+   "address": "Adelheidstraße 5",
+   "hours": "Tu, We, Fr 17:00-22:00; Sa, Su 11:00-15:00, 17:00-22:00",
+   "website": "https://www.gasthaus-kronschnabl.com",
+   "lat": 47.74504,
+   "lon": 11.45257,
+   "osm": "way/103470503"
+  },
+  {
+   "id": "bad-heilbrunn-heilig-kreuz-kapelle",
+   "name": "Heilig-Kreuz-Kapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": -2027.6,
+   "y": -16998.0,
+   "top": 82.9,
+   "near": "Steinbachstraße",
+   "lat": 47.71993,
+   "lon": 11.42989,
+   "osm": "node/409202733"
+  },
+  {
+   "id": "bad-heilbrunn-hotel-kilian",
+   "name": "Hotel Kilian",
+   "category": "city",
+   "kind": "Hotel",
+   "x": -350.3,
+   "y": -13966.4,
+   "top": 126.4,
+   "building": 1438,
+   "address": "Sankt-Kilians-Platz 5",
+   "lat": 47.7467,
+   "lon": 11.45351,
+   "osm": "way/103470499"
+  },
+  {
+   "id": "bad-heilbrunn-hotel-zum-zauberkabinett",
+   "name": "Hotel zum Zauberkabinett",
+   "category": "city",
+   "kind": "Hotel",
+   "x": 457.1,
+   "y": -13496.4,
+   "top": 113.3,
+   "building": 2060,
+   "address": "Im Fuchswinkel 1",
+   "website": "https://www.zauberkabinett.com/",
+   "lat": 47.7507,
+   "lon": 11.46447,
+   "osm": "way/103483254"
+  },
+  {
+   "id": "bad-heilbrunn-kapelle-kiensee",
+   "name": "Kapelle Kiensee",
+   "category": "city",
+   "kind": "Church",
+   "x": -1976.5,
+   "y": -13406.6,
+   "top": 40.7,
+   "building": 1249,
+   "near": "Kiensee",
+   "lat": 47.7522,
+   "lon": 11.43207,
+   "osm": "way/103206343"
+  },
+  {
+   "id": "bad-heilbrunn-kapelle-maria-am-weg",
+   "name": "Kapelle Maria am Weg",
+   "category": "city",
+   "kind": "Church",
+   "x": 229.9,
+   "y": -13474.1,
+   "top": 93.9,
+   "building": 2248,
+   "near": "Im Fuchswinkel",
+   "lat": 47.75096,
+   "lon": 11.46145,
+   "osm": "way/103484321"
+  },
+  {
+   "id": "bad-heilbrunn-kapelle-zur-hl-barbara",
+   "name": "Kapelle zur Hl. Barbara",
+   "category": "city",
+   "kind": "Church",
+   "x": -3904.2,
+   "y": -11886.3,
+   "top": 24.4,
+   "building": 446,
+   "near": "Hohenbirken",
+   "hours": "closed",
+   "lat": 47.76641,
+   "lon": 11.40701,
+   "osm": "way/1050802040"
+  },
+  {
+   "id": "bad-heilbrunn-landhaus-caesar",
+   "name": "Landhaus Caesar",
+   "category": "city",
+   "kind": "Guest house",
+   "x": -1541.3,
+   "y": -12965.0,
+   "top": 39.0,
+   "building": 1687,
+   "near": "Mürnsee",
+   "lat": 47.75605,
+   "lon": 11.43806,
+   "osm": "way/103211461"
+  },
+  {
+   "id": "bad-heilbrunn-landhaus-hutter",
+   "name": "Landhaus Hutter",
+   "category": "city",
+   "kind": "Hotel",
+   "x": -1773.6,
+   "y": -13046.6,
+   "top": 37.3,
+   "building": 1645,
+   "address": "Mürnsee 5",
+   "phone": "+49 8046 9555",
+   "website": "https://www.landhaus-hutter.de/",
+   "lat": 47.75538,
+   "lon": 11.43493,
+   "osm": "way/329344706"
+  },
+  {
+   "id": "bad-heilbrunn-landhotel-reindlschmiede-bad-heilbrunn",
+   "name": "Landhotel Reindlschmiede Bad Heilbrunn",
+   "category": "city",
+   "kind": "Hotel",
+   "x": -1601.0,
+   "y": -12993.1,
+   "top": 41.4,
+   "building": 1689,
+   "near": "Mürnsee",
+   "hours": "Mo off; Tu-Su 09:00+",
+   "phone": "+49 8046 285",
+   "website": "https://www.reindlschmiede.de",
+   "lat": 47.75581,
+   "lon": 11.43725,
+   "osm": "node/3362140215"
+  },
+  {
+   "id": "bad-heilbrunn-marienkapelle",
+   "name": "Marienkapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": -1949.6,
+   "y": -16721.6,
+   "top": 95.1,
+   "building": 753,
+   "address": "Dorfstraße 5",
+   "lat": 47.72239,
+   "lon": 11.43104,
+   "osm": "way/360854392"
+  },
+  {
+   "id": "bad-heilbrunn-mariae-heimsuchung",
+   "name": "Mariä Heimsuchung",
+   "category": "city",
+   "kind": "Church",
+   "x": 1873.7,
+   "y": -11522.4,
+   "top": 107.3,
+   "building": 3070,
+   "near": "Unterbuchen",
+   "lat": 47.76804,
+   "lon": 11.4842,
+   "osm": "way/103595120"
+  },
+  {
+   "id": "bad-heilbrunn-pfarrkirche-st-kilian",
+   "name": "Pfarrkirche St. Kilian",
+   "category": "city",
+   "kind": "Church",
+   "x": -352.3,
+   "y": -14075.5,
+   "top": 135.6,
+   "building": 1424,
+   "near": "Quellensteig",
+   "lat": 47.74572,
+   "lon": 11.45344,
+   "osm": "way/103457117"
+  },
+  {
+   "id": "bad-heilbrunn-post-dhl",
+   "name": "Post / DHL",
+   "category": "city",
+   "kind": "Post office",
+   "x": -340.4,
+   "y": -13878.0,
+   "top": 119.4,
+   "building": 1504,
+   "address": "Abt-Walther-Weg 4",
+   "hours": "Mo-We 14:00-17:00; Th,Fr 09:00-12:00; Sa 08:00-09:30",
+   "lat": 47.7475,
+   "lon": 11.45368,
+   "osm": "node/12293922188"
+  },
+  {
+   "id": "bad-heilbrunn-public-toilet-woernerweg",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": 306.2,
+   "y": -13547.5,
+   "top": 105.2,
+   "building": 2249,
+   "near": "Wörnerweg",
+   "lat": 47.75028,
+   "lon": 11.46244,
+   "osm": "node/10769407968",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-public-toilet-am-weiher",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -661.0,
+   "y": -13476.2,
+   "top": 51.2,
+   "building": 1380,
+   "near": "Am Weiher",
+   "lat": 47.7512,
+   "lon": 11.44958,
+   "osm": "node/3590213340",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-public-toilet-woernerweg-2",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -87.8,
+   "y": -13797.8,
+   "top": 119.7,
+   "building": 2122,
+   "near": "Wörnerweg",
+   "lat": 47.74815,
+   "lon": 11.45708,
+   "osm": "node/5712053136",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-public-toilet-abt-walther-weg",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -451.8,
+   "y": -13952.0,
+   "top": 127.5,
+   "building": 1510,
+   "near": "Abt-Walther-Weg",
+   "lat": 47.74686,
+   "lon": 11.45216,
+   "osm": "node/5712053138",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-public-toilet-ostfeldring",
+   "name": "Public toilet",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": 2451.0,
+   "y": -13590.8,
+   "top": 146.6,
+   "building": 2980,
+   "near": "Ostfeldring",
+   "lat": 47.74928,
+   "lon": 11.49101,
+   "osm": "node/9026531809",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-rathaus-bad-heilbrunn",
+   "name": "Rathaus Bad Heilbrunn",
+   "category": "city",
+   "kind": "Town hall",
+   "x": -333.2,
+   "y": -13926.9,
+   "top": 125.5,
+   "building": 1509,
+   "address": "Badstraße 3",
+   "hours": "Mo 07:30-12:00,16:00-18:00; Tu-Fr 07:30-12:00",
+   "website": "https://www.bad-heilbrunn.de/gemeinde",
+   "lat": 47.74705,
+   "lon": 11.45376,
+   "osm": "node/1294122467"
+  },
+  {
+   "id": "bad-heilbrunn-toilette",
+   "name": "Toilette",
+   "category": "city",
+   "kind": "Public toilet",
+   "x": -324.9,
+   "y": -13900.7,
+   "top": 113.3,
+   "building": 1512,
+   "near": "Abt-Walther-Weg",
+   "lat": 47.74729,
+   "lon": 11.45388,
+   "osm": "node/12968889713"
+  },
+  {
+   "id": "bad-heilbrunn-outdoor-gym-hohenbirken",
+   "name": "Outdoor gym",
+   "category": "fitness",
+   "kind": "Outdoor gym",
+   "x": -3986.1,
+   "y": -11785.5,
+   "top": 15.6,
+   "near": "Hohenbirken",
+   "lat": 47.76734,
+   "lon": 11.40596,
+   "osm": "node/7741529821",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-bella-italia-im-bierhaeusl",
+   "name": "Bella Italia im Bierhäusl",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 507.4,
+   "y": -14019.4,
+   "top": 127.1,
+   "building": 1931,
+   "address": "Bierhäuslweg 11",
+   "hours": "Tu-Su 11:00-14:00, 17:00-22:00",
+   "phone": "+49 8046 1864086",
+   "lat": 47.74598,
+   "lon": 11.46492,
+   "osm": "way/103579115"
+  },
+  {
+   "id": "bad-heilbrunn-cafe-restaurant-park-villa",
+   "name": "Café Restaurant Park-Villa",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -441.9,
+   "y": -13957.5,
+   "top": 127.5,
+   "building": 1510,
+   "near": "Abt-Walther-Weg",
+   "hours": "Mo off; Tu-Th 12:00-14:30,17:30-22:00; Fr 17:00-22:00; Sa 12:00-22:00; Su 12:00-20:00",
+   "phone": "+49 8046 1864147",
+   "website": "http://www.restaurant-parkvilla.de/home.html",
+   "lat": 47.74681,
+   "lon": 11.45229,
+   "osm": "node/6150493948"
+  },
+  {
+   "id": "bad-heilbrunn-gasthaus-cafe-ramsau",
+   "name": "Gasthaus Café RamsAu",
+   "category": "food",
+   "kind": "Café",
+   "x": 559.0,
+   "y": -12896.2,
+   "top": 73.6,
+   "building": 2899,
+   "address": "Ramsau 6",
+   "hours": "Mo,Th,Fr 17:00-22:00+; PH,Sa,Su 11:30-22:00+",
+   "phone": "+49 8046 1481",
+   "website": "https://www.Ramsau-das-gasthaus.de/",
+   "lat": 47.75607,
+   "lon": 11.46609,
+   "osm": "way/103351494"
+  },
+  {
+   "id": "bad-heilbrunn-gasthaus-unterbuchen",
+   "name": "Gasthaus Unterbuchen",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 2163.0,
+   "y": -10598.2,
+   "top": 77.2,
+   "building": 3188,
+   "address": "Unterbuchen 5",
+   "lat": 47.77626,
+   "lon": 11.48845,
+   "osm": "way/126976465"
+  },
+  {
+   "id": "bad-heilbrunn-landgasthof-reindlschmiede",
+   "name": "Landgasthof Reindlschmiede",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -1585.6,
+   "y": -12982.0,
+   "top": 41.4,
+   "building": 1689,
+   "near": "Mürnsee",
+   "hours": "Mo off; Tu-Su 09:00+",
+   "phone": "+49 8046 285",
+   "website": "https://www.reindlschmiede.de",
+   "lat": 47.7559,
+   "lon": 11.43746,
+   "osm": "node/6861966756"
+  },
+  {
+   "id": "bad-heilbrunn-pension-cafe-waldrast",
+   "name": "Pension Cafe Waldrast",
+   "category": "food",
+   "kind": "Café",
+   "x": -782.0,
+   "y": -14130.5,
+   "top": 94.3,
+   "building": 1302,
+   "address": "Lindenweg 25",
+   "lat": 47.74535,
+   "lon": 11.44769,
+   "osm": "way/103436679"
+  },
+  {
+   "id": "bad-heilbrunn-ramsau-das-gasthaus",
+   "name": "RamsAu - das Gasthaus",
+   "category": "food",
+   "kind": "Beer garden",
+   "x": 568.4,
+   "y": -12913.9,
+   "top": 73.6,
+   "building": 2899,
+   "near": "Ramsau",
+   "hours": "Mo,Th,Fr 17:00-22:00+; PH,Sa,Su 11:30-22:00+",
+   "lat": 47.7559,
+   "lon": 11.4662,
+   "osm": "way/809921952"
+  },
+  {
+   "id": "bad-heilbrunn-ristorante-da-ricardo",
+   "name": "Ristorante da Ricardo",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": 311.3,
+   "y": -13968.1,
+   "top": 116.4,
+   "building": 2723,
+   "address": "Am Krebsenbach 9",
+   "hours": "12:00-14:30,18:00-23:00; Tu off; We 18:00-23:00",
+   "phone": "+49 8046 1883786",
+   "website": "https://www.da-ricardo.de/",
+   "lat": 47.7465,
+   "lon": 11.46233,
+   "osm": "node/12291989014"
+  },
+  {
+   "id": "bad-heilbrunn-tagesbar-ramsau",
+   "name": "Tagesbar Ramsau",
+   "category": "food",
+   "kind": "Café",
+   "x": -94.4,
+   "y": -13812.1,
+   "top": 119.7,
+   "building": 2122,
+   "address": "Wörnerweg 4",
+   "hours": "Th 09:00-18:00; Fr 09:00-21:00; Sa-Su 09:00-18:00",
+   "phone": "+49 8046 1864116",
+   "website": "https://www.instagram.com/ramsau_tagesbar/",
+   "lat": 47.74802,
+   "lon": 11.45699,
+   "osm": "node/13240226766"
+  },
+  {
+   "id": "bad-heilbrunn-baeckerei-eberl",
+   "name": "Bäckerei Eberl",
+   "category": "grocery",
+   "kind": "Bakery",
+   "x": 90.0,
+   "y": -14126.6,
+   "top": 114.6,
+   "building": 2668,
+   "address": "Birkenallee 40",
+   "hours": "Mo-Fr 06:00-20:00; Sa 07:00-20:00; PH off",
+   "website": "https://www.baeckerei-eberl.de/",
+   "lat": 47.74514,
+   "lon": 11.45931,
+   "osm": "node/6051535754"
+  },
+  {
+   "id": "bad-heilbrunn-naturkostladen-bad-heilbrunn",
+   "name": "Naturkostladen Bad Heilbrunn",
+   "category": "grocery",
+   "kind": "Supermarket",
+   "x": 714.2,
+   "y": -13961.4,
+   "top": 123.8,
+   "building": 2290,
+   "address": "Tölzer Straße 2",
+   "hours": "Tu-We,Fr 10:00-18:00; Sa 09:00-14:00",
+   "phone": "+49 8046 20186918",
+   "website": "https://www.bioladen-bad-heilbrunn.de/",
+   "lat": 47.74645,
+   "lon": 11.4677,
+   "osm": "node/12192610294"
+  },
+  {
+   "id": "bad-heilbrunn-rewe",
+   "name": "REWE",
+   "category": "grocery",
+   "kind": "Supermarket",
+   "x": 58.3,
+   "y": -14149.7,
+   "top": 114.6,
+   "building": 2668,
+   "address": "Birkenallee 40",
+   "hours": "Mo-Sa 07:00-20:00; PH off; Su off",
+   "website": "https://www.rewe.de/marktseite/bad-heilbrunn/562349/rewe-markt-birkenallee-40/",
+   "lat": 47.74494,
+   "lon": 11.45888,
+   "osm": "way/642932778"
+  },
+  {
+   "id": "bad-heilbrunn-specker-baeck",
+   "name": "Specker Bäck",
+   "category": "grocery",
+   "kind": "Kiosk",
+   "x": -3857.1,
+   "y": -11907.7,
+   "top": 23.2,
+   "building": 422,
+   "near": "Hohenbirken",
+   "hours": "Sa 06:00-10:00",
+   "lat": 47.7662,
+   "lon": 11.40763,
+   "osm": "node/9656347365"
+  },
+  {
+   "id": "bad-heilbrunn-vinzenzmurr",
+   "name": "Vinzenzmurr",
+   "category": "grocery",
+   "kind": "Butcher",
+   "x": 87.2,
+   "y": -14114.9,
+   "top": 114.6,
+   "building": 2668,
+   "address": "Birkenallee 40",
+   "hours": "Mo-Sa 07:00-20:00",
+   "lat": 47.74525,
+   "lon": 11.45928,
+   "osm": "node/6080534799"
+  },
+  {
+   "id": "bad-heilbrunn-dr-med-hans-wilhelm-gerbig",
+   "name": "Dr. med. Hans-Wilhelm Gerbig",
+   "category": "health",
+   "kind": "Doctor",
+   "x": 1180.1,
+   "y": -13802.7,
+   "top": 125.8,
+   "building": 2406,
+   "address": "Stallauer Bergweg 3b",
+   "hours": "\"nach Vereinbarung\"",
+   "website": "https://www.praeventivpraxis-bad-heilbrunn.de",
+   "lat": 47.74774,
+   "lon": 11.47398,
+   "osm": "node/12291988920"
+  },
+  {
+   "id": "bad-heilbrunn-fachklinik-bad-heilbrunn",
+   "name": "Fachklinik Bad Heilbrunn",
+   "category": "health",
+   "kind": "Hospital",
+   "x": 156.6,
+   "y": -13652.4,
+   "top": 125.2,
+   "building": 2145,
+   "address": "Wörnerweg 30",
+   "phone": "+49 8046 180",
+   "website": "https://www.fachklinik-bad-heilbrunn.de/",
+   "lat": 47.74938,
+   "lon": 11.4604,
+   "osm": "way/103476932"
+  },
+  {
+   "id": "bad-heilbrunn-hausarztpraxis-dr-med-nicole-scholz",
+   "name": "Hausarztpraxis Dr. Med. Nicole Scholz",
+   "category": "health",
+   "kind": "Doctor",
+   "x": -224.4,
+   "y": -13818.2,
+   "top": 121.1,
+   "building": 2106,
+   "near": "Badstraße",
+   "hours": "Mo-Fr 08:00-12:00; Tu,Th 08:00-12:00,15:00-18:00",
+   "lat": 47.748,
+   "lon": 11.45525,
+   "osm": "node/12304557120"
+  },
+  {
+   "id": "bad-heilbrunn-kur-apotheke",
+   "name": "Kur-Apotheke",
+   "category": "health",
+   "kind": "Pharmacy",
+   "x": -292.5,
+   "y": -14092.5,
+   "top": 116.1,
+   "building": 1426,
+   "address": "Ferdinand-Maria-Straße 3",
+   "hours": "Mo,Tu,Th,Fr 08:30-12:30, We 08:30-12:30, Mo,Tu,Th,Fr 14:00-18:00",
+   "lat": 47.74556,
+   "lon": 11.45423,
+   "osm": "way/103457905"
+  },
+  {
+   "id": "bad-heilbrunn-adelheidpark",
+   "name": "Adelheidpark",
+   "category": "play",
+   "kind": "Park",
+   "x": -426.3,
+   "y": -14009.1,
+   "top": 104.2,
+   "near": "Quellensteig",
+   "lat": 47.74634,
+   "lon": 11.45248,
+   "osm": "way/679331150"
+  },
+  {
+   "id": "bad-heilbrunn-kraeutererlebnispark",
+   "name": "Kräutererlebnispark",
+   "category": "play",
+   "kind": "Park",
+   "x": 47.9,
+   "y": -13796.4,
+   "top": 107.5,
+   "near": "Tee Labyrinth",
+   "hours": "24/7",
+   "lat": 47.74812,
+   "lon": 11.45889,
+   "osm": "way/469774132"
+  },
+  {
+   "id": "bad-heilbrunn-kraeutererlebnispark-2",
+   "name": "Kräutererlebnispark",
+   "category": "play",
+   "kind": "Park",
+   "x": 307.5,
+   "y": -13880.1,
+   "top": 108.5,
+   "near": "Hexenkreis",
+   "hours": "24/7",
+   "lat": 47.74729,
+   "lon": 11.46232,
+   "osm": "way/469777885"
+  },
+  {
+   "id": "bad-heilbrunn-playground-hohenbirken",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -3765.4,
+   "y": -11887.8,
+   "top": 20.1,
+   "near": "Hohenbirken",
+   "lat": 47.76636,
+   "lon": 11.40886,
+   "osm": "way/1319267327",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-playground-hochfeldstrasse",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -1703.8,
+   "y": -14570.1,
+   "top": 33.3,
+   "near": "Hochfeldstraße",
+   "lat": 47.74166,
+   "lon": 11.43522,
+   "osm": "way/1365696635",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-playground-tee-labyrinth",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": 89.1,
+   "y": -13751.5,
+   "top": 106.0,
+   "near": "Tee Labyrinth",
+   "lat": 47.74851,
+   "lon": 11.45946,
+   "osm": "way/578402255",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-grundschule",
+   "name": "Grundschule",
+   "category": "school",
+   "kind": "School",
+   "x": 246.2,
+   "y": -13741.5,
+   "top": 112.6,
+   "building": 2251,
+   "address": "Unterfeldstraße 20",
+   "lat": 47.74856,
+   "lon": 11.46156,
+   "osm": "way/103478708"
+  },
+  {
+   "id": "bad-heilbrunn-kindertagesstaette-sankt-kilian-bad-heilbrunn",
+   "name": "Kindertagesstätte Sankt Kilian Bad Heilbrunn",
+   "category": "school",
+   "kind": "Kindergarten",
+   "x": 442.5,
+   "y": -13617.5,
+   "top": 104.6,
+   "building": 2601,
+   "address": "Wörnerweg 36",
+   "phone": "+49 8046 188349",
+   "website": "http://www.kindergarten-badheilbrunn.de/",
+   "lat": 47.74961,
+   "lon": 11.46423,
+   "osm": "way/661617403"
+  },
+  {
+   "id": "bad-heilbrunn-kindertagesstaette-zum-himmelszelt-bad-heilbrunn",
+   "name": "Kindertagesstätte zum Himmelszelt Bad Heilbrunn",
+   "category": "school",
+   "kind": "Kindergarten",
+   "x": -288.8,
+   "y": -13841.0,
+   "top": 113.3,
+   "building": 1658,
+   "address": "Badstraße 7",
+   "phone": "+49 151 55831454",
+   "website": "http://cms.toelz-evangelisch.de/index.php?page=kita-bad-heilbrunn",
+   "lat": 47.74781,
+   "lon": 11.45438,
+   "osm": "way/710308140"
+  },
+  {
+   "id": "bad-heilbrunn-alpenbioblumen",
+   "name": "Alpenbioblumen",
+   "category": "shop",
+   "kind": "Florist",
+   "x": -1626.7,
+   "y": -12174.6,
+   "top": 34.7,
+   "building": 1760,
+   "address": "Letten 1",
+   "hours": "Mo-Fr 09:00-17:00; Sa 09:00-13:00",
+   "phone": "+49 8046 1585",
+   "website": "https://www.alpenbioblumen.de",
+   "lat": 47.76317,
+   "lon": 11.43725,
+   "osm": "way/117416321"
+  },
+  {
+   "id": "bad-heilbrunn-auto-ramet",
+   "name": "Auto Ramet",
+   "category": "shop",
+   "kind": "Car repair",
+   "x": 461.6,
+   "y": -14012.6,
+   "top": 123.5,
+   "building": 1816,
+   "near": "Bierhäuslweg",
+   "hours": "Tu-Th 07:30-12:00,13:00-17:30; Fr 07:30-12:00,13:00-15:30",
+   "lat": 47.74606,
+   "lon": 11.46431,
+   "osm": "way/202745048"
+  },
+  {
+   "id": "bad-heilbrunn-einfach-schoen-friseure-kosmetik",
+   "name": "Einfach Schön Friseure & Kosmetik",
+   "category": "shop",
+   "kind": "Hairdresser",
+   "x": -296.3,
+   "y": -14057.9,
+   "top": 114.7,
+   "building": 1434,
+   "address": "Parkweg 2",
+   "hours": "Tu-We 08:00-19:00; Th 08:00-18:00; Fr 08:00-19:30",
+   "phone": "+49 8046 2380365",
+   "website": "https://einfach-schoen-beauty.de/",
+   "lat": 47.74587,
+   "lon": 11.45419,
+   "osm": "way/169230590"
+  },
+  {
+   "id": "bad-heilbrunn-foto-soukup",
+   "name": "Foto Soukup",
+   "category": "shop",
+   "kind": "Gift",
+   "x": -247.5,
+   "y": -13861.3,
+   "top": 119.2,
+   "building": 2103,
+   "near": "Badstraße",
+   "hours": "Tu-Sa 09:00-12:00",
+   "lat": 47.74762,
+   "lon": 11.45493,
+   "osm": "node/5542288298"
+  },
+  {
+   "id": "bad-heilbrunn-geith-niggl-gmbh-co-kg",
+   "name": "Geith & Niggl GmbH & Co.KG",
+   "category": "shop",
+   "kind": "Department store",
+   "x": 654.6,
+   "y": -13944.9,
+   "top": 124.5,
+   "building": 2288,
+   "address": "Gewerbepark 1",
+   "hours": "Mo-Th 06:30-16:30; Fr 06:30-13:00; Sa 07:30-12:00",
+   "lat": 47.74661,
+   "lon": 11.46691,
+   "osm": "way/93019542"
+  },
+  {
+   "id": "bad-heilbrunn-inkwise-tattoo",
+   "name": "Inkwise Tattoo",
+   "category": "shop",
+   "kind": "Tattoo",
+   "x": 886.2,
+   "y": -13905.1,
+   "top": 123.1,
+   "building": 2306,
+   "near": "Ostfeldstraße",
+   "hours": "Mo 10:00-16:00; Tu 10:00-18:00; We 10:00-13:00; Th 10:00-18:00; Fr 10:00-18:00; Sa 10:00-16:00",
+   "lat": 47.7469,
+   "lon": 11.47002,
+   "osm": "node/6984445565"
+  },
+  {
+   "id": "bad-heilbrunn-kuck-bonsai",
+   "name": "Kuck-Bonsai",
+   "category": "shop",
+   "kind": "Garden centre",
+   "x": -2068.7,
+   "y": -11667.0,
+   "top": 36.9,
+   "building": 1714,
+   "near": "Mürnsee",
+   "phone": "+49 8046 474",
+   "website": "https://www.kuck-bonsai.de/",
+   "lat": 47.76786,
+   "lon": 11.43157,
+   "osm": "node/5459785292"
+  },
+  {
+   "id": "bad-heilbrunn-rundum-sonnenschutz",
+   "name": "Rundum Sonnenschutz",
+   "category": "shop",
+   "kind": "Window blind",
+   "x": -381.1,
+   "y": -14519.0,
+   "top": 102.3,
+   "building": 1471,
+   "address": "Ferdinand-Maria-Straße 37",
+   "hours": "\"Nach Vereinbarung\"",
+   "lat": 47.74175,
+   "lon": 11.45287,
+   "osm": "way/103446645"
+  },
+  {
+   "id": "bad-heilbrunn-schnitt-im-trend",
+   "name": "Schnitt im Trend",
+   "category": "shop",
+   "kind": "Hairdresser",
+   "x": -96.7,
+   "y": -13802.0,
+   "top": 119.7,
+   "building": 2122,
+   "near": "Wörnerweg",
+   "hours": "Tu-Fr 09:00-18:00; Sa 08:00-13:00",
+   "phone": "+49 8046 188828",
+   "website": "https://www.schnitt-im-trend.de",
+   "lat": 47.74811,
+   "lon": 11.45696,
+   "osm": "node/5541006462"
+  },
+  {
+   "id": "bad-heilbrunn-top-haar-zentrale-gmbh",
+   "name": "TOP HAAR Zentrale GmbH",
+   "category": "shop",
+   "kind": "Hairdresser",
+   "x": -1506.9,
+   "y": -12744.9,
+   "top": 33.5,
+   "building": 1719,
+   "near": "Mürnsee",
+   "hours": "\"nur nach Vereinbarung\"",
+   "lat": 47.75801,
+   "lon": 11.43861,
+   "osm": "node/4380835280"
+  },
+  {
+   "id": "bad-heilbrunn-toelzer-kasladen-gmbh",
+   "name": "Tölzer Kasladen GmbH",
+   "category": "shop",
+   "kind": "Outpost",
+   "x": -1549.2,
+   "y": -12235.0,
+   "top": 43.7,
+   "building": 1724,
+   "near": "Mürnsee",
+   "phone": "+49 8046 1879828",
+   "website": "https://www.toelzer-kasladen.de",
+   "lat": 47.76261,
+   "lon": 11.43826,
+   "osm": "node/12585294051"
+  },
+  {
+   "id": "bad-heilbrunn-ec-heilbrunn",
+   "name": "EC Heilbrunn",
+   "category": "sport",
+   "kind": "Ice stock",
+   "x": 282.6,
+   "y": -13768.7,
+   "top": 102.1,
+   "near": "Am Krebsenbach",
+   "lat": 47.7483,
+   "lon": 11.46203,
+   "osm": "way/189492751"
+  },
+  {
+   "id": "bad-heilbrunn-football-pitch-langau",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -1413.4,
+   "y": -14722.5,
+   "top": 38.2,
+   "near": "Langau",
+   "lat": 47.74021,
+   "lon": 11.43903,
+   "osm": "way/103310817",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-football-pitch-langau-2",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -1459.2,
+   "y": -14746.5,
+   "top": 36.0,
+   "near": "Langau",
+   "lat": 47.74001,
+   "lon": 11.4384,
+   "osm": "way/103310822",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-football-pitch-woernerweg",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": 360.8,
+   "y": -13671.2,
+   "top": 99.2,
+   "near": "Wörnerweg",
+   "lat": 47.74916,
+   "lon": 11.46311,
+   "osm": "way/103456480",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-football-pitch-woernerweg-2",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": 271.5,
+   "y": -13730.7,
+   "top": 102.8,
+   "near": "Wörnerweg",
+   "lat": 47.74865,
+   "lon": 11.4619,
+   "osm": "way/202743476",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-football-pitch-hohenbirken",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -4005.4,
+   "y": -11758.8,
+   "top": 15.7,
+   "near": "Hohenbirken",
+   "hours": "08:00-20:00",
+   "lat": 47.76758,
+   "lon": 11.40571,
+   "osm": "way/829394718",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-horse-riding-ramsau",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": 403.9,
+   "y": -12731.8,
+   "top": 60.0,
+   "near": "Ramsau",
+   "lat": 47.75759,
+   "lon": 11.46409,
+   "osm": "way/145302183",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-horse-riding-langau",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": -1545.0,
+   "y": -14649.6,
+   "top": 36.1,
+   "near": "Langau",
+   "lat": 47.7409,
+   "lon": 11.4373,
+   "osm": "way/329356055",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-sportverein-bad-heilbrunn",
+   "name": "Sportverein Bad Heilbrunn",
+   "category": "sport",
+   "kind": "Sports centre",
+   "x": -1448.2,
+   "y": -14722.6,
+   "top": 36.9,
+   "near": "Langau",
+   "website": "https://sv-bad-heilbrunn.de/",
+   "lat": 47.74022,
+   "lon": 11.43856,
+   "osm": "way/1365696648"
+  },
+  {
+   "id": "bad-heilbrunn-table-tennis-woernerweg",
+   "name": "Table tennis",
+   "category": "sport",
+   "kind": "Table tennis",
+   "x": -34.1,
+   "y": -13804.0,
+   "top": 108.3,
+   "near": "Wörnerweg",
+   "lat": 47.74807,
+   "lon": 11.45779,
+   "osm": "way/469778700",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-tennis-court-am-krebsenbach",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": 324.2,
+   "y": -13754.7,
+   "top": 101.5,
+   "near": "Am Krebsenbach",
+   "lat": 47.74842,
+   "lon": 11.46259,
+   "osm": "way/1135134213",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-tennis-court-am-krebsenbach-2",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": 342.7,
+   "y": -13755.9,
+   "top": 101.4,
+   "near": "Am Krebsenbach",
+   "lat": 47.7484,
+   "lon": 11.46284,
+   "osm": "way/1135134214",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-tennis-court-adalbert-stifter-strasse",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": 361.7,
+   "y": -13748.5,
+   "top": 101.2,
+   "near": "Adalbert-Stifter-Straße",
+   "lat": 47.74846,
+   "lon": 11.46309,
+   "osm": "way/1135134215",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-tennis-court-adalbert-stifter-strasse-2",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": 380.2,
+   "y": -13748.5,
+   "top": 101.3,
+   "near": "Adalbert-Stifter-Straße",
+   "lat": 47.74845,
+   "lon": 11.46334,
+   "osm": "way/1135134216",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-tennis-court-muernsee",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -677.9,
+   "y": -11504.1,
+   "top": 57.7,
+   "near": "Mürnsee",
+   "lat": 47.76893,
+   "lon": 11.45018,
+   "osm": "way/1514868065",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-tennis-court-hohenbirken",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -4446.1,
+   "y": -10130.6,
+   "top": 16.0,
+   "near": "Hohenbirken",
+   "lat": 47.78234,
+   "lon": 11.40051,
+   "osm": "way/320045212",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-tennis-court-hohenbirken-2",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -4450.4,
+   "y": -10166.4,
+   "top": 15.6,
+   "near": "Hohenbirken",
+   "lat": 47.78202,
+   "lon": 11.40043,
+   "osm": "way/320045213",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-tennis-court-hohenbirken-3",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -4433.7,
+   "y": -10171.0,
+   "top": 15.8,
+   "near": "Hohenbirken",
+   "lat": 47.78198,
+   "lon": 11.40066,
+   "osm": "way/320045214",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "bad-heilbrunn-tennisanlage-schoenrain",
+   "name": "Tennisanlage Schönrain",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -4444.4,
+   "y": -10143.5,
+   "top": 21.8,
+   "building": 159,
+   "near": "Hohenbirken",
+   "website": "http://skiundtennis.de/",
+   "lat": 47.78223,
+   "lon": 11.40052,
+   "osm": "way/117416301"
+  },
+  {
+   "id": "bad-heilbrunn-eisplatz",
+   "name": "Eisplatz",
+   "category": "swim",
+   "kind": "Ice rink",
+   "x": -2023.8,
+   "y": -17257.5,
+   "top": 88.8,
+   "near": "Schwimmbadweg",
+   "lat": 47.71759,
+   "lon": 11.42983,
+   "osm": "way/881605166"
+  },
+  {
+   "id": "bad-heilbrunn-freibad-schoenauer-weiher",
+   "name": "Freibad Schönauer Weiher",
+   "category": "swim",
+   "kind": "Swimming pool",
+   "x": -596.3,
+   "y": -13443.0,
+   "top": 51.2,
+   "building": 1380,
+   "address": "Am Weiher 2",
+   "website": "https://www.bad-heilbrunn.de/badefreueden",
+   "lat": 47.75148,
+   "lon": 11.45045,
+   "osm": "way/103452384"
+  },
+  {
+   "id": "bad-heilbrunn-schoenauer-weiher",
+   "name": "Schönauer Weiher",
+   "category": "swim",
+   "kind": "Swimming pool",
+   "x": -562.9,
+   "y": -13357.9,
+   "top": 49.2,
+   "near": "Am Weiher",
+   "lat": 47.75224,
+   "lon": 11.45094,
+   "osm": "way/31528651"
+  },
+  {
+   "id": "bad-heilbrunn-altenheim",
+   "name": "Altenheim",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -434.9,
+   "y": -14584.8,
+   "top": 91.6,
+   "near": "Ferdinand-Maria-Straße",
+   "lat": 47.74117,
+   "lon": 11.45212,
+   "osm": "node/3843671557"
+  },
+  {
+   "id": "bad-heilbrunn-birkenallee",
+   "name": "Birkenallee",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 258.7,
+   "y": -14045.6,
+   "top": 111.4,
+   "near": "Tölzer Straße",
+   "lat": 47.74582,
+   "lon": 11.4616,
+   "osm": "node/2125571236"
+  },
+  {
+   "id": "bad-heilbrunn-ev-charging-woernerweg",
+   "name": "EV charging",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": 25.1,
+   "y": -13764.8,
+   "top": 105.8,
+   "near": "Wörnerweg",
+   "website": "https://17er.com/",
+   "lat": 47.74841,
+   "lon": 11.4586,
+   "osm": "node/12574696883",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-ev-charging-woernerweg-2",
+   "name": "EV charging",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": 323.5,
+   "y": -13610.2,
+   "top": 99.2,
+   "near": "Wörnerweg",
+   "website": "https://17er.com/",
+   "lat": 47.74971,
+   "lon": 11.46264,
+   "osm": "node/12574696885",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-ev-charging-muernsee",
+   "name": "EV charging",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": -1647.2,
+   "y": -13052.4,
+   "top": 29.7,
+   "near": "Mürnsee",
+   "lat": 47.75529,
+   "lon": 11.43661,
+   "osm": "node/13015468046",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-ev-charging-woernerweg-3",
+   "name": "EV charging",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": 131.2,
+   "y": -13700.0,
+   "top": 104.0,
+   "near": "Wörnerweg",
+   "lat": 47.74896,
+   "lon": 11.46004,
+   "osm": "node/13141420668",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-ev-charging-badstrasse-3",
+   "name": "EV charging",
+   "category": "transport",
+   "kind": "EV charging",
+   "x": -333.8,
+   "y": -13915.8,
+   "top": 111.4,
+   "address": "Badstraße 3",
+   "hours": "24/7",
+   "website": "https://17er.com/",
+   "lat": 47.74716,
+   "lon": 11.45375,
+   "osm": "node/9621932685",
+   "unnamed": true
+  },
+  {
+   "id": "bad-heilbrunn-freie-tankstelle-bad-heilbrunn",
+   "name": "Freie Tankstelle Bad Heilbrunn",
+   "category": "transport",
+   "kind": "Petrol station",
+   "x": -380.9,
+   "y": -14564.2,
+   "top": 99.1,
+   "building": 1578,
+   "address": "Kocheler Straße 26",
+   "hours": "Mo-Su 06:00-22:00",
+   "website": "https://ich-tanke.de/tankstelle/64b4b6869b16bdbdcdaa1b6a0cb79236/",
+   "lat": 47.74134,
+   "lon": 11.45285,
+   "osm": "way/202868566"
+  },
+  {
+   "id": "bad-heilbrunn-gewerbepark",
+   "name": "Gewerbepark",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 754.9,
+   "y": -13744.7,
+   "top": 105.3,
+   "near": "Gewerbepark",
+   "lat": 47.74838,
+   "lon": 11.46834,
+   "osm": "node/8399928621"
+  },
+  {
+   "id": "bad-heilbrunn-hinterstallau",
+   "name": "Hinterstallau",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 1899.3,
+   "y": -13734.6,
+   "top": 140.1,
+   "near": "Ostfeldring",
+   "lat": 47.74814,
+   "lon": 11.48359,
+   "osm": "node/691232339"
+  },
+  {
+   "id": "bad-heilbrunn-hinterstallau-gh-wiesweber",
+   "name": "Hinterstallau, Gh. Wiesweber",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 2480.1,
+   "y": -13662.3,
+   "top": 143.5,
+   "near": "Alter Zwieselweg",
+   "lat": 47.74863,
+   "lon": 11.49137,
+   "osm": "node/2010800355"
+  },
+  {
+   "id": "bad-heilbrunn-hofgut-letten",
+   "name": "Hofgut Letten",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -1503.7,
+   "y": -12241.9,
+   "top": 35.6,
+   "near": "Mürnsee",
+   "lat": 47.76254,
+   "lon": 11.43886,
+   "osm": "node/3843672357"
+  },
+  {
+   "id": "bad-heilbrunn-hohenbirken",
+   "name": "Hohenbirken",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -3866.3,
+   "y": -11912.5,
+   "top": 21.5,
+   "near": "Hohenbirken",
+   "lat": 47.76616,
+   "lon": 11.4075,
+   "osm": "node/9656347364"
+  },
+  {
+   "id": "bad-heilbrunn-kirche",
+   "name": "Kirche",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -318.2,
+   "y": -14112.2,
+   "top": 107.0,
+   "near": "Ferdinand-Maria-Straße",
+   "lat": 47.74539,
+   "lon": 11.45388,
+   "osm": "node/3843672158"
+  },
+  {
+   "id": "bad-heilbrunn-kraeuterpark-fachklinik",
+   "name": "Kräuterpark/Fachklinik",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -135.5,
+   "y": -13827.8,
+   "top": 109.8,
+   "near": "Birkenallee",
+   "lat": 47.74789,
+   "lon": 11.45643,
+   "osm": "node/6673674266"
+  },
+  {
+   "id": "bad-heilbrunn-langau",
+   "name": "Langau",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -1743.1,
+   "y": -14636.9,
+   "top": 31.2,
+   "near": "Hochfeldstraße",
+   "lat": 47.74107,
+   "lon": 11.43467,
+   "osm": "node/3843672857"
+  },
+  {
+   "id": "bad-heilbrunn-ostfeld",
+   "name": "Ostfeld",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 923.2,
+   "y": -13979.7,
+   "top": 121.6,
+   "near": "Ostfeldstraße",
+   "lat": 47.74622,
+   "lon": 11.47048,
+   "osm": "node/3714164846"
+  },
+  {
+   "id": "bad-heilbrunn-reindlschmiede",
+   "name": "Reindlschmiede",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -1508.4,
+   "y": -13086.3,
+   "top": 32.2,
+   "near": "Mürnsee",
+   "lat": 47.75495,
+   "lon": 11.43845,
+   "osm": "node/3843673057"
+  },
+  {
+   "id": "bad-heilbrunn-shell",
+   "name": "Shell",
+   "category": "transport",
+   "kind": "Petrol station",
+   "x": 479.2,
+   "y": -13950.4,
+   "top": 122.4,
+   "building": 1820,
+   "address": "Tölzer Straße 23",
+   "hours": "Mo-Su 06:00-22:00",
+   "lat": 47.74661,
+   "lon": 11.46457,
+   "osm": "relation/18764425"
+  },
+  {
+   "id": "bad-heilbrunn-unterbuchen",
+   "name": "Unterbuchen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": 2142.6,
+   "y": -10575.0,
+   "top": 67.3,
+   "near": "Unterbuchen",
+   "lat": 47.77647,
+   "lon": 11.48819,
+   "osm": "node/550502172"
+  },
+  {
+   "id": "bad-heilbrunn-untersteinbach",
+   "name": "Untersteinbach",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -2082.6,
+   "y": -15943.9,
+   "top": 54.1,
+   "near": "Untersteinbach",
+   "lat": 47.72942,
+   "lon": 11.42959,
+   "osm": "node/2010810446"
+  }
+ ]
+}

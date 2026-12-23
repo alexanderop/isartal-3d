@@ -2,12 +2,14 @@ import areas from "../data/areas.json";
 import list from "../data/towns.json";
 import geretsried from "../data/towns/geretsried.json";
 import { readAtlas, type Atlas } from "./places";
+import { distanceToOutline, outlines } from "./overview";
 import type { View } from "./scene";
 
 type Area = [left: number, south: number, right: number, north: number];
 interface Entry {
   key: string;
   name: string;
+  nature?: boolean;
   home?: { wide: View; phone: View };
   landmarks?: string[];
 }
@@ -53,12 +55,13 @@ export function distanceTo({ area: [left, south, right, north] }: TownInfo, x: n
 }
 
 /**
-The first look at a town: the hand-picked one, or the whole model with the Alps behind it.
+The first look at a town: the hand-picked one, or an inland point with the Alps behind it.
 */
-export function homeOf({ home, area: [left, south, right, north] }: TownInfo, phone: boolean): View {
+export function homeOf({ key, home, area: [left, south, right, north] }: TownInfo, phone: boolean): View {
   if (home) return phone ? home.phone : home.wide;
   const size = Math.max(right - left, north - south);
-  return { x: (left + right) / 2, y: (south + north) / 2, distance: size * (phone ? 1.5 : 1.05), tilt: 48, heading: 195 };
+  const [x, y] = outlines[key].centre;
+  return { x, y, distance: Math.min(size, 6800) * (phone ? 1.5 : 1.05), tilt: 48, heading: 195 };
 }
 
 /* Kinds worth naming from afar, best first. */
@@ -68,6 +71,7 @@ Places that always show their name. The first five open the list.
 */
 export function landmarksOf({ landmarks }: TownInfo, { places }: Atlas) {
   if (landmarks) return landmarks;
+  if (places.length <= 5) return places.map(place => place.id);
   return notable.flatMap((kind) => places.filter((place) => place.kind === kind).slice(0, 2)).slice(0, 7).map((place) => place.id);
 }
 
@@ -84,9 +88,10 @@ export function residentTowns(
 ) {
   const keep = new Set([current, ...route]);
   const limit = phone ? 2 : 3;
-  const reach = phone ? 700 : 1500 + distance * 0.15;
+  const reach = Math.min(distance * 0.85 + 50, phone ? 700 : 1500 + distance * 0.15);
   const buffer = phone ? 1100 : 2200;
-  const nearby = towns.map((town) => ({ key: town.key, away: distanceTo(town, x, y) }));
+  const nearby = towns.filter(town => !keep.has(town.key) && distanceTo(town, x, y) < reach + buffer)
+    .map(({ key }) => ({ key, away: distanceToOutline(key, x, y) }));
   for (const { key, away } of nearby.sort((a, b) => a.away - b.away)) {
     if (keep.size >= limit) break;
     if (away < reach + (loaded.has(key) ? buffer : 0)) keep.add(key);

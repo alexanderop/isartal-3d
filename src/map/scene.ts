@@ -6,6 +6,7 @@ import {
   HemisphereLight,
   MathUtils,
   Mesh,
+  MeshStandardMaterial,
   PCFShadowMap,
   PerspectiveCamera,
   PMREMGenerator,
@@ -31,6 +32,10 @@ import { createSky, lightDirection, weatherLook, type Look } from "./sky";
 import type { Weather } from "./weather";
 import type { Sun } from "./sun";
 import { createCloseup, createTown, type Town } from "./town";
+import { distantGround } from "./ground";
+import { terrain } from "./meshes";
+import { valleyBounds, valleyDistance } from "./overview";
+import { towns as destinations } from "./towns";
 import { createWorld } from "./world";
 
 export interface View {
@@ -78,7 +83,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
   controls.zoomToCursor = true;
   controls.zoomSpeed = 1.8;
   controls.minDistance = 90;
-  controls.maxDistance = 36000;
+  controls.maxDistance = 180_000;
   controls.maxPolarAngle = MathUtils.degToRad(84);
   controls.screenSpacePanning = false;
   controls.listenToKeyEvents(canvas);
@@ -103,6 +108,19 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
   const closeup = createCloseup();
   const world = createWorld();
   const towns: Town[] = [];
+  const bounds = valleyBounds(destinations);
+  const distant = new Map<string, ReturnType<typeof terrain>>();
+  const identity = (city: City) => city.offset.join(",");
+  // Both representations share a position, so only one can ever be drawn.
+  function showTerrain(distance: number) {
+    const presentDay = !historyTown || uniforms.uYear.value > present;
+    for (const mesh of distant.values()) mesh.visible = presentDay;
+    for (const town of towns) {
+      const backdrop = distant.get(identity(town.city));
+      town.group.visible = presentDay ? !backdrop || distance < valleyDistance : town === historyTown;
+      if (backdrop && town.group.visible) backdrop.visible = false;
+    }
+  }
   function addTown(next: City, atlas: Atlas) {
     const town = createTown(next, shared, closeup, atlas);
     world.add(next);
@@ -224,7 +242,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
 
   function keepInside() {
     const { target } = controls;
-    const { left, right, south, north } = world.bounds();
+    const { left, right, south, north } = bounds;
     const x = MathUtils.clamp(target.x, left, right);
     const z = MathUtils.clamp(target.z, -north, -south);
     const lift = world.heightAt(x, -z) - depth;
@@ -329,7 +347,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     if (!flight) keepInside();
     const { distance } = view();
     camera.near = Math.max(2, distance / 60);
-    camera.far = 90000;
+    camera.far = Math.max(90000, distance + 65000);
     const visibility = weather ? { fog: 0.13, snow: 0.32, rain: 0.5, clouds: 0.85, clear: 1 }[weather.conditions] : 1;
     fog.near = (distance * 1.1 + 900) * visibility;
     fog.far = distance * (1.25 + visibility * 1.35) + 9000 * visibility;
@@ -342,6 +360,8 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     updateReflections();
     // Painting takes a few milliseconds, so it waits until a flight lands.
     if (!flight) updateTowns();
+    showTerrain(distance);
+    if (mountains) mountains.mesh.visible = distance < valleyDistance;
     renderer.render(scene, camera);
     onFrame();
     clearTimeout(pulse);
@@ -470,6 +490,29 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     },
     following: () => followed,
     addTown,
+    addLandscape(city: City) {
+      const map = distantGround(city, small ? 512 : 1024);
+      const land = terrain(city, new MeshStandardMaterial({ map, alphaTest: 0.35 }));
+      const [x, y, z] = city.offset;
+      land.position.set(x, z, -y);
+      distant.set(identity(city), land);
+      scene.add(land);
+      render();
+    },
+    showValley() {
+      const { left, right, south, north } = bounds;
+      const tilt = 65;
+      const radians = MathUtils.degToRad(tilt);
+      const depth = north - south;
+      // The near edge is closer to the lens. Fit it clear of the panel too.
+      const pixels = size.height / (2 * Math.tan(MathUtils.degToRad(camera.fov / 2)));
+      const padding = size.width <= 760 ? 1.3 : 1.12;
+      const distance = depth / 2 * Math.cos(radians) + padding * pixels * Math.max(
+        (right - left) / Math.max(1, size.width - inset.left),
+        depth * Math.sin(radians) / Math.max(1, size.height - inset.bottom),
+      );
+      api.fly({ x: (left + right) / 2, y: (south + north) / 2, distance: Math.min(distance, controls.maxDistance), heading: 0, tilt }, 3200);
+    },
     removeTown(target: City) {
       const index = towns.findIndex((town) => town.city === target);
       if (index < 0 || towns.length === 1) return;
@@ -512,8 +555,6 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     setYear(year: number) {
       uniforms.uYear.value = year;
       if (past) past.visible = year < 2025;
-      // Only Geretsried has a past here. The neighbours wait until the story is back in the present.
-      for (const town of towns) town.group.visible = !historyTown || town === historyTown || year > present;
       // Redrawing every shadow is the costly part, so it waits until houses have visibly moved.
       if (Math.abs(year - shadowYear) > 0.6) {
         shadowYear = year;
@@ -580,6 +621,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
         object.geometry.dispose();
         for (const material of [object.material].flat()) material.dispose();
       });
+      for (const land of distant.values()) land.material.map?.dispose();
       for (const town of towns) town.dispose();
       for (const texture of [closeup.textures.day, closeup.textures.night]) texture?.dispose();
       reflections?.dispose();

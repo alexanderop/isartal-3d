@@ -1,9 +1,11 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
+import { landscape } from "../../tools/valley";
 import { createPlan, readTimetable, stopAt } from "./buses";
 import { decodeCity } from "./city";
 import { decodePast, residents } from "./history";
+import { distanceToOutline } from "./overview";
 import { declutter } from "./labels";
 import { readAtlas, searchPlaces } from "./places";
 import { atHour, daylight, sunAt } from "./sun";
@@ -42,11 +44,26 @@ describe("finding a place", () => {
 describe.each(everyTown)("map of $key", ({ key, city, places }) => {
   const [left, north] = city.offset;
 
+  it("preserves the outline and elevation samples on the distant terrain", () => {
+    const compressed = landscape(city);
+    const small = decodeCity(Uint8Array.from(gunzipSync(compressed)).buffer);
+    expect(compressed.length).toBeLessThan(file(`towns/${key}.bin`).length);
+    expect(small.columns * small.rows).toBeLessThan(city.columns * city.rows / 20);
+    expect(small.offset).toEqual(city.offset);
+    expect(small.edgeEnds).toEqual(city.edgeEnds);
+    const edge = city.section("edge");
+    expect(small.section("edge").every((value, i) => value === edge[i])).toBe(true);
+    const x = small.step * Math.floor(small.columns / 2) - small.width / 2;
+    const y = small.step * Math.floor(small.rows / 2) - small.depth / 2;
+    expect(Math.abs(small.heightAt(x, y) - city.heightAt(x, y))).toBeLessThan(0.1);
+  });
+
   it("ships places and buildings from the same build", () => {
     const [counts, origins] = [city.section("buildingCounts"), city.section("buildingOrigins")];
     const total = counts.length / 2;
     const linked = places.filter((place) => place.building !== undefined);
-    expect(linked.length).toBeGreaterThan(places.length / 4);
+    if (!towns.find(town => town.key === key)?.nature) expect(linked.length).toBeGreaterThan(places.length / 4);
+    expect(linked.every(({ building }) => building !== undefined && building >= 0 && building < total)).toBe(true);
     // A stale list would point at unrelated houses across town.
     const far = linked.filter(({ x, y, building = 0 }) => Math.hypot(origins[building] * city.unit + left - x, origins[total + building] * city.unit + north - y) > 250);
     expect(far.map((place) => place.name)).toEqual([]);
@@ -149,6 +166,10 @@ describe("buses", () => {
   const plan = (date: Date) => createPlan(timetable, date);
   const tuesday = new Date(timetable.first + 8 * 86_400_000 + 43_200_000);
 
+  it("does not mistake stops outside the map for towns absent from an older feed", () => {
+    expect(plan(tuesday).lines("missing-town")).toEqual([]);
+  });
+
   it("puts each bus at its stop when the timetable says so", () => {
     const today = plan(tuesday);
     const checked = timetable.trips.filter((trip) => trip.service[8] === "1").slice(0, 60).flatMap((trip) =>
@@ -218,7 +239,11 @@ describe("the list of towns", () => {
   });
 
   it("looks at the town itself first", () => {
-    for (const town of towns) for (const phone of [true, false]) expect(distanceTo(town, homeOf(town, phone).x, homeOf(town, phone).y)).toBe(0);
+    for (const town of towns) for (const phone of [true, false]) {
+      const { x, y } = homeOf(town, phone);
+      expect(distanceTo(town, x, y)).toBe(0);
+      expect(distanceToOutline(town.key, x, y)).toBe(0);
+    }
   });
 
   it("finds the town of a shared link", () => {

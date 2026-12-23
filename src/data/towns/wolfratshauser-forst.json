@@ -1,0 +1,61 @@
+{
+ "districts": [
+  {
+   "name": "Wolfratshauser Forst",
+   "size": "village",
+   "x": 2465,
+   "y": -687,
+   "ground": 25
+  },
+  {
+   "name": "Isar",
+   "size": "water",
+   "x": 4088,
+   "y": -3083,
+   "ground": 32
+  }
+ ],
+ "benches": [
+  [
+   2293.7,
+   -1292.2,
+   null
+  ],
+  [
+   2019.8,
+   -821.9,
+   null
+  ],
+  [
+   3592.5,
+   -1380.9,
+   null
+  ],
+  [
+   3586.1,
+   -1383.5,
+   null
+  ],
+  [
+   2020.6,
+   -829.5,
+   null
+  ]
+ ],
+ "placesUpdated": "2026-12-22",
+ "places": [
+  {
+   "id": "wolfratshauser-forst-kanustation",
+   "name": "Kanustation",
+   "category": "play",
+   "kind": "Boat launch",
+   "x": 4321.5,
+   "y": -2673.8,
+   "top": 33.7,
+   "near": "Einöd",
+   "lat": 47.84686,
+   "lon": 11.52068,
+   "osm": "node/1233405957"
+  }
+ ]
+}

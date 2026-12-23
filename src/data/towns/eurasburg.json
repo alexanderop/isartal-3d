@@ -1,0 +1,1720 @@
+{
+ "districts": [
+  {
+   "name": "Beuerberg",
+   "size": "village",
+   "x": -3729,
+   "y": -5238,
+   "ground": 32
+  },
+  {
+   "name": "Eurasburg",
+   "size": "village",
+   "x": -4314,
+   "y": -2144,
+   "ground": 12
+  },
+  {
+   "name": "Achmühle",
+   "size": "village",
+   "x": -4162,
+   "y": 1154,
+   "ground": 13
+  },
+  {
+   "name": "Unterherrnhausen",
+   "size": "village",
+   "x": -2907,
+   "y": -2506,
+   "ground": 54
+  },
+  {
+   "name": "Oberherrnhausen",
+   "size": "village",
+   "x": -2961,
+   "y": -3528,
+   "ground": 57
+  },
+  {
+   "name": "Quarzbichl",
+   "size": "hamlet",
+   "x": -4197,
+   "y": -8767,
+   "ground": 21
+  },
+  {
+   "name": "Loh",
+   "size": "hamlet",
+   "x": -6061,
+   "y": -5615,
+   "ground": 116
+  },
+  {
+   "name": "Blöcken",
+   "size": "hamlet",
+   "x": -1917,
+   "y": -4193,
+   "ground": 56
+  },
+  {
+   "name": "Berg",
+   "size": "village",
+   "x": -6180,
+   "y": -1159,
+   "ground": 142
+  },
+  {
+   "name": "Sprengenöd",
+   "size": "hamlet",
+   "x": -4898,
+   "y": -2889,
+   "ground": 78
+  },
+  {
+   "name": "Steingrub",
+   "size": "hamlet",
+   "x": -7635,
+   "y": -1646,
+   "ground": 90
+  },
+  {
+   "name": "Baierlach",
+   "size": "village",
+   "x": -3769,
+   "y": -2530,
+   "ground": 10
+  },
+  {
+   "name": "Hohenleiten",
+   "size": "hamlet",
+   "x": -6617,
+   "y": -7062,
+   "ground": 99
+  },
+  {
+   "name": "Adelsreuth",
+   "size": "hamlet",
+   "x": -2084,
+   "y": -1804,
+   "ground": 49
+  },
+  {
+   "name": "Babenstuben",
+   "size": "hamlet",
+   "x": -1128,
+   "y": -3445,
+   "ground": 49
+  },
+  {
+   "name": "Happerg",
+   "size": "village",
+   "x": -7166,
+   "y": -1321,
+   "ground": 121
+  },
+  {
+   "name": "Speck",
+   "size": "hamlet",
+   "x": -7074,
+   "y": -5719,
+   "ground": 97
+  },
+  {
+   "name": "Oed",
+   "size": "hamlet",
+   "x": -6521,
+   "y": -6322,
+   "ground": 115
+  },
+  {
+   "name": "Putzlehen",
+   "size": "hamlet",
+   "x": -4689,
+   "y": -6217,
+   "ground": 62
+  },
+  {
+   "name": "Schwarzlehen",
+   "size": "hamlet",
+   "x": -7109,
+   "y": -2095,
+   "ground": 131
+  },
+  {
+   "name": "Bierbichl",
+   "size": "hamlet",
+   "x": -4333,
+   "y": -6589,
+   "ground": 23
+  },
+  {
+   "name": "Maierwald",
+   "size": "hamlet",
+   "x": -5461,
+   "y": -6441,
+   "ground": 81
+  },
+  {
+   "name": "Winkl",
+   "size": "hamlet",
+   "x": -5287,
+   "y": -7454,
+   "ground": 51
+  },
+  {
+   "name": "Impleiten",
+   "size": "hamlet",
+   "x": -6980,
+   "y": -5204,
+   "ground": 94
+  },
+  {
+   "name": "Mandl",
+   "size": "hamlet",
+   "x": -6107,
+   "y": -5282,
+   "ground": 106
+  },
+  {
+   "name": "Filzbuch",
+   "size": "hamlet",
+   "x": -6598,
+   "y": -5490,
+   "ground": 112
+  },
+  {
+   "name": "Faistenberg",
+   "size": "hamlet",
+   "x": -6300,
+   "y": -7525,
+   "ground": 83
+  },
+  {
+   "name": "Bergbauer",
+   "size": "hamlet",
+   "x": -4399,
+   "y": -5637,
+   "ground": 78
+  },
+  {
+   "name": "Oberfeld",
+   "size": "hamlet",
+   "x": -4462,
+   "y": -6099,
+   "ground": 60
+  },
+  {
+   "name": "Wammetsberg",
+   "size": "hamlet",
+   "x": -5171,
+   "y": -5723,
+   "ground": 117
+  },
+  {
+   "name": "Bachbauer",
+   "size": "hamlet",
+   "x": -4365,
+   "y": -6276,
+   "ground": 31
+  },
+  {
+   "name": "Brandstätt",
+   "size": "hamlet",
+   "x": -4135,
+   "y": -6000,
+   "ground": 31
+  },
+  {
+   "name": "Mühljörg",
+   "size": "hamlet",
+   "x": -7801,
+   "y": -1675,
+   "ground": 83
+  },
+  {
+   "name": "Weiherweber",
+   "size": "hamlet",
+   "x": -7350,
+   "y": -1513,
+   "ground": 110
+  },
+  {
+   "name": "Hofstätt",
+   "size": "hamlet",
+   "x": -2312,
+   "y": -5443,
+   "ground": 45
+  },
+  {
+   "name": "Sterz",
+   "size": "hamlet",
+   "x": -2772,
+   "y": -5596,
+   "ground": 42
+  },
+  {
+   "name": "Schwaig",
+   "size": "hamlet",
+   "x": -5084,
+   "y": -9119,
+   "ground": 54
+  },
+  {
+   "name": "Waltersteig",
+   "size": "hamlet",
+   "x": -2480,
+   "y": -3284,
+   "ground": 61
+  },
+  {
+   "name": "Pfeifer",
+   "size": "hamlet",
+   "x": -4365,
+   "y": -3965,
+   "ground": 21
+  },
+  {
+   "name": "Höhl",
+   "size": "hamlet",
+   "x": -4864,
+   "y": -6018,
+   "ground": 71
+  },
+  {
+   "name": "Haag",
+   "size": "hamlet",
+   "x": -1834,
+   "y": -3043,
+   "ground": 59
+  },
+  {
+   "name": "Loisach",
+   "size": "water",
+   "x": -4321,
+   "y": -2962,
+   "ground": 8
+  },
+  {
+   "name": "Loisach-Isar-Kanal",
+   "size": "water",
+   "x": -3727,
+   "y": -3176,
+   "ground": 9
+  }
+ ],
+ "benches": [
+  [
+   -4189.4,
+   -1015.8,
+   null
+  ],
+  [
+   -4208.4,
+   -659.5,
+   null
+  ],
+  [
+   -5033.5,
+   -6357.4,
+   null
+  ],
+  [
+   -2997.1,
+   -1280.0,
+   null
+  ],
+  [
+   -3825.2,
+   -3365.1,
+   null
+  ],
+  [
+   -4604.7,
+   -2633.2,
+   null
+  ],
+  [
+   -3994.9,
+   556.9,
+   null
+  ],
+  [
+   -4012.4,
+   296.2,
+   null
+  ],
+  [
+   -4223.2,
+   -1366.1,
+   null
+  ],
+  [
+   -4622.5,
+   -2756.8,
+   null
+  ],
+  [
+   -4582.6,
+   -4497.2,
+   null
+  ],
+  [
+   -1781.8,
+   -3745.2,
+   null
+  ],
+  [
+   -4290.9,
+   1233.7,
+   null
+  ],
+  [
+   -6937.1,
+   -811.8,
+   null
+  ],
+  [
+   -2920.5,
+   -6075.8,
+   null
+  ],
+  [
+   -3913.6,
+   -5005.8,
+   null
+  ],
+  [
+   -3767.1,
+   -2411.9,
+   null
+  ],
+  [
+   -4274.3,
+   -1992.4,
+   null
+  ],
+  [
+   -3687.4,
+   -5196.6,
+   null
+  ],
+  [
+   -2989.2,
+   -5505.0,
+   null
+  ],
+  [
+   -4338.3,
+   -5280.4,
+   null
+  ],
+  [
+   -4296.3,
+   -8287.7,
+   null
+  ],
+  [
+   -5405.3,
+   -2875.6,
+   null
+  ],
+  [
+   -5180.1,
+   -2793.4,
+   null
+  ],
+  [
+   -6634.3,
+   -3355.0,
+   null
+  ],
+  [
+   -6267.6,
+   -7557.1,
+   null
+  ],
+  [
+   -4191.3,
+   -4224.9,
+   null
+  ],
+  [
+   -4244.0,
+   -4317.5,
+   null
+  ],
+  [
+   -4252.3,
+   -4315.7,
+   null
+  ],
+  [
+   -7285.4,
+   -1471.0,
+   null
+  ],
+  [
+   -3201.9,
+   -3853.2,
+   null
+  ],
+  [
+   -3772.1,
+   -3463.9,
+   null
+  ],
+  [
+   -3768.5,
+   -3470.0,
+   null
+  ],
+  [
+   -2296.7,
+   -2031.6,
+   null
+  ],
+  [
+   -6832.2,
+   -1216.4,
+   null
+  ],
+  [
+   -3204.5,
+   -3855.1,
+   null
+  ],
+  [
+   -4166.2,
+   -4424.6,
+   null
+  ],
+  [
+   -4193.3,
+   -4406.3,
+   null
+  ],
+  [
+   -4222.7,
+   -4325.3,
+   null
+  ],
+  [
+   -4229.8,
+   -4320.8,
+   null
+  ],
+  [
+   -4706.7,
+   -3671.7,
+   null
+  ],
+  [
+   -4279.1,
+   562.8,
+   null
+  ],
+  [
+   -2424.4,
+   -3370.3,
+   null
+  ],
+  [
+   -2426.7,
+   -3370.2,
+   null
+  ],
+  [
+   -3736.5,
+   -5201.1,
+   null
+  ],
+  [
+   -5609.8,
+   -1703.4,
+   null
+  ],
+  [
+   -4596.4,
+   -1934.7,
+   null
+  ],
+  [
+   -4717.6,
+   -1949.1,
+   null
+  ],
+  [
+   -4733.5,
+   -1944.7,
+   null
+  ],
+  [
+   -4767.2,
+   -1983.6,
+   null
+  ],
+  [
+   -4766.3,
+   -1953.9,
+   null
+  ],
+  [
+   -5032.2,
+   -1703.9,
+   null
+  ],
+  [
+   -4108.4,
+   -5210.6,
+   null
+  ],
+  [
+   -3733.6,
+   -5000.3,
+   null
+  ],
+  [
+   -3751.2,
+   -5007.5,
+   null
+  ],
+  [
+   -3754.1,
+   -4977.6,
+   null
+  ],
+  [
+   -3754.7,
+   -4981.9,
+   null
+  ],
+  [
+   -3749.7,
+   -4978.9,
+   null
+  ],
+  [
+   -3713.6,
+   -5038.4,
+   null
+  ],
+  [
+   -3705.6,
+   -5040.5,
+   null
+  ],
+  [
+   -3697.9,
+   -5042.4,
+   null
+  ],
+  [
+   -3689.7,
+   -5044.6,
+   null
+  ],
+  [
+   -3756.0,
+   -4964.5,
+   null
+  ],
+  [
+   -3755.1,
+   -4965.8,
+   null
+  ],
+  [
+   -3652.9,
+   -4977.1,
+   null
+  ],
+  [
+   -3840.6,
+   -5008.9,
+   null
+  ],
+  [
+   -3872.1,
+   -5003.0,
+   null
+  ],
+  [
+   -3912.3,
+   -4993.5,
+   null
+  ],
+  [
+   -3883.1,
+   -4246.2,
+   null
+  ],
+  [
+   -4122.3,
+   -4882.1,
+   null
+  ],
+  [
+   -3995.8,
+   1178.2,
+   null
+  ],
+  [
+   -4253.8,
+   -4896.1,
+   null
+  ],
+  [
+   -3994.0,
+   -4754.4,
+   null
+  ],
+  [
+   -2925.9,
+   -6087.0,
+   null
+  ],
+  [
+   -3404.6,
+   -5385.8,
+   null
+  ],
+  [
+   -3780.2,
+   -4937.3,
+   null
+  ],
+  [
+   -3818.1,
+   -5118.2,
+   null
+  ],
+  [
+   -3987.3,
+   926.4,
+   null
+  ],
+  [
+   -3742.3,
+   -5938.9,
+   null
+  ],
+  [
+   -4054.6,
+   -5756.7,
+   null
+  ],
+  [
+   -4488.5,
+   -1988.4,
+   null
+  ],
+  [
+   -2994.9,
+   -3529.2,
+   null
+  ]
+ ],
+ "placesUpdated": "2026-12-22",
+ "places": [
+  {
+   "id": "eurasburg-deutsche-post",
+   "name": "Deutsche Post",
+   "category": "city",
+   "kind": "Post office",
+   "x": -4133.6,
+   "y": -5129.7,
+   "top": 49.4,
+   "building": 2109,
+   "near": "Bahnhofstraße",
+   "lat": 47.82721,
+   "lon": 11.40675,
+   "osm": "node/7329455156"
+  },
+  {
+   "id": "eurasburg-freiwillige-feuerwehr-beuerberg",
+   "name": "Freiwillige Feuerwehr Beuerberg",
+   "category": "city",
+   "kind": "Fire station",
+   "x": -4107.1,
+   "y": -5137.0,
+   "top": 56.2,
+   "building": 1805,
+   "address": "Bahnhofstraße 33",
+   "website": "https://beuerberg.feuerwehren.bayern/",
+   "lat": 47.82714,
+   "lon": 11.4071,
+   "osm": "way/845973553"
+  },
+  {
+   "id": "eurasburg-freiwillige-feuerwehr-eurasburg",
+   "name": "Freiwillige Feuerwehr Eurasburg",
+   "category": "city",
+   "kind": "Fire station",
+   "x": -4354.4,
+   "y": -2341.6,
+   "top": 16.5,
+   "building": 957,
+   "address": "Herrnhauser Straße 2",
+   "lat": 47.85234,
+   "lon": 11.40496,
+   "osm": "way/268931291"
+  },
+  {
+   "id": "eurasburg-gruenwinkelkapelle",
+   "name": "Grünwinkelkapelle",
+   "category": "city",
+   "kind": "Church",
+   "x": -5419.4,
+   "y": -1635.5,
+   "top": 127.0,
+   "building": 852,
+   "near": "Freiherr-von-Schrenk-Weg",
+   "lat": 47.85898,
+   "lon": 11.39103,
+   "osm": "way/512614700"
+  },
+  {
+   "id": "eurasburg-gut-waltersteig",
+   "name": "Gut Waltersteig",
+   "category": "city",
+   "kind": "Events venue",
+   "x": -2438.7,
+   "y": -3313.2,
+   "top": 73.3,
+   "building": 2654,
+   "near": "Unterherrnhauser Straße",
+   "website": "https://www.gut-waltersteig.de/",
+   "lat": 47.84306,
+   "lon": 11.43014,
+   "osm": "node/4560284957"
+  },
+  {
+   "id": "eurasburg-hoellfeichtlhof",
+   "name": "Höllfeichtlhof",
+   "category": "city",
+   "kind": "Guest house",
+   "x": -6212.2,
+   "y": -7526.2,
+   "top": 95.0,
+   "building": 329,
+   "near": "Faistenberg",
+   "lat": 47.80625,
+   "lon": 11.37802,
+   "osm": "node/1942760827"
+  },
+  {
+   "id": "eurasburg-marienkirche",
+   "name": "Marienkirche",
+   "category": "city",
+   "kind": "Church",
+   "x": -3586.1,
+   "y": -5049.8,
+   "top": 75.7,
+   "building": 2044,
+   "near": "Herrnleitenweg",
+   "lat": 47.82778,
+   "lon": 11.41409,
+   "osm": "way/184597425"
+  },
+  {
+   "id": "eurasburg-mariae-unbefleckte-empfaengnis",
+   "name": "Mariä unbefleckte Empfängnis",
+   "category": "city",
+   "kind": "Church",
+   "x": -4801.5,
+   "y": -1962.5,
+   "top": 118.1,
+   "building": 1429,
+   "near": "Graf-Tattenbach-Weg",
+   "lat": 47.85587,
+   "lon": 11.39915,
+   "osm": "way/130782906"
+  },
+  {
+   "id": "eurasburg-otthof",
+   "name": "Otthof",
+   "category": "city",
+   "kind": "Guest house",
+   "x": -6346.1,
+   "y": -7630.1,
+   "top": 84.7,
+   "building": 7,
+   "near": "Faistenberg",
+   "website": "https://otthof.de",
+   "lat": 47.80535,
+   "lon": 11.37619,
+   "osm": "node/1942760829"
+  },
+  {
+   "id": "eurasburg-pension-zur-muehle",
+   "name": "Pension Zur Mühle",
+   "category": "city",
+   "kind": "Guest house",
+   "x": -3735.3,
+   "y": -4791.4,
+   "top": 27.4,
+   "building": 2480,
+   "address": "Loisachweg 47",
+   "phone": "+49 8179 997390",
+   "website": "https://www.pensionzurmuehle.de/",
+   "lat": 47.83014,
+   "lon": 11.41221,
+   "osm": "node/2108779599"
+  },
+  {
+   "id": "eurasburg-pfarrkirche-st-peter-und-paul",
+   "name": "Pfarrkirche St. Peter und Paul",
+   "category": "city",
+   "kind": "Church",
+   "x": -3730.5,
+   "y": -4934.6,
+   "top": 80.5,
+   "building": 2548,
+   "near": "Herrnleitenweg",
+   "lat": 47.82885,
+   "lon": 11.41221,
+   "osm": "way/184597421"
+  },
+  {
+   "id": "eurasburg-raiffeisenbank-beuerberg-eurasburg-eg",
+   "name": "Raiffeisenbank Beuerberg-Eurasburg eG",
+   "category": "city",
+   "kind": "Bank",
+   "x": -3793.5,
+   "y": -4981.5,
+   "top": 50.3,
+   "building": 2477,
+   "near": "Klosterstraße",
+   "lat": 47.82845,
+   "lon": 11.41135,
+   "osm": "node/7329267622"
+  },
+  {
+   "id": "eurasburg-raiffeisenbank-eurasburg",
+   "name": "Raiffeisenbank Eurasburg",
+   "category": "city",
+   "kind": "Bank",
+   "x": -4329.2,
+   "y": -1893.8,
+   "top": 25.6,
+   "building": 1064,
+   "address": "Freiherr-von-Barth-Straße 1",
+   "hours": "Mo-Fr 08:00-12:00, Mo,Tu,Fr 14:00-16:30",
+   "phone": "+49 8179 93060",
+   "website": "https://www.rb-beuerberg.de/",
+   "lat": 47.85635,
+   "lon": 11.40549,
+   "osm": "way/380443583"
+  },
+  {
+   "id": "eurasburg-sprengenoeder-alm",
+   "name": "Sprengenöder Alm",
+   "category": "city",
+   "kind": "Hotel",
+   "x": -4838.3,
+   "y": -2929.3,
+   "top": 78.1,
+   "building": 946,
+   "near": "Sprengenöder Straße",
+   "lat": 47.84719,
+   "lon": 11.39826,
+   "osm": "way/320434990"
+  },
+  {
+   "id": "eurasburg-st-margaret",
+   "name": "St. Margaret",
+   "category": "city",
+   "kind": "Church",
+   "x": -6122.8,
+   "y": -1160.4,
+   "top": 165.8,
+   "building": 753,
+   "near": "Schmiedberg",
+   "lat": 47.86345,
+   "lon": 11.38183,
+   "osm": "way/693521287"
+  },
+  {
+   "id": "eurasburg-st-maria-magdalena",
+   "name": "St. Maria Magdalena",
+   "category": "city",
+   "kind": "Church",
+   "x": -7222.3,
+   "y": -1295.7,
+   "top": 137.0,
+   "building": 279,
+   "near": "Kapellenweg",
+   "lat": 47.86254,
+   "lon": 11.36709,
+   "osm": "way/1388454487"
+  },
+  {
+   "id": "eurasburg-stuecklhof",
+   "name": "Stücklhof",
+   "category": "city",
+   "kind": "Guest house",
+   "x": -4508.5,
+   "y": -1968.6,
+   "top": 34.3,
+   "building": 1591,
+   "address": "Hauptstraße 2",
+   "lat": 47.85573,
+   "lon": 11.40306,
+   "osm": "way/519472868"
+  },
+  {
+   "id": "eurasburg-bellavista",
+   "name": "Bellavista",
+   "category": "food",
+   "kind": "Beer garden",
+   "x": -4063.4,
+   "y": -5093.6,
+   "top": 56.3,
+   "building": 1882,
+   "near": "Kuglstadtstraße",
+   "lat": 47.82752,
+   "lon": 11.4077,
+   "osm": "way/258467327"
+  },
+  {
+   "id": "eurasburg-bistro-auszeit",
+   "name": "Bistro Auszeit",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -4279.4,
+   "y": -1818.9,
+   "top": 22.5,
+   "building": 1062,
+   "address": "Freiherr-von-Barth-Straße 4",
+   "hours": "Tu,We 18:00-21:00;Fr 17:00-21:00;Mo,Th 11:30-13:30,18:00-21:00",
+   "phone": "+49 8179 9976528",
+   "website": "https://www.bistro-auszeit.com/",
+   "lat": 47.85701,
+   "lon": 11.40618,
+   "osm": "node/2648685579"
+  },
+  {
+   "id": "eurasburg-gasthaus-zur-muehle",
+   "name": "Gasthaus Zur Mühle",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -3706.4,
+   "y": -4819.1,
+   "top": 25.1,
+   "building": 2494,
+   "address": "Loisachweg 47",
+   "phone": "+49 8179 8832",
+   "website": "https://www.pensionzurmuehle.de/",
+   "lat": 47.82988,
+   "lon": 11.41258,
+   "osm": "node/7329399816"
+  },
+  {
+   "id": "eurasburg-landgasthof-berg",
+   "name": "Landgasthof Berg",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -6145.9,
+   "y": -1207.1,
+   "top": 150.5,
+   "building": 724,
+   "address": "Schmiedberg 2",
+   "hours": "We-Fr 11:30-14:00,17:30-18:00+; Sa,Su,PH 11:30-18:00+",
+   "phone": "+49 8179 1661",
+   "website": "https://www.landgasthof-berg.de/",
+   "lat": 47.86303,
+   "lon": 11.3815,
+   "osm": "node/647881541"
+  },
+  {
+   "id": "eurasburg-ristorante-bellavista",
+   "name": "Ristorante Bellavista",
+   "category": "food",
+   "kind": "Restaurant",
+   "x": -4051.5,
+   "y": -5071.3,
+   "top": 56.3,
+   "building": 1882,
+   "address": "Bahnhofstraße 42",
+   "hours": "Fr-We 11:30-14:00,17:30-22:00; Th off",
+   "phone": "+49 8179 943270",
+   "website": "https://pizzeria-beuerberg.de/",
+   "lat": 47.82771,
+   "lon": 11.40787,
+   "osm": "way/125018339"
+  },
+  {
+   "id": "eurasburg-stuecklhof-2",
+   "name": "Stücklhof",
+   "category": "food",
+   "kind": "Café",
+   "x": -4499.5,
+   "y": -1970.1,
+   "top": 34.3,
+   "building": 1591,
+   "address": "Hauptstraße 2",
+   "lat": 47.85572,
+   "lon": 11.40318,
+   "osm": "node/5940334083"
+  },
+  {
+   "id": "eurasburg-der-loisschbaecker",
+   "name": "Der Loisschbäcker",
+   "category": "grocery",
+   "kind": "Bakery",
+   "x": -3919.4,
+   "y": -4793.6,
+   "top": 40.3,
+   "building": 2739,
+   "near": "Herrnhauser Straße",
+   "hours": "Mo-Fr 07:00-14:00; Sa 07:00-12:00; Su 07:00-10:00",
+   "lat": 47.83017,
+   "lon": 11.40975,
+   "osm": "node/1936539846"
+  },
+  {
+   "id": "eurasburg-hof-pilch",
+   "name": "Hof Pilch",
+   "category": "grocery",
+   "kind": "Farm shop",
+   "x": -3874.2,
+   "y": -2623.2,
+   "top": 21.1,
+   "building": 2943,
+   "near": "Weiherwiese",
+   "hours": "Fr 10:00-15:00; Sa 09:00-12:00",
+   "phone": "+49 8179 998592",
+   "website": "https://www.pilchmilch.de/",
+   "lat": 47.84967,
+   "lon": 11.41126,
+   "osm": "node/5643333382"
+  },
+  {
+   "id": "eurasburg-kiosk-skilift-beuerberg",
+   "name": "Kiosk Skilift Beuerberg",
+   "category": "grocery",
+   "kind": "Kiosk",
+   "x": -4798.8,
+   "y": -4375.7,
+   "top": 48.9,
+   "near": "Radweg, ehem. Isartalbahn",
+   "hours": "Mo-Su 09:00-16:30",
+   "lat": 47.83417,
+   "lon": 11.39818,
+   "osm": "node/2121749608"
+  },
+  {
+   "id": "eurasburg-metzgerei-huber",
+   "name": "Metzgerei Huber",
+   "category": "grocery",
+   "kind": "Butcher",
+   "x": -3934.7,
+   "y": -4824.3,
+   "top": 46.2,
+   "building": 2248,
+   "near": "Herrnhauser Straße",
+   "lat": 47.8299,
+   "lon": 11.40953,
+   "osm": "node/392356423"
+  },
+  {
+   "id": "eurasburg-metzgerei-packlhof-gmbh",
+   "name": "Metzgerei Packlhof GmbH",
+   "category": "grocery",
+   "kind": "Supermarket",
+   "x": -4286.9,
+   "y": -2426.5,
+   "top": 19.9,
+   "building": 894,
+   "address": "Am Mühlbach 3",
+   "hours": "Tu-Fr 07:00-18:00; Mo, Sa 07:00-14:00",
+   "phone": "+498179 8822",
+   "website": "https://www.packlhof.de/",
+   "lat": 47.85155,
+   "lon": 11.40583,
+   "osm": "way/435642019"
+  },
+  {
+   "id": "eurasburg-nah-und-gut",
+   "name": "nah und gut",
+   "category": "grocery",
+   "kind": "Supermarket",
+   "x": -3944.1,
+   "y": -4831.0,
+   "top": 46.2,
+   "building": 2248,
+   "address": "Kuglstadtstraße 21a",
+   "lat": 47.82984,
+   "lon": 11.40941,
+   "osm": "node/7329945817"
+  },
+  {
+   "id": "eurasburg-rewe",
+   "name": "REWE",
+   "category": "grocery",
+   "kind": "Supermarket",
+   "x": -4316.1,
+   "y": -1963.4,
+   "top": 32.5,
+   "building": 1659,
+   "address": "Beuerberger Straße 15",
+   "hours": "Mo-Sa 07:00-20:00",
+   "phone": "+49 8179 9999030",
+   "website": "https://www.rewe.de/marktseite/eurasburg/441087/rewe-markt-beuerberger-strasse-15?ecid=seo_localseo_441087_g_nn_nn_nn_nn_nn",
+   "lat": 47.85573,
+   "lon": 11.40563,
+   "osm": "way/520173394"
+  },
+  {
+   "id": "eurasburg-playground-freiherr-von-barth-strasse",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -4283.7,
+   "y": -1906.2,
+   "top": 15.5,
+   "near": "Freiherr-von-Barth-Straße",
+   "lat": 47.85623,
+   "lon": 11.40609,
+   "osm": "node/1951385495",
+   "unnamed": true
+  },
+  {
+   "id": "eurasburg-playground-muehlstrasse",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -4023.1,
+   "y": 1203.3,
+   "top": 8.7,
+   "near": "Mühlstraße",
+   "lat": 47.88411,
+   "lon": 11.41087,
+   "osm": "node/8617655390",
+   "unnamed": true
+  },
+  {
+   "id": "eurasburg-playground-baeckergasse",
+   "name": "Playground",
+   "category": "play",
+   "kind": "Playground",
+   "x": -3811.3,
+   "y": -5147.6,
+   "top": 36.8,
+   "near": "Bäckergasse",
+   "lat": 47.82696,
+   "lon": 11.41105,
+   "osm": "way/845973564",
+   "unnamed": true
+  },
+  {
+   "id": "eurasburg-grundschule-eurasburg",
+   "name": "Grundschule Eurasburg",
+   "category": "school",
+   "kind": "School",
+   "x": -4276.8,
+   "y": -1858.4,
+   "top": 24.8,
+   "building": 1063,
+   "near": "Freiherr-von-Barth-Straße",
+   "lat": 47.85666,
+   "lon": 11.4062,
+   "osm": "node/1951385494"
+  },
+  {
+   "id": "eurasburg-grundschule-eurasburg-beuerberg",
+   "name": "Grundschule Eurasburg-Beuerberg",
+   "category": "school",
+   "kind": "School",
+   "x": -3774.5,
+   "y": -5083.1,
+   "top": 50.4,
+   "building": 2043,
+   "near": "Schulstraße",
+   "lat": 47.82753,
+   "lon": 11.41157,
+   "osm": "node/7328261511"
+  },
+  {
+   "id": "eurasburg-kath-kindergarten-st-peter-u-paul",
+   "name": "Kath. Kindergarten St. Peter u. Paul",
+   "category": "school",
+   "kind": "Kindergarten",
+   "x": -3952.8,
+   "y": -5036.7,
+   "top": 42.5,
+   "building": 1889,
+   "address": "Kuglstadtstraße 12",
+   "hours": "Mo-Th 07:30-16:00; Fr 07:30-15:00",
+   "phone": "+49 8179 8013",
+   "website": "https://www.erzbistum-muenchen.de/pfarrei/pv-koenigsdorf-beuerberg/cont/50844",
+   "lat": 47.828,
+   "lon": 11.4092,
+   "osm": "way/284979932"
+  },
+  {
+   "id": "eurasburg-kindertagesstaette",
+   "name": "Kindertagesstätte",
+   "category": "school",
+   "kind": "Kindergarten",
+   "x": -4253.3,
+   "y": -1627.4,
+   "top": 26.2,
+   "building": 2890,
+   "address": "Ahornweg 12",
+   "lat": 47.85873,
+   "lon": 11.40661,
+   "osm": "way/225658101"
+  },
+  {
+   "id": "eurasburg-alpin-camper",
+   "name": "Alpin Camper",
+   "category": "shop",
+   "kind": "Car dealer",
+   "x": -4135.8,
+   "y": -1851.2,
+   "top": 22.5,
+   "building": 2930,
+   "address": "Robert-Koch-Straße 8",
+   "phone": "+4917683288286",
+   "website": "https://www.isar-autocenter.de/",
+   "lat": 47.85668,
+   "lon": 11.40809,
+   "osm": "node/5314628521"
+  },
+  {
+   "id": "eurasburg-autoservice-beuerberg",
+   "name": "Autoservice Beuerberg",
+   "category": "shop",
+   "kind": "Car repair",
+   "x": -4110.3,
+   "y": -4981.5,
+   "top": 50.7,
+   "building": 2434,
+   "address": "Bahnhofstraße 45",
+   "hours": "Mo-Th 07:30-18:00, Fr 07:30-17:00; PH,Su off",
+   "phone": "+49 8179 929244",
+   "lat": 47.82854,
+   "lon": 11.40712,
+   "osm": "way/284969445"
+  },
+  {
+   "id": "eurasburg-das-meindl-eck",
+   "name": "Das Meindl Eck",
+   "category": "shop",
+   "kind": "Yes",
+   "x": -4138.9,
+   "y": -5128.6,
+   "top": 49.4,
+   "building": 2109,
+   "address": "Bahnhofstraße 33b",
+   "website": "https://www.das-meindl-eck.de/",
+   "lat": 47.82722,
+   "lon": 11.40668,
+   "osm": "node/11080238124"
+  },
+  {
+   "id": "eurasburg-metallblasinstrumente-kain",
+   "name": "Metallblasinstrumente Kain",
+   "category": "shop",
+   "kind": "Musical instrument",
+   "x": -3682.5,
+   "y": -5401.5,
+   "top": 45.7,
+   "building": 1981,
+   "near": "Alpenblickstraße",
+   "phone": "+49 8179 9979620",
+   "website": "http://musik-kain.de/",
+   "lat": 47.82464,
+   "lon": 11.41266,
+   "osm": "way/301042892"
+  },
+  {
+   "id": "eurasburg-talstation-skilift-beuerberg",
+   "name": "Talstation Skilift Beuerberg",
+   "category": "shop",
+   "kind": "Ticket",
+   "x": -4803.9,
+   "y": -4382.4,
+   "top": 51.0,
+   "building": 694,
+   "near": "Radweg, ehem. Isartalbahn",
+   "lat": 47.83412,
+   "lon": 11.39811,
+   "osm": "way/202192995"
+  },
+  {
+   "id": "eurasburg-basketball-court-wolfratshauser-strasse",
+   "name": "Basketball court",
+   "category": "sport",
+   "kind": "Basketball court",
+   "x": -4130.3,
+   "y": -1634.8,
+   "top": 13.0,
+   "near": "Wolfratshauser Straße",
+   "lat": 47.85863,
+   "lon": 11.40825,
+   "osm": "way/435639113",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "eurasburg-football-pitch-wolfratshauser-strasse",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -4088.3,
+   "y": -1544.1,
+   "top": 11.8,
+   "near": "Wolfratshauser Straße",
+   "lat": 47.85943,
+   "lon": 11.40885,
+   "osm": "way/103394966",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "eurasburg-football-pitch-koenigsdorfer-strasse",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -2577.5,
+   "y": -5560.6,
+   "top": 35.3,
+   "near": "Königsdorfer Straße",
+   "lat": 47.8229,
+   "lon": 11.42734,
+   "osm": "way/258466450",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "eurasburg-football-pitch-koenigsdorfer-strasse-2",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -2639.4,
+   "y": -5497.9,
+   "top": 34.9,
+   "near": "Königsdorfer Straße",
+   "lat": 47.82348,
+   "lon": 11.42654,
+   "osm": "way/258466451",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "eurasburg-football-pitch-robert-koch-strasse",
+   "name": "Football pitch",
+   "category": "sport",
+   "kind": "Football pitch",
+   "x": -4122.9,
+   "y": -1705.5,
+   "top": 13.2,
+   "near": "Robert-Koch-Straße",
+   "lat": 47.85799,
+   "lon": 11.40832,
+   "osm": "way/96108467",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "eurasburg-horse-riding-faistenberg",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": -6760.7,
+   "y": -6958.0,
+   "top": 94.6,
+   "near": "Faistenberg",
+   "lat": 47.8115,
+   "lon": 11.37093,
+   "osm": "way/183981744",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "eurasburg-horse-riding-faistenberg-2",
+   "name": "Horse riding",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": -6841.6,
+   "y": -7050.8,
+   "top": 85.1,
+   "near": "Faistenberg",
+   "lat": 47.81069,
+   "lon": 11.36982,
+   "osm": "way/184562240",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "eurasburg-reitanlage-hohenleiten",
+   "name": "Reitanlage Hohenleiten",
+   "category": "sport",
+   "kind": "Horse riding",
+   "x": -6796.2,
+   "y": -7025.0,
+   "top": 93.0,
+   "building": 49,
+   "near": "Faistenberg",
+   "website": "https://reitanlage-hohenleiten.de/",
+   "lat": 47.81091,
+   "lon": 11.37043,
+   "osm": "node/1950583365"
+  },
+  {
+   "id": "eurasburg-sports-hall-schulstrasse",
+   "name": "Sports hall",
+   "category": "sport",
+   "kind": "Sports hall",
+   "x": -3802.9,
+   "y": -5101.6,
+   "top": 45.3,
+   "building": 1947,
+   "near": "Schulstraße",
+   "lat": 47.82737,
+   "lon": 11.41118,
+   "osm": "way/974479155",
+   "unnamed": true
+  },
+  {
+   "id": "eurasburg-sv-eurasburg",
+   "name": "SV Eurasburg",
+   "category": "sport",
+   "kind": "Ice stock",
+   "x": -4186.2,
+   "y": -1634.5,
+   "top": 14.6,
+   "near": "Wolfratshauser Straße",
+   "lat": 47.85865,
+   "lon": 11.4075,
+   "osm": "way/225658102"
+  },
+  {
+   "id": "eurasburg-tennis-court-wolfratshauser-strasse",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -4156.2,
+   "y": -1547.9,
+   "top": 13.3,
+   "near": "Wolfratshauser Straße",
+   "lat": 47.85942,
+   "lon": 11.40794,
+   "osm": "way/103394964",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "eurasburg-tennis-court-wolfratshauser-strasse-2",
+   "name": "Tennis court",
+   "category": "sport",
+   "kind": "Tennis court",
+   "x": -4148.7,
+   "y": -1509.4,
+   "top": 13.4,
+   "near": "Wolfratshauser Straße",
+   "lat": 47.85976,
+   "lon": 11.40806,
+   "osm": "way/103394967",
+   "unnamed": true,
+   "court": true
+  },
+  {
+   "id": "eurasburg-achmuehle",
+   "name": "Achmühle",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -3994.9,
+   "y": 1131.6,
+   "top": 8.7,
+   "near": "Degerndorfer Straße",
+   "lat": 47.88346,
+   "lon": 11.41121,
+   "osm": "node/3855711765"
+  },
+  {
+   "id": "eurasburg-baierlach",
+   "name": "Baierlach",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -3913.3,
+   "y": -2434.7,
+   "top": 10.7,
+   "near": "Unterherrnhauser Straße",
+   "lat": 47.85138,
+   "lon": 11.41082,
+   "osm": "node/3855709561"
+  },
+  {
+   "id": "eurasburg-baierlach-2",
+   "name": "Baierlach",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -3774.7,
+   "y": -2414.8,
+   "top": 11.5,
+   "near": "Unterherrnhauser Straße",
+   "lat": 47.85152,
+   "lon": 11.41267,
+   "osm": "node/3855765559"
+  },
+  {
+   "id": "eurasburg-beuerberg-anglberg",
+   "name": "Beuerberg, Anglberg",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -3437.5,
+   "y": -4408.4,
+   "top": 15.2,
+   "near": "Anglberg",
+   "lat": 47.8335,
+   "lon": 11.41635,
+   "osm": "node/3855709563"
+  },
+  {
+   "id": "eurasburg-beuerberg-bahnhofstrasse",
+   "name": "Beuerberg, Bahnhofstraße",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -4085.2,
+   "y": -5158.7,
+   "top": 42.3,
+   "near": "Bahnhofstraße",
+   "lat": 47.82694,
+   "lon": 11.40739,
+   "osm": "node/1777741990"
+  },
+  {
+   "id": "eurasburg-beuerberg-bruggen",
+   "name": "Beuerberg, Bruggen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -3676.5,
+   "y": -4266.7,
+   "top": 25.7,
+   "near": "Herrnhauser Straße",
+   "lat": 47.83484,
+   "lon": 11.41321,
+   "osm": "node/3855711769"
+  },
+  {
+   "id": "eurasburg-bierbichl",
+   "name": "Bierbichl",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -4515.9,
+   "y": -6580.1,
+   "top": 29.2,
+   "near": "Höhl",
+   "lat": 47.81428,
+   "lon": 11.40105,
+   "osm": "node/2012566949"
+  },
+  {
+   "id": "eurasburg-eurasburg",
+   "name": "Eurasburg",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -4310.3,
+   "y": -1888.4,
+   "top": 16.4,
+   "near": "Freiherr-von-Barth-Straße",
+   "lat": 47.8564,
+   "lon": 11.40574,
+   "osm": "node/3855709567"
+  },
+  {
+   "id": "eurasburg-hofstaett-sterz",
+   "name": "Hofstätt/Sterz",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -2316.3,
+   "y": -5377.0,
+   "top": 48.9,
+   "near": "Königsdorfer Straße",
+   "lat": 47.82448,
+   "lon": 11.43091,
+   "osm": "node/2012579722"
+  },
+  {
+   "id": "eurasburg-lengenwies",
+   "name": "Lengenwies",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -4339.8,
+   "y": -3116.4,
+   "top": 12.2,
+   "near": "Lengenwies",
+   "lat": 47.84537,
+   "lon": 11.40484,
+   "osm": "node/3855765658"
+  },
+  {
+   "id": "eurasburg-oberherrnhausen",
+   "name": "Oberherrnhausen",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -3003.7,
+   "y": -3495.8,
+   "top": 57.0,
+   "near": "Anglberg",
+   "lat": 47.84158,
+   "lon": 11.42252,
+   "osm": "node/3855709571"
+  },
+  {
+   "id": "eurasburg-quarzbichl",
+   "name": "Quarzbichl",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -4209.7,
+   "y": -8637.0,
+   "top": 22.0,
+   "near": "Quarzbichl",
+   "lat": 47.7957,
+   "lon": 11.40428,
+   "osm": "node/2012566730"
+  },
+  {
+   "id": "eurasburg-schwaig",
+   "name": "Schwaig",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -4967.5,
+   "y": -9134.7,
+   "top": 48.4,
+   "near": "Schwaig",
+   "lat": 47.79144,
+   "lon": 11.39396,
+   "osm": "node/9532620467"
+  },
+  {
+   "id": "eurasburg-schwaig-abzweigung",
+   "name": "Schwaig, Abzweigung",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -4799.0,
+   "y": -9049.8,
+   "top": 32.2,
+   "near": "Schwaig",
+   "lat": 47.79216,
+   "lon": 11.39625,
+   "osm": "node/2012566694"
+  },
+  {
+   "id": "eurasburg-unterherrnhausen-abzweigung",
+   "name": "Unterherrnhausen, Abzweigung",
+   "category": "transport",
+   "kind": "Bus stop",
+   "x": -2908.8,
+   "y": -2692.1,
+   "top": 50.3,
+   "near": "Unterherrnhauser Straße",
+   "lat": 47.84878,
+   "lon": 11.42412,
+   "osm": "node/3855709573"
+  }
+ ]
+}

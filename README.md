@@ -57,6 +57,29 @@ place heading and next stop.
 
 A town ends where the ones above it in the list begin, so keep the order.
 
+### Regional builds
+
+The map also covers Eurasburg, Egling, Dietramszell, Münsing, Bad Heilbrunn,
+Wackersberg, Wolfratshauser Forst and Pupplinger Au. Entries with `regional: true`
+use Bavarian LoD2 buildings and DGM5 elevations sampled on the same 20 m grid
+as the original towns. Roof colours come from a fixed palette. Individual mapped
+trees and a generated canopy inside OpenStreetMap woodland replace the aerial
+photo and surface model in these areas.
+
+For a consistent snapshot across the regional entries, run these steps from the
+repository root before building the towns in list order.
+
+```sh
+mkdir -p .cache
+curl -fL https://download.geofabrik.de/europe/germany/bayern/oberbayern-latest.osm.pbf -o .cache/oberbayern.osm.pbf
+uv run tools/regional_osm.py
+```
+
+The two entries marked `nature: true` keep their administrative boundaries for
+navigation. Earlier towns already include parts of the forest and floodplain.
+Only the uncovered terrain goes into the new meshes. Run `uv run tools/buses.py`
+once after the last build.
+
 ## Data tools
 
 | Tool | Makes | Source |

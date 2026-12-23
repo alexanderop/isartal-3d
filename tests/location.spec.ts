@@ -39,6 +39,6 @@ test("names the nearest town outside the valley", async ({ page, context }) => {
   await context.setGeolocation({ latitude: 48.137, longitude: 11.575 });
   await page.goto("/?lang=en");
   await page.getByRole("button", { name: "Show my location" }).click();
-  await expect(page.getByText(/nearest town is Wolfratshausen/)).toBeVisible();
+  await expect(page.getByText(/nearest town is Egling/)).toBeVisible();
   await expect(page.locator(".location-dot")).toHaveCount(0);
 });

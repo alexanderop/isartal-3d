@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["numpy", "pyproj", "shapely"]
+# dependencies = ["numpy", "pyproj", "shapely>=2"]
 # ///
 """Rebuilds the bus and rail timetable of the map.
 
@@ -21,10 +21,12 @@ import urllib.request
 import zipfile
 from collections import defaultdict
 from datetime import date, timedelta
+from functools import cache
 from pathlib import Path
 
 import numpy as np
 import pyproj
+from shapely import contains_xy, prepare
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring, unary_union
 
@@ -44,7 +46,9 @@ def town_outline(name):
     offset, count, kind = head["sections"]["edge"]
     edge = np.frombuffer(raw, "<" + kind, count, 4 + size + offset).reshape(3, -1)[:2].T * head["unit"]
     # A hair too wide, so that no gap opens where two towns touch.
-    return Polygon(edge + head.get("offset", (0, 0))[:2]).buffer(3)
+    edge += head.get("offset", (0, 0))[:2]
+    ends = head.get("edgeEnds", [len(edge)])
+    return unary_union([Polygon(edge[a:b]).buffer(3) for a, b in zip([0] + ends, ends)])
 
 
 def archive_rows(filename, remote):
@@ -54,9 +58,17 @@ def archive_rows(filename, remote):
         urllib.request.urlretrieve(URL + remote, path)
     archive = zipfile.ZipFile(path)
 
-    def rows(name):
+    def rows(name, *, select=None):
         with archive.open(name) as file:
-            yield from csv.DictReader(io.TextIOWrapper(file, "utf-8-sig"))
+            reader = csv.reader(io.TextIOWrapper(file, "utf-8-sig"))
+            fields = next(reader)
+            # Skip unrelated rows before building dictionaries for multi-million-row GTFS tables.
+            if select is not None:
+                field, wanted = select
+                column = fields.index(field)
+            for row in reader:
+                if row and (select is None or row[column] in wanted):
+                    yield dict(zip(fields, row))
 
     return rows
 
@@ -71,8 +83,15 @@ def main():
     rail = archive_rows("gesamt.zip", "gesamt_gtfs.zip")
     tracks = json.loads((ROOT / "tools/tracks.json").read_text())
     towns = [town_outline(name) for name in TOWNS]
-    town = unary_union(towns)
-    where = lambda at: next((n for n, each in enumerate(towns) if each.contains(Point(at))), -1)
+    prepare(towns)
+
+    def where(points):
+        # The first listed town wins where the buffered outlines overlap.
+        indices = np.full(len(points), -1)
+        for n, town in enumerate(towns):
+            indices[(indices < 0) & contains_xy(town, points[:, 0], points[:, 1])] = n
+        return indices.tolist()
+
     listed = json.loads((DATA / "towns/geretsried.json").read_text())["places"]
     to_utm = pyproj.Transformer.from_crs(4326, 25832, always_xy=True).transform
     centre = np.median([np.subtract(to_utm(p["lon"], p["lat"]), (p["x"], p["y"])) for p in listed], axis=0)
@@ -88,6 +107,7 @@ def main():
         raise ValueError("The MVV timetable feeds do not overlap for a week")
     days = [first + timedelta(n) for n in range((last - first).days + 1)]
     stops, routes, calls, runs, trips = {}, {}, defaultdict(list), {}, []
+    stop_towns = {}
     names = "monday tuesday wednesday thursday friday saturday sunday".split()
     for mode, rows in feeds.items():
         for row in rows("stops.txt"):
@@ -98,12 +118,13 @@ def main():
                        (r["route_type"] == "3" if mode == "bus" else r["route_short_name"] in tracks and r["route_type"] in ("0", "2"))})
         candidates = {t["trip_id"]: t for t in rows("trips.txt") if t["route_id"] in routes and
                       (routes[t["route_id"]]["route_type"] == "3") == (mode == "bus")}
-        inside = {key for key, (_, at) in stops.items() if town.contains(Point(at))}
-        served = {row["trip_id"] for row in rows("stop_times.txt") if row["trip_id"] in candidates and mode + row["stop_id"] in inside}
-        for row in rows("stop_times.txt"):
-            if row["trip_id"] in served:
-                calls[row["trip_id"]].append((int(row["stop_sequence"]), mode + row["stop_id"],
-                    minutes(row["departure_time"]), float(row["shape_dist_traveled"] or "nan"), minutes(row["arrival_time"])))
+        added = [key for key in stops if key not in stop_towns]
+        stop_towns.update(zip(added, where(np.array([stops[key][1] for key in added]))))
+        inside = {key for key, town in stop_towns.items() if town >= 0}
+        served = {row["trip_id"] for row in rows("stop_times.txt", select=("trip_id", candidates)) if mode + row["stop_id"] in inside}
+        for row in rows("stop_times.txt", select=("trip_id", served)):
+            calls[row["trip_id"]].append((int(row["stop_sequence"]), mode + row["stop_id"],
+                minutes(row["departure_time"]), float(row["shape_dist_traveled"] or "nan"), minutes(row["arrival_time"])))
         for key, trip in candidates.items():
             if key in served:
                 trips.append({**trip, "service_id": mode + trip["service_id"]})
@@ -120,12 +141,51 @@ def main():
 
     wanted = {t["shape_id"] for t in trips}
     shapes = defaultdict(list)
-    for row in bus("shapes.txt"):
-        if row["shape_id"] in wanted:
-            shapes[row["shape_id"]].append((float(row["shape_dist_traveled"]), float(row["shape_pt_lon"]), float(row["shape_pt_lat"])))
+    for row in bus("shapes.txt", select=("shape_id", wanted)):
+        shapes[row["shape_id"]].append((float(row["shape_dist_traveled"]), float(row["shape_pt_lon"]), float(row["shape_pt_lat"])))
 
     words, lines, paths, patterns = {}, {}, {}, {}
     number = lambda table, key: table.setdefault(key, len(table))
+
+    # Departures at different times share the same route geometry and stop distances.
+    @cache
+    def geometry(name, shape_id, visits):
+        track = tracks.get(name)
+        if track:
+            # Off-map neighbours anchor the timings beyond the ends of the OSM extract.
+            line = LineString([on_map(*point) for point in track])
+            first_stop, last_stop = (Point(stops[stop][1]) for stop, _ in (visits[0], visits[-1]))
+            if line.project(first_stop) > line.project(last_stop):
+                line = line.reverse()
+            coords = list(line.coords)
+            if line.project(first_stop) == 0:
+                coords.insert(0, first_stop.coords[0])
+            if line.project(last_stop) == line.length:
+                coords.append(last_stop.coords[0])
+            line = LineString(coords)
+            reach = [line.project(Point(stops[stop][1])) for stop, _ in visits]
+        else:
+            shape = np.array(sorted(shapes[shape_id]))
+            line = LineString(np.column_stack(to_utm(shape[:, 1], shape[:, 2])) - centre)
+            scale = line.length / shape[-1, 0]
+            # A few trips lack distances. Match their stops to the nearest point of the route.
+            reach = [line.project(Point(stops[stop][1])) if distance is None else distance * scale for stop, distance in visits]
+        reach = np.maximum.accumulate(reach)
+        start, end = reach[0], reach[-1]
+        part = substring(line, start, end)
+        path = tuple(np.round(np.array(part.simplify(0.4).coords) * 5).astype(int).ravel().tolist())
+        # Walk in route order, including repeated crossings of the same point.
+        xy = np.asarray(part.coords)
+        lengths = np.hypot(*np.diff(xy, axis=0).T)
+        along = np.r_[0, lengths.cumsum()]
+        metres = np.arange(0, int(part.length) + 1, 10)
+        points = np.column_stack([np.interp(metres, along, axis) for axis in xy.T])
+        areas = where(points)
+        breaks = [0, *(np.flatnonzero(np.diff(areas)) + 1).tolist(), len(areas)]
+        within = tuple((a * 10, b * 10, areas[a]) for a, b in zip(breaks, breaks[1:]) if areas[a] >= 0)
+        return number(paths, (path, within)), reach - start
+
+    service_ids = {key: n for n, key in enumerate(sorted(runs))}
     result = []
     without = 0
     for trip in trips:
@@ -138,49 +198,19 @@ def main():
         here = [n for n, visit in enumerate(visits) if visit[1] in inside]
         # One stop beyond the town on either side, so the bus drives in and out at the right speed.
         visits = visits[max(0, here[0] - 1) : here[-1] + 2]
-        if track:
-            # Off-map neighbours anchor the timings beyond the ends of the OSM extract.
-            line = LineString([on_map(*point) for point in track])
-            first_stop, last_stop = (Point(stops[v[1]][1]) for v in (visits[0], visits[-1]))
-            if line.project(first_stop) > line.project(last_stop):
-                line = line.reverse()
-            coords = list(line.coords)
-            if line.project(first_stop) == 0:
-                coords.insert(0, first_stop.coords[0])
-            if line.project(last_stop) == line.length:
-                coords.append(last_stop.coords[0])
-            line = LineString(coords)
-            reach = [line.project(Point(stops[v[1]][1])) for v in visits]
-        else:
-            shape = np.array(sorted(shapes[trip["shape_id"]]))
-            line = LineString(np.column_stack(to_utm(shape[:, 1], shape[:, 2])) - centre)
-            scale = line.length / shape[-1, 0]
-            # A few trips lack distances. Match their stops to the nearest point of the route.
-            reach = [line.project(Point(stops[v[1]][1])) if np.isnan(v[3]) else v[3] * scale for v in visits]
-        reach = np.maximum.accumulate(reach)
-        start, end = reach[0], reach[-1]
-        part = substring(line, start, end)
-        path = tuple(np.round(np.array(part.simplify(0.4).coords) * 5).astype(int).ravel().tolist())
-        # Walk the route and note where it changes towns. Projecting cut pieces fails where a route crosses itself.
-        merged = []
-        for metres in range(0, int(part.length) + 1, 10):
-            here = where(part.interpolate(metres).coords[0])
-            if merged and merged[-1][2] == here:
-                merged[-1][1] = metres + 10
-            else:
-                merged.append([metres, metres + 10, here])
-        merged = [piece for piece in merged if piece[2] >= 0]
-        halts = tuple((number(words, stops[v[1]][0]), round(float(at - start)), v[2] - visits[0][2], where(stops[v[1]][1])) for v, at in zip(visits, reach))
+        sequence = tuple((v[1], None if np.isnan(v[3]) else v[3]) for v in visits)
+        path_id, reach = geometry(route["route_short_name"], trip["shape_id"], sequence)
+        halts = tuple((number(words, stops[v[1]][0]), round(float(at)), v[2] - visits[0][2], stop_towns[v[1]]) for v, at in zip(visits, reach))
         if track:
             halts = tuple((*halt, v[4] - visits[0][2]) for halt, v in zip(halts, visits))
-        key = (number(paths, (path, tuple(map(tuple, merged)))), halts)
-        result.append([number(patterns, key), number(lines, (route["route_short_name"], "#" + route["route_color"], "#" + route["route_text_color"])), number(words, trip["trip_headsign"]), sorted(runs).index(trip["service_id"]), visits[0][2]])
+        key = (path_id, halts)
+        result.append([number(patterns, key), number(lines, (route["route_short_name"], "#" + route["route_color"], "#" + route["route_text_color"])), number(words, trip["trip_headsign"]), service_ids[trip["service_id"]], visits[0][2]])
 
     data = {
         "version": " / ".join(dict.fromkeys(i["feed_version"] for i in info)),
         "towns": TOWNS,
         "first": first.isoformat(),
-        "services": ["".join(map(str, runs[key])) for key in sorted(runs)],
+        "services": ["".join(map(str, runs[key])) for key in service_ids],
         "words": list(words),
         "lines": [list(line) for line in lines],
         # Points in 20 cm steps, each as the distance from the one before. `within` holds metres from, metres to, and the town.

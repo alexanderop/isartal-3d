@@ -52,5 +52,87 @@
     "key": "koenigsdorf",
     "name": "Königsdorf",
     "ags": "09173134"
+  },
+  {
+    "key": "eurasburg",
+    "name": "Eurasburg",
+    "ags": "09173123",
+    "regional": true,
+    "home": {
+      "wide": { "x": -4314, "y": -2144, "distance": 3600, "tilt": 46, "heading": 195 },
+      "phone": { "x": -4314, "y": -2144, "distance": 5200, "tilt": 50, "heading": 195 }
+    }
+  },
+  {
+    "key": "wolfratshauser-forst",
+    "name": "Wolfratshauser Forst",
+    "ags": "09173452",
+    "regional": true,
+    "nature": true,
+    "home": {
+      "wide": { "x": 2465, "y": -687, "distance": 3250, "tilt": 46, "heading": 145 },
+      "phone": { "x": 2465, "y": -687, "distance": 4700, "tilt": 50, "heading": 145 }
+    }
+  },
+  {
+    "key": "pupplinger-au",
+    "name": "Pupplinger Au",
+    "ags": "09173451",
+    "regional": true,
+    "nature": true,
+    "home": {
+      "wide": { "x": -1096, "y": 4192, "distance": 3500, "tilt": 46, "heading": 155 },
+      "phone": { "x": -1096, "y": 4192, "distance": 5100, "tilt": 50, "heading": 155 }
+    }
+  },
+  {
+    "key": "egling",
+    "name": "Egling",
+    "ags": "09173120",
+    "regional": true,
+    "home": {
+      "wide": { "x": 3145, "y": 5768, "distance": 3800, "tilt": 46, "heading": 195 },
+      "phone": { "x": 3145, "y": 5768, "distance": 5500, "tilt": 50, "heading": 195 }
+    }
+  },
+  {
+    "key": "dietramszell",
+    "name": "Dietramszell",
+    "ags": "09173118",
+    "regional": true,
+    "home": {
+      "wide": { "x": 9824, "y": -2064, "distance": 3650, "tilt": 46, "heading": 195 },
+      "phone": { "x": 9824, "y": -2064, "distance": 5300, "tilt": 50, "heading": 195 }
+    }
+  },
+  {
+    "key": "muensing",
+    "name": "Münsing",
+    "ags": "09173137",
+    "regional": true,
+    "home": {
+      "wide": { "x": -7187, "y": 3194, "distance": 4100, "tilt": 46, "heading": 205 },
+      "phone": { "x": -7187, "y": 3194, "distance": 5900, "tilt": 50, "heading": 205 }
+    }
+  },
+  {
+    "key": "bad-heilbrunn",
+    "name": "Bad Heilbrunn",
+    "ags": "09173111",
+    "regional": true,
+    "home": {
+      "wide": { "x": -217, "y": -14001, "distance": 3800, "tilt": 46, "heading": 190 },
+      "phone": { "x": -217, "y": -14001, "distance": 5500, "tilt": 50, "heading": 190 }
+    }
+  },
+  {
+    "key": "wackersberg",
+    "name": "Wackersberg",
+    "ags": "09173145",
+    "regional": true,
+    "home": {
+      "wide": { "x": 6737, "y": -15074, "distance": 3700, "tilt": 46, "heading": 195 },
+      "phone": { "x": 6737, "y": -15074, "distance": 5350, "tilt": 50, "heading": 195 }
+    }
   }
 ]

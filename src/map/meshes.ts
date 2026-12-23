@@ -96,7 +96,7 @@ export function plinth(city: City) {
       position.push(x, z - layer.depth, -y);
       color.push(...new Color(layer.color));
     }
-    if (n === count - 1) continue;
+    if (n === count - 1 || city.edgeEnds?.includes(n + 1)) continue;
     for (let k = 0; k < levels - 1; k++) {
       const a = n * levels + k;
       index.push(a, a + 1, a + levels, a + 1, a + levels + 1, a + levels);

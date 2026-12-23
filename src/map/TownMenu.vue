@@ -48,22 +48,33 @@ defineExpose({
       </header>
       <div class="valley">
         <svg :viewBox="`0 0 ${map.width} ${map.height}`" aria-hidden="true">
-          <polygon v-for="region in map.regions" :key="region.key" :points="region.points"
-            :class="{ current: region.key === current }" @click="choose(region.key)" />
-          <circle v-for="region in map.regions" :key="region.key" :cx="region.left * map.width" :cy="region.top * map.height" r="3.5"
-            fill="#a5ffe9" stroke="#132e34" stroke-width="1.5" pointer-events="none" />
-          <g v-if="target && camera" :transform="`translate(${target.x} ${target.y}) rotate(${camera.heading})`">
+          <g v-for="region in map.regions" :key="region.key"
+            :class="{ current: region.key === current }" @click="choose(region.key)">
+            <polygon v-for="points in region.polygons" :key="points" :points="points" />
+          </g>
+          <g v-for="region in map.regions" :key="region.key" pointer-events="none">
+            <line :x1="region.point.x" :y1="region.point.y" :x2="region.badge.x" :y2="region.badge.y" stroke="#a5ffe9" />
+            <circle :cx="region.point.x" :cy="region.point.y" r="2" fill="#a5ffe9" />
+          </g>
+          <g v-if="target && camera" pointer-events="none" :transform="`translate(${target.x} ${target.y}) rotate(${camera.heading})`">
             <path d="M0 0 -12 -20 Q0 -27 12 -20 Z" fill="#ff6bed88" />
             <circle r="5" fill="#ff6bed" stroke="white" stroke-width="2" />
           </g>
+          <g v-for="(region, index) in map.regions" :key="region.key"
+            :class="{ current: region.key === current }" @click="choose(region.key)">
+            <circle class="badge" :cx="region.badge.x" :cy="region.badge.y" r="10" />
+            <text :x="region.badge.x" :y="region.badge.y + 4" text-anchor="middle">{{ index + 1 }}</text>
+          </g>
         </svg>
-        <button v-for="region in map.regions" :key="region.key" :aria-current="region.key === current ? 'location' : undefined"
-          :class="{ west: region.left > 0.5 }" :style="{ left: `${region.left * 100}%`, top: `${region.top * 100}%` }" @click="choose(region.key)">
-          <span>{{ region.name }}</span>
-        </button>
         <small aria-hidden="true">↑ N</small>
       </div>
       <p v-if="target">{{ tr("Camera position", "Kameraposition") }}</p>
+      <div class="destinations">
+        <button v-for="(region, index) in map.regions" :key="region.key" :aria-current="region.key === current ? 'location' : undefined"
+          @click="choose(region.key)">
+          <span aria-hidden="true">{{ index + 1 }}</span>{{ region.name }}
+        </button>
+      </div>
     </div>
   </dialog>
 </template>
@@ -71,7 +82,7 @@ defineExpose({
 <style scoped>
 .overview {
   margin: auto;
-  width: min(332px, 94vw);
+  width: min(410px, 94vw);
   max-height: 92dvh;
   border: 1px solid #ffffff30;
   border-radius: 20px;
@@ -82,7 +93,7 @@ defineExpose({
     background: #06101b77;
   }
   & > div {
-    padding: 10px 15px 15px;
+    padding: 8px 12px 12px;
   }
   & header {
     display: flex;
@@ -99,7 +110,7 @@ defineExpose({
     align-items: center;
     justify-content: center;
     gap: 7px;
-    margin-top: 12px;
+    margin: 6px 0;
     color: var(--soft);
     font-size: 13px;
     &::before {
@@ -114,7 +125,7 @@ defineExpose({
 }
 .valley {
   position: relative;
-  aspect-ratio: 300 / 320;
+  height: min(36dvh, 360px);
   background: radial-gradient(circle, #20354c, #0b1423);
   border-radius: 14px;
   & svg {
@@ -127,43 +138,26 @@ defineExpose({
     fill: #294f50;
     stroke: #91c8ba;
     stroke-width: 1.5;
+  }
+  & g {
     cursor: pointer;
-    &.current {
+    &.current polygon, &:hover polygon {
       fill: #347e77;
     }
-    &:hover {
-      fill: #407374;
-    }
   }
-  & g, & small {
-    pointer-events: none;
+  & .badge {
+    fill: #0c1526;
+    stroke: #91c8ba;
+    stroke-width: 1;
   }
-  & button {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding-left: 11px;
-    translate: 0 -50%;
-    &.west {
-      translate: -100% -50%;
-      padding: 0 11px 0 0;
-    }
-    & span {
-      padding: 5px 9px;
-      white-space: nowrap;
-      color: #eef3fb;
-      font-size: 14px;
-      font-weight: 600;
-      background: #0c1526;
-      border: 1px solid #49617b;
-      border-radius: 10px;
-    }
-    &:is([aria-current], :hover) span {
-      color: #0c2524;
-      background: #9af4de;
-      border-color: #9af4de;
-    }
+  & text {
+    fill: #eef3fb;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  & .current, & g:hover {
+    & .badge { fill: #9af4de; }
+    & text { fill: #0c2524; }
   }
   & small {
     position: absolute;
@@ -172,6 +166,40 @@ defineExpose({
     font-size: 13px;
     font-weight: 600;
     color: var(--soft);
+  }
+}
+.destinations {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 2px;
+  & button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 3px 4px;
+    color: #eef3fb;
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.2;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+    & span {
+      flex: none;
+      width: 21px;
+      line-height: 21px;
+      background: #294f50;
+      border-radius: 50%;
+      text-align: center;
+      font-weight: 600;
+    }
+    &:is([aria-current], :hover) {
+      background: #294f50;
+      & span {
+        color: #0c2524;
+        background: #9af4de;
+      }
+    }
   }
 }
 </style>
