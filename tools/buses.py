@@ -167,9 +167,21 @@ def main():
         else:
             shape = np.array(sorted(shapes[shape_id]))
             line = LineString(np.column_stack(to_utm(shape[:, 1], shape[:, 2])) - centre)
-            scale = line.length / shape[-1, 0]
-            # A few trips lack distances. Match their stops to the nearest point of the route.
-            reach = [line.project(Point(stops[stop][1])) if distance is None else distance * scale for stop, distance in visits]
+            # Feed distances and projected lengths drift apart over long routes. Match
+            # the platform locally near its recorded chainage to keep the right pass
+            # through a loop. Use the same simplified path that the map will draw.
+            along = np.r_[0, np.hypot(*np.diff(np.asarray(line.coords), axis=0).T).cumsum()]
+            line = line.simplify(0.4)
+            reach = []
+            for stop, distance in visits:
+                platform = Point(stops[stop][1])
+                if distance is None:
+                    reach.append(line.project(platform))
+                else:
+                    at = np.interp(distance, shape[:, 0], along)
+                    left = max(0, at - 100)
+                    nearby = substring(line, left, at + 100)
+                    reach.append(left + nearby.project(platform))
         reach = np.maximum.accumulate(reach)
         start, end = reach[0], reach[-1]
         part = substring(line, start, end)
@@ -201,9 +213,11 @@ def main():
         sequence = tuple((v[1], None if np.isnan(v[3]) else v[3]) for v in visits)
         path_id, reach = geometry(route["route_short_name"], trip["shape_id"], sequence)
         halts = tuple((number(words, stops[v[1]][0]), round(float(at)), v[2] - visits[0][2], stop_towns[v[1]]) for v, at in zip(visits, reach))
-        if track:
-            halts = tuple((*halt, v[4] - visits[0][2]) for halt, v in zip(halts, visits))
-        key = (path_id, halts)
+        # Save bus layovers too. Ordinary bus calls have identical arrival and
+        # departure times at minute resolution, so the map estimates their dwell.
+        halts = tuple((*halt, v[4] - visits[0][2]) if track or v[4] < v[2] else halt
+                      for halt, v in zip(halts, visits))
+        key = (path_id, halts, bool(track))
         result.append([number(patterns, key), number(lines, (route["route_short_name"], "#" + route["route_color"], "#" + route["route_text_color"])), number(words, trip["trip_headsign"]), service_ids[trip["service_id"]], visits[0][2]])
 
     data = {
@@ -215,8 +229,8 @@ def main():
         "lines": [list(line) for line in lines],
         # Points in 20 cm steps, each as the distance from the one before. `within` holds metres from, metres to, and the town.
         "paths": [{"points": np.concatenate([p[:2], np.subtract(p[2:], p[:-2])]).astype(int).tolist(), "within": [list(w) for w in within]} for p, within in paths],
-        # Stop name, metres along the path, minutes after the start, town or -1, optional rail arrival.
-        "patterns": [[path, list(halts)] for path, halts in patterns],
+        # Stop name, metres along the path, minutes after the start, town or -1, optional arrival.
+        "patterns": [[path, list(halts), rail] for path, halts, rail in patterns],
         "trips": sorted(result, key=lambda t: t[4]),
     }
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

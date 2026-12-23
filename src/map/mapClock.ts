@@ -2,12 +2,15 @@ import { onScopeDispose, ref } from "vue";
 import { useIntervalFn } from "@vueuse/core";
 import { atHour, localHour } from "./sun";
 
+// Match the continuously moving vehicles between clock ticks. Rounding down
+// to whole seconds would move a bus back several metres every five seconds.
+const preciseHour = (time: Date) => localHour(time) + (time.getSeconds() + time.getMilliseconds() / 1000) / 3600;
 const berlinDay = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin" });
 
 /** One clock for the light, timetable, opening hours and weather. */
 export function useMapClock(paused: () => boolean, reduced: () => boolean, flightTime: number) {
   const today = ref(new Date());
-  const hour = ref(localHour(today.value));
+  const hour = ref(preciseHour(today.value));
   const liveClock = ref(true);
   let glide = 0;
   let offset = 0;
@@ -15,7 +18,7 @@ export function useMapClock(paused: () => boolean, reduced: () => boolean, fligh
   function tick() {
     const time = new Date(Date.now() + offset);
     if (berlinDay.format(time) !== berlinDay.format(today.value)) today.value = time;
-    hour.value = localHour(time) + time.getSeconds() / 3600;
+    hour.value = preciseHour(time);
   }
   useIntervalFn(() => {
     if (!paused() && !glide) tick();

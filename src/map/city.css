@@ -913,6 +913,19 @@ html:has(.city-map) {
     & .lead {
       align-items: center;
     }
+    & .journey {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffffff0a;
+      color: var(--soft);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      & b { display: block; color: white; font-size: 16px; }
+      & span + span { text-align: right; }
+    }
     & .lead .line {
       padding: 9px 12px;
       font-size: 19px;

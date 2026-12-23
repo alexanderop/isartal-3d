@@ -13,6 +13,7 @@ import {
   type IUniform,
 } from "three";
 import { carriage, isExpress, type Bus } from "./buses";
+import { createBusModel } from "./busModel";
 import type { City } from "./city";
 import type { Bench } from "./places";
 import type { World } from "./world";
@@ -229,6 +230,15 @@ export function createLife(world: World, crowd: number, night: IUniform<number>)
   const stride = new Float32Array(crowd);
   people.geometry.setAttribute("stride", new InstancedBufferAttribute(stride, 1));
   const group = new Group();
+  // Allocate the detailed geometry and sign texture on the first close ride.
+  let detailed: ReturnType<typeof createBusModel> | undefined;
+  function showBus(bus: Bus) {
+    if (!detailed) {
+      detailed = createBusModel(world, night);
+      group.add(detailed.mesh);
+    }
+    return detailed.add(bus);
+  }
   for (const mesh of [buses, coaches, people]) {
     mesh.frustumCulled = false;
     mesh.receiveShadow = true;
@@ -267,10 +277,12 @@ export function createLife(world: World, crowd: number, night: IUniform<number>)
     remove(city: City) {
       walks.delete(city);
     },
-    drive(list: Bus[], distance: number) {
+    drive(list: Bus[], at: { x: number; y: number; distance: number }) {
+      const { distance } = at;
       // From afar a bus is a speck, so it grows like the houses do.
       const scale = Math.min(4.5, Math.max(1, distance / 650));
       buses.count = coaches.count = 0;
+      if (detailed) detailed.mesh.count = 0;
       for (const bus of list) {
         if (bus.trip.rail) {
           // Follow the track separately for each car, including around bends.
@@ -282,11 +294,14 @@ export function createLife(world: World, crowd: number, night: IUniform<number>)
             put(coaches, coaches.count, car.x, car.y, 0.4, car.angle, 1);
             coaches.setColorAt(coaches.count++, color.set(bus.trip.line.startsWith("S") ? "#ee393c" : "#488bcb"));
           }
+        } else if (distance < 420 && Math.hypot(bus.x - at.x, bus.y - at.y) < 480 && showBus(bus)) {
+          continue;
         } else if (buses.count < buses.instanceMatrix.count) {
           put(buses, buses.count, bus.x, bus.y, 0.5, bus.angle, scale);
           buses.setColorAt(buses.count++, color.set(isExpress(bus.trip.line) ? "#e8871e" : "#2b7f9c"));
         }
       }
+      detailed?.update();
       for (const mesh of [buses, coaches]) {
         mesh.instanceMatrix.needsUpdate = true;
         if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
@@ -320,6 +335,7 @@ export function createLife(world: World, crowd: number, night: IUniform<number>)
       return slot;
     },
     dispose() {
+      detailed?.dispose();
       buses.dispose();
       coaches.dispose();
       people.dispose();

@@ -32,6 +32,19 @@ town's conditions from [Open-Meteo](https://open-meteo.com/en/docs) every
 time or entering the history tour suspends updates. A failed request leaves
 the normal daylight cycle in place.
 
+## Riding a bus
+
+Choose a bus line to follow a vehicle. The camera turns with the bus. Rotate
+the map to choose your own angle, or pan away and use **Ride along** to rejoin.
+At close range you can see the destination signs, doors and brake lights.
+
+Positions and speeds are estimates from the MVV timetable and route shapes.
+The simulation uses stop spacing to estimate cruising speed, slows for bends
+and allows time for boarding. When published times are too close together,
+the bus can run behind schedule and recover on later stretches. Stop boards
+keep the published timetable. The ride panel shows estimated times. The map
+does not receive live vehicle positions or traffic updates.
+
 ## Keyboard navigation
 
 Press `/` to search. Use the arrow keys to browse results, `Enter` to open one and

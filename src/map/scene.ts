@@ -82,7 +82,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
   controls.dampingFactor = 0.09;
   controls.zoomToCursor = true;
   controls.zoomSpeed = 1.8;
-  controls.minDistance = 90;
+  controls.minDistance = 22;
   controls.maxDistance = 180_000;
   controls.maxPolarAngle = MathUtils.degToRad(84);
   controls.screenSpacePanning = false;
@@ -92,6 +92,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
   const uniforms = {
     uNight: { value: 0 },
     uDim: { value: 0 },
+    uRideDistance: { value: 0 },
     // From afar, real houses are specks. They grow with distance and shrink back to true height up close.
     uRise: { value: 1 },
     uNightTint: { value: new Color("#4a5c96") },
@@ -166,6 +167,10 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
   let plan: Plan | undefined;
   let onRoad: Bus[] = [];
   let followed: string | undefined;
+  let autoTurn = false;
+  let lastFollow = 0;
+  // Look back at the front and passenger doors from the kerb side.
+  const rideHeading = (bus: Bus) => (90 - MathUtils.radToDeg(bus.angle) + (bus.trip.rail ? 28 : -125) + 360) % 360;
   // The hour on the map, and the moment it was set. From there it runs on in real time.
   const clock = { hour: 12, set: performance.now() };
   let pulse: ReturnType<typeof setTimeout> | undefined;
@@ -280,17 +285,28 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
   /**
   Keeps the followed bus in the middle, also while the camera is still on its way.
   */
-  function follow() {
+  function follow(now: number) {
     const bus = onRoad.find(({ trip }) => trip.key === followed);
     if (!bus) {
       followed = undefined;
       return;
     }
+    const seconds = MathUtils.clamp((now - lastFollow) / 1000, 0, 0.1);
+    lastFollow = now;
     if (flight) {
       Object.assign(flight.to, { x: bus.x, y: bus.y });
+      if (autoTurn) flight.to.heading = rideHeading(bus);
       return;
     }
-    const shift = new Vector3(bus.x, world.heightAt(bus.x, bus.y), -bus.y).sub(controls.target);
+    if (autoTurn) {
+      const current = view();
+      const turn = ((rideHeading(bus) - current.heading + 540) % 360) - 180;
+      // Ease into bends and limit angular speed through tight turns.
+      const change = MathUtils.clamp(turn * (1 - Math.exp(-3 * seconds)), -55 * seconds, 55 * seconds);
+      place({ ...current, x: bus.x, y: bus.y, heading: current.heading + change });
+      return;
+    }
+    const shift = new Vector3(bus.x, world.heightAt(bus.x, bus.y) - depth, -bus.y).sub(controls.target);
     controls.target.add(shift);
     camera.position.add(shift);
   }
@@ -305,14 +321,18 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     const shown = uniforms.uYear.value > present;
     life.group.visible = shown;
     if (!shown) {
+      uniforms.uRideDistance.value = 0;
       onRoad = [];
       return undefined;
     }
     const hour = clock.hour + (now - clock.set) / 3_600_000;
     onRoad = busesAt(hour);
-    if (followed) follow();
+    if (followed) follow(now);
     const here = view();
-    life.drive(onRoad, here.distance);
+    // Give the selected vehicle the first detailed slot at busy stations.
+    const passenger = followed ? onRoad.find(bus => bus.trip.key === followed) : undefined;
+    uniforms.uRideDistance.value = passenger && !passenger.trip.rail && !flight && here.distance < 90 ? here.distance : 0;
+    life.drive(passenger ? [passenger, ...onRoad.filter(bus => bus !== passenger)] : onRoad, here);
     const people = life.walk(here, hour, now / 1000, detail.people);
     return pace(people > 0 || Boolean(followed) || here.distance < 2500, people + onRoad.length > 0);
   }
@@ -385,11 +405,13 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     if (!event.key.startsWith("Arrow")) return;
     flight = undefined;
     drifting = 0;
+    autoTurn = false;
     if (!event.shiftKey && !event.ctrlKey && !event.metaKey) followed = undefined;
     render();
   });
   // Moving the map by hand ends the ride. Turning and zooming do not.
   canvas.addEventListener("pointerdown", (event) => {
+    autoTurn = false;
     if (event.button === 0) followed = undefined;
   });
 
@@ -464,7 +486,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     },
     zoom(factor: number) {
       const { distance } = view();
-      api.fly({ distance: MathUtils.clamp(distance * factor, controls.minDistance, controls.maxDistance) }, 350);
+      api.fly({ distance: MathUtils.clamp(distance * factor, controls.minDistance, controls.maxDistance), depth }, 350);
     },
     /**
     Degrees per second to circle the target, or 0 to stand still.
@@ -486,7 +508,13 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     follow(key: string | undefined) {
       followed = key;
       const bus = onRoad.find(({ trip }) => trip.key === key);
-      if (bus) api.fly({ x: bus.x, y: bus.y, distance: 105, tilt: 30, heading: (90 - MathUtils.radToDeg(bus.angle) + 360 + 28) % 360 });
+      autoTurn = Boolean(bus && !bus.trip.rail && !reduced.matches);
+      if (bus) {
+        const framing = bus.trip.rail ? { distance: 105, tilt: 30 } : {
+          distance: Math.max(32, 24 * size.height / size.width), tilt: 23, depth: -1.6,
+        };
+        api.fly({ x: bus.x, y: bus.y, heading: rideHeading(bus), ...framing });
+      }
     },
     following: () => followed,
     addTown,

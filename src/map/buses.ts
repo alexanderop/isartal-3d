@@ -1,5 +1,7 @@
 /* Reads data/buses.json, written by tools/buses.py from the MVV timetable.
  * Positions are interpolated from the timetable, not live tracking. */
+import { approach, opening, travel, type Approach } from "./busMotion";
+
 /**
 Part of a route inside one town, by its position in `towns`.
 */
@@ -18,7 +20,7 @@ interface Feed {
   words: string[];
   lines: [name: string, color: string, text: string][];
   paths: { points: number[]; within: Stretch[] }[];
-  patterns: [path: number, stops: [name: number, metres: number, minutes: number, town: number, arrival?: number][]][];
+  patterns: [path: number, stops: [name: number, metres: number, minutes: number, town: number, arrival?: number][], rail: boolean][];
   trips: [pattern: number, line: number, headsign: number, service: number, start: number][];
 }
 interface Path {
@@ -39,10 +41,11 @@ interface Call {
   */
   town: number;
   /**
-  Minutes with a fraction, because several stops can share one minute of the timetable.
+  Simulated departure in minutes from the first stop. Published minutes remain unchanged.
   */
   exact: number;
   arrival?: number;
+  approach?: Approach;
 }
 export interface Trip {
   key: string;
@@ -79,6 +82,12 @@ export interface Bus {
   */
   elapsed: number;
   metres: number;
+  /** Metres per second. */
+  speed: number;
+  braking: boolean;
+  /** Fraction of door travel, from closed to fully open. */
+  doors: number;
+  stoppedAt?: string;
 }
 
 const day = 86_400_000;
@@ -97,40 +106,47 @@ function unpackPath({ points, within }: Feed["paths"][number]): Path {
   return { x, y, length, within };
 }
 
-/**
-The spot some metres along a path, on the right-hand side of the road.
-*/
-function along({ x, y, length }: Path, metres: number, lane = 0) {
+function segmentAt(length: Float64Array, metres: number) {
   let [low, high] = [0, length.length - 1];
   while (high - low > 1) {
     const middle = (low + high) >> 1;
     if (length[middle] <= metres) low = middle;
     else high = middle;
   }
+  return low;
+}
+
+function along({ x, y, length }: Path, metres: number) {
+  const low = segmentAt(length, metres);
+  const high = low + 1;
   const size = length[high] - length[low] || 1;
   const part = Math.min(1, Math.max(0, (metres - length[low]) / size));
-  const [dx, dy] = [(x[high] - x[low]) / size, (y[high] - y[low]) / size];
-  return { x: x[low] + (x[high] - x[low]) * part + dy * lane, y: y[low] + (y[high] - y[low]) * part - dx * lane };
+  return { x: x[low] + (x[high] - x[low]) * part, y: y[low] + (y[high] - y[low]) * part };
 }
 
 export function readTimetable(feed: Feed): Timetable {
   const paths = feed.paths.map((path) => unpackPath(path));
   const stops = new Map<string, { x: number; y: number }>();
-  const patterns = feed.patterns.map(([path, list]) => {
-    const calls = list.map(([name, metres, minutes, town, arrival], n): Call => {
-      const same = list.filter((other) => other[2] === minutes);
-      const exact = minutes + same.indexOf(list[n]) / same.length;
-      return { name: feed.words[name], metres, minutes, town, exact, arrival };
-    });
-    // Bus bays can share a name with the adjacent railway station.
-    for (const { name, metres, town, arrival } of calls) {
-      if (arrival === undefined && town >= 0 && !stops.has(name)) stops.set(name, along(paths[path], metres));
+  const patterns = feed.patterns.map(([index, list, rail]) => {
+    const path = paths[index];
+    const point = (metres: number) => along(path, metres);
+    const calls: Call[] = [];
+    for (const [name, metres, minutes, town, arrival] of list) {
+      const call: Call = { name: feed.words[name], metres, minutes, town, exact: minutes, arrival };
+      const previous = calls.at(-1);
+      if (!rail && previous) {
+        call.approach = approach(point, previous, call);
+        call.exact = call.approach.departure;
+      }
+      calls.push(call);
+      // Bus bays can share a name with the adjacent railway station.
+      if (!rail && town >= 0 && !stops.has(call.name)) stops.set(call.name, point(metres));
     }
-    return { path: paths[path], calls };
+    return { path, calls, rail };
   });
   const trips = feed.trips.map(([pattern, line, headsign, service, start], n): Trip => {
     const [name, color, text] = feed.lines[line];
-    return { key: String(n), line: name, rail: patterns[pattern].calls[0].arrival !== undefined, color, text, to: feed.words[headsign], start, service: feed.services[service], ...patterns[pattern] };
+    return { key: String(n), line: name, color, text, to: feed.words[headsign], start, service: feed.services[service], ...patterns[pattern] };
   });
   return { version: feed.version, towns: feed.towns, first: Date.parse(feed.first), trips, stops };
 }
@@ -161,24 +177,32 @@ function tripsOn(timetable: Timetable, date: Date) {
   return timetable.trips.flatMap((trip) => {
     const found = [];
     if (trip.service[index] === "1") found.push({ trip, start: trip.start });
-    if (trip.service[index - 1] === "1" && trip.start + (trip.calls.at(-1)?.minutes ?? 0) >= 1440) found.push({ trip, start: trip.start - 1440 });
+    if (trip.service[index - 1] === "1" && trip.start + (trip.calls.at(-1)?.exact ?? 0) >= 1440) found.push({ trip, start: trip.start - 1440 });
     return found;
   });
 }
 
-/**
-Metres driven after some minutes. A bus waits briefly at each stop, then pulls away and brakes.
-*/
+/** Sample a shared profile without integrating frame by frame. */
 function driven(calls: Call[], elapsed: number) {
+  if (elapsed < 0 || elapsed >= calls[calls.length - 1].exact) return;
   const next = calls.findIndex((call) => call.exact > elapsed);
-  if (next <= 0) return undefined;
   const [from, to] = [calls[next - 1], calls[next]];
-  // Trains may spend several minutes at a platform between arrival and departure.
-  const time = (to.arrival ?? to.exact) - from.exact;
-  if (elapsed >= from.exact + time) return to.metres;
-  const wait = to.arrival === undefined ? Math.min(0.25, time * 0.2) : 0;
-  const part = Math.max(0, (elapsed - from.exact - wait) / (time - wait));
-  return from.metres + (to.metres - from.metres) * (part * 0.6 + part * part * (3 - 2 * part) * 0.4);
+  const leg = to.approach;
+  const arrival = leg?.arrival ?? to.arrival ?? to.exact;
+  if (elapsed >= arrival) {
+    const doors = leg ? opening((elapsed - arrival) * 60, (to.exact - elapsed) * 60) : 0;
+    return { metres: to.metres, speed: 0, braking: false, stoppedAt: to.name, doors };
+  }
+  if (leg) {
+    const { distance, speed, braking } = travel(leg, (elapsed - from.exact) * 60);
+    return { metres: from.metres + distance, speed, braking, doors: 0 };
+  }
+  // Trains follow the published arrival and departure times at each platform.
+  const time = arrival - from.exact;
+  const part = (elapsed - from.exact) / time;
+  const metres = from.metres + (to.metres - from.metres) * (part * 0.6 + part * part * (3 - 2 * part) * 0.4);
+  const speed = (to.metres - from.metres) * (0.6 + 2.4 * part * (1 - part)) / (time * 60);
+  return { metres, speed, braking: part > 0.5, doors: 0 };
 }
 
 /** Position a carriage on the curve, without the road lane offset. */
@@ -186,6 +210,38 @@ export function carriage(path: Path, metres: number) {
   const ahead = along(path, metres + 5);
   const behind = along(path, metres - 5);
   return { ...along(path, metres), angle: Math.atan2(ahead.y - behind.y, ahead.x - behind.x) };
+}
+
+/**
+Average the road heading over the length of the bus before applying the lane
+offset. Averaging angles instead of vectors keeps a smooth turn even where
+GTFS doubles back on exactly the same road at a terminus.
+*/
+function roadPosition(path: Path, metres: number) {
+  const { x, y, length } = path;
+  const last = length[length.length - 1];
+  const start = Math.max(0, metres - 6);
+  const end = Math.min(last, metres + 6);
+  let angle = 0;
+  let previous = 0;
+  for (let i = segmentAt(length, start); i + 1 < length.length && length[i] < end; i++) {
+    const heading = Math.atan2(y[i + 1] - y[i], x[i + 1] - x[i]);
+    const change = heading - previous;
+    const turn = Math.atan2(Math.sin(change), Math.cos(change));
+    // For ambiguous U-turns always turn left, towards the opposing lane.
+    previous += turn < -Math.PI + 0.15 ? turn + 2 * Math.PI : turn;
+    angle += previous * (Math.min(end, length[i + 1]) - Math.max(start, length[i]));
+  }
+  angle /= end - start || 1;
+  const span = Math.max(0, Math.min(4, metres, last - metres));
+  const front = along(path, metres + span);
+  const rear = along(path, metres - span);
+  const centre = along(path, metres);
+  return {
+    x: (front.x + 2 * centre.x + rear.x) / 4 + 1.7 * Math.sin(angle),
+    y: (front.y + 2 * centre.y + rear.y) / 4 - 1.7 * Math.cos(angle),
+    angle,
+  };
 }
 
 const onMap = ({ path }: Trip, metres = -1, town?: number) => path.within.some(([from, to, at]) => metres >= from && metres <= to && (town === undefined || at === town));
@@ -201,7 +257,7 @@ export function createPlan(timetable: Timetable, date: Date) {
   const enters = ({ trip, start }: (typeof list)[number], town: number) => {
     const end = trip.calls[trip.calls.length - 1].exact;
     let elapsed = 0;
-    while (elapsed < end && !onMap(trip, driven(trip.calls, elapsed), town)) elapsed += 0.25;
+    while (elapsed < end && !onMap(trip, driven(trip.calls, elapsed)?.metres, town)) elapsed += 0.25;
     return start + elapsed;
   };
   return {
@@ -227,11 +283,10 @@ export function createPlan(timetable: Timetable, date: Date) {
     },
     buses(minute: number): Bus[] {
       return list.flatMap(({ trip, start }) => {
-        const metres = driven(trip.calls, minute - start);
-        if (metres === undefined || trip.path.within.every(([from, to]) => !(metres >= from && metres <= to))) return [];
-        const spot = carriage(trip.path, metres);
-        if (!trip.rail) Object.assign(spot, along(trip.path, metres, 1.7));
-        return { trip, ...spot, metres, elapsed: minute - start };
+        const state = driven(trip.calls, minute - start);
+        if (!state || !onMap(trip, state.metres)) return [];
+        const spot = trip.rail ? carriage(trip.path, state.metres) : roadPosition(trip.path, state.metres);
+        return { trip, ...spot, ...state, elapsed: minute - start };
       });
     },
     /**
@@ -265,4 +320,7 @@ export const isExpress = (line: string) => line.startsWith("X");
 /**
 "Geretsried, Rathaus B11" reads better without the town. Names like "Gelting, Am Bach" lose nothing on a map either.
 */
-export const shortStop = (name: string) => name.replace(/^[^,]+, /, "");
+export const shortStop = (name: string) => {
+  const local = name.replace(/^[^,]+, /, "");
+  return /^(Abzw\.?|Bahnhof|Rathaus|Ortsmitte|Kirche|Schule)$/i.test(local) ? name : local;
+};

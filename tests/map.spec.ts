@@ -40,7 +40,10 @@ test("rides along on the express bus", async ({ page }) => {
   await expect(heading(page)).toHaveText("Bad Tölz");
   await setClock(page, "12.5");
   await page.getByRole("button", { name: /Express bus X970/ }).click();
-  await expect(page.locator(".ride")).toContainText("Express bus");
+  const ride = page.getByRole("article", { name: "Bus" });
+  await expect(ride).toContainText("Express bus");
+  await expect(ride).toContainText(/Estimated speed\s*\d+ km\/h/);
+  await expect(ride).toContainText(/To stop|Departure/);
   await expect(page.locator(".bus.on")).toBeVisible();
 });
 

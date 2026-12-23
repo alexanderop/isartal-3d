@@ -139,6 +139,19 @@ export const wilderness = /* glsl */ `
   }
 `;
 
+// A close tracking camera often passes behind a house. Fade only
+// the foreground in the sightline to the vehicle. View space is centred on
+// the orbit target even with the off-centre projection beside the panel.
+const rideVisibility = `
+  if (uRideDistance > 0.0 && vViewPosition.z < uRideDistance) {
+    vec2 atBus = vViewPosition.xy * uRideDistance / max(0.1, vViewPosition.z);
+    float edge = length(atBus / vec2(7.7, 5.2));
+    float keep = smoothstep(0.98, 1.65, edge);
+    float noise = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584))));
+    if (noise >= keep) discard;
+  }
+`;
+
 /*
 Walls, roofs and windows come from the surface direction, so 11,000 buildings share one material.
 */
@@ -281,9 +294,9 @@ export function buildings(city: City, uniforms: Record<string, IUniform>, shops 
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
-        "#include <common>\nuniform float uNight;\nuniform float uDim;\nuniform vec3 uNightTint;\nvarying vec4 vLook;\nvarying vec2 vShape;\nvarying vec4 vTint;\nvarying vec3 vLocal;",
+        "#include <common>\nuniform float uNight;\nuniform float uDim;\nuniform float uRideDistance;\nuniform vec3 uNightTint;\nvarying vec4 vLook;\nvarying vec2 vShape;\nvarying vec4 vTint;\nvarying vec3 vLocal;",
       )
-      .replace("#include <color_fragment>", facade)
+      .replace("#include <color_fragment>", rideVisibility + facade)
       .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += glow;");
   };
   const mesh = new Mesh(geometry, material);
@@ -559,13 +572,28 @@ export function trees(city: City, keepEvery: number, uniforms: Record<string, IU
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying float vHeight;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvHeight = position.y;");
+      .replace("#include <common>", `#include <common>
+        uniform float uRideDistance;
+        varying float vHeight;
+        varying float vOpacity;`)
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+        vHeight = position.y;
+        vOpacity = 1.0;
+        // Fade whole trees along the line of sight, keeping the crowns intact.
+        if (uRideDistance > 0.0) {
+          vec3 centre = (modelViewMatrix * instanceMatrix * vec4(0.0, 0.5, 0.0, 1.0)).xyz;
+          float width = length(instanceMatrix[0].xyz) * 0.5;
+          if (centre.z > -uRideDistance && centre.z < width) {
+            float clearance = abs(centre.x) - width - 6.0 * max(0.0, -centre.z) / uRideDistance;
+            vOpacity = smoothstep(0.0, 2.5, clearance);
+          }
+        }`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nuniform float uNight;\nuniform float uDim;\nvarying float vHeight;")
+      .replace("#include <common>", "#include <common>\nuniform float uNight;\nuniform float uDim;\nvarying float vOpacity;\nvarying float vHeight;")
       .replace(
         "#include <color_fragment>",
-        "#include <color_fragment>\n" + trunk + "\ndiffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.32, 0.5, 0.75), uNight);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.4))), uDim * 0.25);",
+        `if (vOpacity < 1.0 && fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584)))) >= vOpacity) discard;
+        #include <color_fragment>\n` + trunk + "\ndiffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.32, 0.5, 0.75), uNight);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.4))), uDim * 0.25);",
       );
   };
   const blocks = groupTrees(city, keepEvery);

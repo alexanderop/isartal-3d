@@ -209,7 +209,7 @@ const busTags = useTemplateRef<HTMLButtonElement[]>("busTags");
 const timetable = shallowRef<Timetable>();
 const plan = shallowRef<Plan>();
 const riding = shallowRef<Trip>();
-const ride = ref({ following: false, gone: false });
+const ride = shallowRef({ following: false, gone: false, speed: 0, stoppedAt: undefined as string | undefined, elapsed: 0, metres: 0 });
 const driving = ref<string[]>([]);
 const dayLines = computed(() => plan.value?.lines(town.value) ?? []);
 const lines = computed(() => {
@@ -374,17 +374,29 @@ function updateFlag(view: CityScene) {
 }
 
 /** Line numbers above the buses. The timetable decides which ones are on the road. */
-function updateBuses(view: CityScene) {
+function updateBuses(view: CityScene, height: number) {
   const list = view.buses();
   const names = list.map(({ trip }) => trip.line);
   if (names.join() !== driving.value.join()) driving.value = names;
   if (riding.value) {
     const { key } = riding.value;
-    ride.value = { following: view.following() === key, gone: !list.some(({ trip }) => trip.key === key) };
+    const bus = list.find(({ trip }) => trip.key === key);
+    const following = view.following() === key;
+    const speed = Math.round((bus?.speed ?? 0) * 3.6);
+    // Keep animation in the scene. The panel only needs whole seconds and km/h.
+    const elapsed = Math.floor((bus?.elapsed ?? 0) * 60) / 60;
+    const previous = ride.value;
+    if (previous.following !== following || previous.gone !== !bus || previous.speed !== speed ||
+        previous.stoppedAt !== bus?.stoppedAt || previous.elapsed !== elapsed) {
+      ride.value = { following, gone: !bus, speed, stoppedAt: bus?.stoppedAt, elapsed, metres: bus?.metres ?? 0 };
+    }
   }
   const wanted = view.view().distance < valleyDistance && !opening.value && !openOnly.value && (!filtering.value || category.value === "transport");
+  // Reserve a label for the passenger’s own vehicle even on busy routes.
+  const active = riding.value && list.find(bus => bus.trip === riding.value);
+  const labelled = active ? [active, ...list.filter(bus => bus !== active)] : list;
   busTags.value?.forEach((tag, i) => {
-    const bus = wanted ? list[i] : undefined;
+    const bus = wanted ? labelled[i] : undefined;
     const point = bus && view.project(bus.x, bus.y, 0);
     tag.hidden = !point?.visible;
     if (!bus || !point?.visible) return;
@@ -393,7 +405,9 @@ function updateBuses(view: CityScene) {
     tag.classList.toggle("rail", bus.trip.rail);
     tag.classList.toggle("express", isExpress(bus.trip.line));
     if (tag.textContent !== bus.trip.line) tag.textContent = bus.trip.line;
-    tag.style.transform = `translate(${point.x.toFixed(1)}px, ${(point.y - Math.min(46, 9000 / point.distance)).toFixed(1)}px) translate(-50%, -100%)`;
+    const aboveRoof = bus === active && !bus.trip.rail ? height * 5 / point.distance : 0;
+    const lift = Math.min(46, 9000 / point.distance) + aboveRoof;
+    tag.style.transform = `translate(${point.x.toFixed(1)}px, ${(point.y - lift).toFixed(1)}px) translate(-50%, -100%)`;
   });
 }
 function board(trip: Trip | undefined) {
@@ -448,7 +462,7 @@ function updatePins() {
   updateStreets(view);
   updatePeaks(view);
   updateFlag(view);
-  updateBuses(view);
+  updateBuses(view, clientHeight);
   projectLocation(view, locationDot.value);
   // The panel follows the camera from town to town.
   const here = view.townHere();
@@ -469,7 +483,8 @@ function updatePins() {
     const place = placeById.value.get(pin.dataset.id ?? "");
     if (!place) return [];
     const point = view.project(place.x, place.y, place.top + 1);
-    const visible = distance < valleyDistance && point.visible && shown.value.has(place);
+    const visible = distance < valleyDistance && point.visible && shown.value.has(place) &&
+      !(ride.value.following && riding.value && !riding.value.rail && distance < 80);
     pin.hidden = !visible;
     if (!visible) return [];
     const chosen = place === selected.value;
@@ -888,6 +903,7 @@ async function start() {
     streets = [...city.streets];
     measureNames();
     resize();
+    if (liveClock.value) returnToNow();
     view.setSun(sunAt(atHour(today.value, hour.value)));
     view.setHour(hour.value);
     void addMountains(view);
