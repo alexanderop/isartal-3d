@@ -30,6 +30,10 @@ A town ends where the ones above it in the list begin, so keep the order.
 
 The MVV feed covers about three months. A GitHub Action rebuilds the timetable every month.
 
+## Release
+
+Every push to `main` is checked and published to GitHub Pages: https://alexanderop.github.io/isartal-3d/
+
 ## How it fits together
 
 - `src/map/CityMap.vue` is the page: search, panel, pins, links. `scene.ts` owns the camera and the frame.

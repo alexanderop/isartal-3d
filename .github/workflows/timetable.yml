@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write # commit the new buses.json
+      actions: write # start the release afterwards
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,3 +44,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(data): refresh the bus timetable" -- src/data/buses.json
           git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          # Pushes made with this token start no workflow, so the release is started by hand.
+          GH_TOKEN="$TOKEN" gh workflow run ci.yml --ref "$GITHUB_REF_NAME"

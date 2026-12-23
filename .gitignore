@@ -1,6 +1,5 @@
 node_modules
 dist
 .cache
-.wrangler
 test-results
 playwright-report
