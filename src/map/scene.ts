@@ -4,6 +4,7 @@ import {
   DirectionalLight,
   Fog,
   HemisphereLight,
+  InstancedMesh,
   MathUtils,
   Mesh,
   MeshStandardMaterial,
@@ -20,6 +21,7 @@ import {
 } from "three";
 import { MapControls } from "three/addons/controls/MapControls.js";
 import { lift, type Alps, type Peak } from "./alps";
+import type { Frame, Miniature } from "./miniatures/types";
 import type { Bus, Plan } from "./buses";
 import type { City } from "./city";
 import { present, type Past } from "./history";
@@ -30,7 +32,7 @@ import { createAlps } from "./mountains";
 import { createLoop, createPast, landTexture } from "./past";
 import { createSky, lightDirection, weatherLook, type Look } from "./sky";
 import type { Weather } from "./weather";
-import type { Sun } from "./sun";
+import { atHour, sunAt, type Sun } from "./sun";
 import { createCloseup, createTown, type Town } from "./town";
 import { distantGround } from "./ground";
 import { terrain } from "./meshes";
@@ -91,6 +93,8 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
 
   const uniforms = {
     uNight: { value: 0 },
+    uHour: { value: 12 },
+    uSeason: { value: 1 },
     uDim: { value: 0 },
     uRideDistance: { value: 0 },
     // From afar, real houses are specks. They grow with distance and shrink back to true height up close.
@@ -109,6 +113,28 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
   const closeup = createCloseup();
   const world = createWorld();
   const towns: Town[] = [];
+  const atlases = new Map<City, Atlas>();
+  let miniatures: Miniature[] = [];
+  let loadingScenes: Promise<void> | undefined;
+  let disposed = false;
+  let action: { id: string; start: number; paused?: number; date: Date; hour: number } | undefined;
+  let trackAction = false;
+  let day = new Date();
+  function loadScenes() {
+    loadingScenes ??= import("./miniatures/index").then(({ createMiniatures }) => {
+      if (disposed) return;
+      miniatures = createMiniatures(world);
+      for (const item of miniatures) {
+        for (const [model, places] of atlases) item.add?.(model, places);
+        scene.add(item.group);
+      }
+      render();
+    }).catch(error => {
+      loadingScenes = undefined;
+      throw error;
+    });
+    return loadingScenes;
+  }
   const bounds = valleyBounds(destinations);
   const distant = new Map<string, ReturnType<typeof terrain>>();
   const identity = (city: City) => city.offset.join(",");
@@ -127,6 +153,8 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     world.add(next);
     towns.push(town);
     life.settle(next, atlas.places);
+    atlases.set(next, atlas);
+    for (const item of miniatures) item.add?.(next, atlas);
     if (sunlight) town.setNight(sunlight.look.night);
     shadowed.setX(Infinity);
     scene.add(town.group);
@@ -320,21 +348,52 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
   function live(now: number) {
     const shown = uniforms.uYear.value > present;
     life.group.visible = shown;
+    for (const item of miniatures) item.group.visible = shown;
     if (!shown) {
       uniforms.uRideDistance.value = 0;
       onRoad = [];
       return undefined;
     }
-    const hour = clock.hour + (now - clock.set) / 3_600_000;
+    const playback = action && { id: action.id, elapsed: action.paused ?? Math.max(0, (now - action.start) / 1000) };
+    const date = action?.date ?? day;
+    const hour = action && playback ? action.hour + playback.elapsed / 3600 : clock.hour + (now - clock.set) / 3_600_000;
+    uniforms.uHour.value = hour;
+    uniforms.uSeason.value = date.getMonth() + 1;
+    if (playback?.id === "seasons") {
+      const t = Math.min(48, playback.elapsed);
+      uniforms.uSeason.value = 1 + t / 4;
+      uniforms.uHour.value = 6 + t / 3;
+      const preview = new Date(day);
+      preview.setMonth(0, 15 + Math.floor(t * 365 / 48));
+      api.setSun(sunAt(atHour(preview, uniforms.uHour.value)), false);
+    }
     onRoad = busesAt(hour);
     if (followed) follow(now);
     const here = view();
+    const sample: Frame = {
+      view: here, date, hour, seconds: hour * 3600, night: uniforms.uNight.value,
+      plan, saver: !detail.people, reduced: reduced.matches,
+      buses: action?.id === "transfer" ? [...onRoad] : onRoad,
+      action: playback,
+    };
+    let active = false;
+    for (const item of miniatures) {
+      if (item.update(sample)) active = true;
+    }
+    const focus = sample.focus ?? (action?.id === "fire" ? sample.emergency ?? { x: 1937, y: -2254 } : undefined);
+    if (action && trackAction && focus && !flight && !followed) {
+      const shift = new Vector3(focus.x, world.heightAt(focus.x, focus.y) - depth, -focus.y).sub(controls.target);
+      controls.target.add(shift);
+      camera.position.add(shift);
+    }
     // Give the selected vehicle the first detailed slot at busy stations.
     const passenger = followed ? onRoad.find(bus => bus.trip.key === followed) : undefined;
-    uniforms.uRideDistance.value = passenger && !passenger.trip.rail && !flight && here.distance < 90 ? here.distance : 0;
-    life.drive(passenger ? [passenger, ...onRoad.filter(bus => bus !== passenger)] : onRoad, here);
+    const closeup = (passenger && !passenger.trip.rail) || (action && trackAction);
+    uniforms.uRideDistance.value = closeup && !flight && here.distance < 90 ? here.distance : 0;
+    life.drive(passenger ? [passenger, ...onRoad.filter(bus => bus !== passenger)] : sample.buses, here);
     const people = life.walk(here, hour, now / 1000, detail.people);
-    return pace(people > 0 || Boolean(followed) || here.distance < 2500, people + onRoad.length > 0);
+    if (action && action.paused === undefined) return reduced.matches || sample.saver ? 50 : 33;
+    return pace(people > 0 || Boolean(followed) || here.distance < 2500, active || people + onRoad.length > 0);
   }
   /**
   Thirty pictures a second up close. From afar, a few are enough and save battery.
@@ -398,12 +457,14 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
   controls.addEventListener("change", render);
   controls.addEventListener("start", () => {
     flight = undefined;
+    trackAction = false;
     drifting = 0;
     render();
   });
   canvas.addEventListener("keydown", (event) => {
     if (!event.key.startsWith("Arrow")) return;
     flight = undefined;
+    trackAction = false;
     drifting = 0;
     autoTurn = false;
     if (!event.shiftKey && !event.ctrlKey && !event.metaKey) followed = undefined;
@@ -495,6 +556,24 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
       drifting = reduced.matches ? 0 : speed;
       render();
     },
+    loadScenes,
+    setDay(date: Date) { day = date; },
+    playScene(id?: string, seconds = 0, hold = false) {
+      // A replay has its own clock. Closing it restores the visitor's time and date.
+      if (id) {
+        const date = new Date(day);
+        if (["swim", "sail", "raft", "farm", "festival", "football", "tennis", "cycle"].includes(id)) date.setMonth(6, 15);
+        if (id === "advent") date.setMonth(11, 15);
+        const hour = id === "market" ? 10 : id === "festival" ? 17 : id === "advent" ? 16 : 12;
+        action = { id, date, hour, start: performance.now() - seconds * 1000, paused: hold ? seconds : undefined };
+        api.setSun(sunAt(atHour(date, hour)));
+      } else {
+        action = undefined;
+        api.setSun(sunAt(atHour(day, clock.hour)));
+      }
+      trackAction = Boolean(action);
+      render();
+    },
     setPlan(next: Plan) {
       plan = next;
       render();
@@ -552,6 +631,8 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
       }
       world.remove(target);
       life.remove(target);
+      atlases.delete(target);
+      for (const item of miniatures) item.remove?.(target);
       scene.remove(town.group);
       town.dispose();
       shadowed.setX(Infinity);
@@ -601,7 +682,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
       reflected.altitude = Infinity;
       if (sunlight) api.setSun(sunlight.sun);
     },
-    setSun(position: Sun) {
+    setSun(position: Sun, redraw = true) {
       const look = weatherLook(position.altitude, weather);
       const direction = lightDirection(position);
       // A quarter of a degree is less than the eye catches, and shadows are the costly part.
@@ -618,7 +699,7 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
       sky.set(look, position, weather?.clouds);
       mountains?.set(look, direction);
       scene.environmentIntensity = look.environment;
-      render();
+      if (redraw) render();
     },
     /**
     Tints buildings, given per town, and fades all others.
@@ -642,6 +723,10 @@ export function createScene(canvas: HTMLCanvasElement, city: City, atlas: Atlas,
     dispose() {
       cancelAnimationFrame(frame);
       clearTimeout(pulse);
+      disposed = true;
+      for (const item of miniatures) item.group.traverse(object => {
+        if (object instanceof InstancedMesh) object.dispose();
+      });
       life.dispose();
       controls.dispose();
       scene.traverse((object) => {

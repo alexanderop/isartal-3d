@@ -566,6 +566,11 @@ def benches(elements):
 def atlas_json(key, atlas, found, updated):
     prefix = "" if key == KEYS[0] else f"{key}-"
     places, retired = assign_ids(found, atlas, prefix)
+    # The organiser corrects the older Wednesday entry in OSM.
+    # https://www.procitgeretsried.de/wochenmarkt-in-geretsried/
+    for place in places:
+        if place.get("osm") == "node/8108498675" and place.get("hours") == "We 07:30-12:00":
+            place["hours"] = "Tu 07:30-12:30"
     result = {**atlas, "placesUpdated": updated, "places": places}
     if retired:
         result["retired"] = retired

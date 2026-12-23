@@ -16,6 +16,7 @@ import {
   type IUniform,
 } from "three";
 import type { City } from "./city";
+import { present } from "./history";
 
 /**
 Stable pseudo-random number between 0 and 1.
@@ -187,6 +188,19 @@ const facade = /* glsl */ `
   vec2 room = floor(cell);
   float lit = step(0.55, fract(sin(dot(room, vec2(12.9898, 78.233)) + seed * 91.7) * 43758.5453));
   lit = mix(0.45, lit, detail);
+  // Stagger wake-up, homecoming and bedtime. A few night owls stay up
+  // past midnight. Seed households by floor and pairs of adjacent rooms.
+  float modern = step(${present + 1}.0, uYear);
+  float household = fract(dot(floor(room / vec2(2.0, 1.0)), vec2(0.38197, 0.61803)) + seed * 31.7);
+  float wake = 5.2 + household * 3.0;
+  float home = 15.0 + fract(household * 5.7) * 4.7;
+  float sleepAt = 20.7 + fract(household * 7.1) * 4.4;
+  float morning = smoothstep(wake, wake + 0.1, uHour) * (1.0 - smoothstep(wake + 1.6, wake + 1.8, uHour));
+  float evening = smoothstep(home, home + 0.1, uHour) + 1.0 - smoothstep(1.1, 1.2, uHour);
+  float lateHour = uHour + 24.0 * (1.0 - step(2.0, uHour));
+  float awake = morning + evening * (1.0 - smoothstep(sleepAt, sleepAt + 0.08, lateHour));
+  lit *= mix(1.0, mix(0.08, awake, detail), modern * (1.0 - church));
+  float shopLight = 0.0;
 
   // Only the ground floor gets doors and shopfronts. Use metres from the
   // wall base so the sidewalk and the threshold meet on sloping terrain.
@@ -207,10 +221,19 @@ const facade = /* glsl */ `
     plaster = mix(plaster, mix(vec3(0.20, 0.21, 0.21), signColor, fascia), store * detail);
     plaster = mix(plaster, entrance, door * detail);
     window = mix(window, mix(mix(window, displayPane, store), glass, door), detail);
-    lit = mix(lit, 0.82, store * detail);
+    // A staged daily routine, independent of the verified hours in the place panel.
+    float starts = 7.0 + 2.0 * seed;
+    float ends = 18.0 + 2.0 * fract(seed * 13.0);
+    float trading = smoothstep(starts, starts + 0.12, uHour) * (1.0 - smoothstep(ends, ends + 0.12, uHour));
+    float shutter = store * modern * detail * displayPane * (1.0 - door) * step(2.55 * trading, height);
+    plaster = mix(plaster, vec3(0.24, 0.27, 0.29) * (0.9 + 0.1 * cos(height * 42.0)), shutter);
+    window *= 1.0 - shutter;
+    shopLight = modern * trading * store * detail;
+    lit = mix(lit, 0.82 * mix(1.0, trading, modern), store * detail);
   }
 
   plaster = mix(plaster, vTint.rgb, vTint.a * 0.8);
+  cover = mix(cover, vec3(0.73, 0.79, 0.86), uPalette.z * smoothstep(0.48, 0.95, up) * (0.75 + 0.20 * seed));
   cover = mix(cover, vTint.rgb, vTint.a * mix(0.8, 0.65, uNight));
   vec3 wall = mix(plaster, vec3(0.09, 0.12, 0.17), window * 0.72);
   wall *= mix(0.62, 1.0, smoothstep(-1.0, 5.0, height));
@@ -221,7 +244,7 @@ const facade = /* glsl */ `
   diffuseColor.rgb = surfaceColor;
   // At dusk every room has its own moment to switch the light on.
   float moment = mix(0.5, fract(lit + sin(dot(room, vec2(39.35, 11.13)) + seed * 47.3) * 9631.7), detail) * 0.8;
-  float lamp = smoothstep(moment, moment + 0.2, uNight);
+  float lamp = max(0.26 * shopLight, smoothstep(moment, moment + 0.2, uNight));
   vec3 glow = window * lit * vec3(1.0, 0.62, 0.26) * lamp * mix(3.4, 1.6, detail) * (1.0 - uDim * 0.75 * (1.0 - vTint.a));
   glow += vTint.rgb * vTint.a * (0.42 - 0.38 * dot(vTint.rgb, vec3(0.3, 0.6, 0.1)));
 `;
@@ -294,7 +317,7 @@ export function buildings(city: City, uniforms: Record<string, IUniform>, shops 
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
-        "#include <common>\nuniform float uNight;\nuniform float uDim;\nuniform float uRideDistance;\nuniform vec3 uNightTint;\nvarying vec4 vLook;\nvarying vec2 vShape;\nvarying vec4 vTint;\nvarying vec3 vLocal;",
+        "#include <common>\nuniform float uNight;\nuniform float uDim;\nuniform float uRideDistance;\nuniform vec3 uNightTint;\nuniform float uHour;\nuniform float uYear;\nuniform vec3 uPalette;\nvarying vec4 vLook;\nvarying vec2 vShape;\nvarying vec4 vTint;\nvarying vec3 vLocal;",
       )
       .replace("#include <color_fragment>", rideVisibility + facade)
       .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += glow;");
@@ -567,6 +590,10 @@ export function trees(city: City, keepEvery: number, uniforms: Record<string, IU
     leafy: solid([[0.03, 0], [0.03, 0.17], [0.42, 0.32], [0.47, 0.58], [0.3, 0.86], [0, 1]], 7),
   };
   const material = new MeshStandardMaterial({ roughness: 1, flatShading: true });
+  for (const [kind, shape] of Object.entries(shapes)) {
+    const leaf = new Uint8Array(shape.getAttribute("position").count);
+    shape.setAttribute("leaf", new BufferAttribute(leaf.fill(kind === "leafy" ? 1 : 0), 1));
+  }
   // The bottom of every tree is its trunk.
   const trunk = "diffuseColor.rgb = mix(vec3(0.13, 0.09, 0.06), diffuseColor.rgb, smoothstep(0.1, 0.2, vHeight));";
   material.onBeforeCompile = (shader) => {
@@ -574,9 +601,18 @@ export function trees(city: City, keepEvery: number, uniforms: Record<string, IU
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>
         uniform float uRideDistance;
+        attribute float leaf;
+        uniform vec3 uPalette;
         varying float vHeight;
         varying float vOpacity;`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>
+        float tone = fract(dot(instanceMatrix[3].xz, vec2(0.1731, 0.437)));
+        vec3 autumn = mix(vec3(0.46, 0.075, 0.014), vec3(0.84, 0.46, 0.05), tone);
+        vColor.rgb = mix(vColor.rgb, autumn, leaf * uPalette.y * (0.68 + 0.32 * tone));
+        vec3 blossom = mix(vec3(0.55, 0.69, 0.14), vec3(1.0, 0.68, 0.74), step(0.80, tone));
+        vColor.rgb = mix(vColor.rgb, blossom, leaf * uPalette.x * (0.26 + 0.58 * step(0.80, tone)));
+        float snow = smoothstep(0.16, 0.88, position.y) * (0.70 + 0.23 * tone);
+        vColor.rgb = mix(vColor.rgb, vec3(0.76, 0.81, 0.88), uPalette.z * snow);
         vHeight = position.y;
         vOpacity = 1.0;
         // Fade whole trees along the line of sight, keeping the crowns intact.

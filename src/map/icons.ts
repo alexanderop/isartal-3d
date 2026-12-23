@@ -1,5 +1,7 @@
 // Outlines from Lucide (ISC licence), one path per icon.
 export const icons = {
+  siren: "M5 18v-6a7 7 0 0 1 14 0v6M3 18h18v3H3zM12 1v1M2 5l2 1m16 0 2-1M9 13v-1a3 3 0 0 1 3-3",
+  miniature: "M2 17l10 5 10-5M2 13l10 5 10-5-5-2M7 11 2 13M7 12V6l5-4 5 4v6l-5 2zM12 14V9l5-3M7 6l5 3",
   hide: "M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5",
   restore: "M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5",
   share: "M12 16V3m-5 5 5-5 5 5M5 12H4a1 1 0 0 0-1 1v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a1 1 0 0 0-1-1h-1",

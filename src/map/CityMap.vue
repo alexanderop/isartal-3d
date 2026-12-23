@@ -10,6 +10,8 @@ import SheetHandle from "./SheetHandle.vue";
 import StoryTour from "./StoryTour.vue";
 import SunClock from "./SunClock.vue";
 import TimeMachine from "./TimeMachine.vue";
+import Miniatures from "./Miniatures.vue";
+import type { Visit } from "./miniatures/scenes";
 import TownMenu from "./TownMenu.vue";
 import { lift, loadAlps, type Peak } from "./alps";
 import { createPlan, isExpress, loadTimetable, stopAt, type Plan, type Timetable, type Trip } from "./buses";
@@ -109,7 +111,6 @@ const scene = shallowRef<CityScene>();
 const { enabled: weatherOn, weather, failed: weatherFailed } = useWeather(
   () => liveClock.value && !stop.value, () => places.value,
 );
-watch(weather, (report) => scene.value?.setWeather(report), { flush: "post" });
 const saverKey = "isartal.battery";
 let choice: string | null = null;
 try {
@@ -131,6 +132,68 @@ function toggleSaver() {
 watch(saver, (enabled) => scene.value?.setSaver(enabled));
 let streets: Street[] = [];
 const cities = new Map<string, City>();
+const miniature = shallowRef<Visit>();
+watch([weather, miniature], ([report, visit]) => scene.value?.setWeather(visit ? undefined : report), { flush: "post" });
+const sceneTime = ref(0);
+const paused = ref(false);
+let transit: Promise<void> | undefined;
+let started = 0;
+function seekScene(seconds: number, hold: boolean) {
+  const visit = miniature.value;
+  if (!visit || arriving.value) return;
+  clearTimeout(sceneTimer);
+  paused.value = hold;
+  sceneTime.value = seconds;
+  started = performance.now() - seconds * 1000;
+  scene.value?.playScene(visit.id, seconds, hold);
+  if (!hold) sceneTimer = setTimeout(endScene, (visit.duration - seconds) * 1000);
+}
+let sceneTimer: ReturnType<typeof setTimeout> | undefined;
+function endScene() {
+  clearTimeout(sceneTimer);
+  if (!miniature.value) return;
+  miniature.value = undefined;
+  scene.value?.playScene();
+  arriving.value = "";
+}
+async function chooseScene(visit: Visit) {
+  const view = scene.value;
+  if (!view) return;
+  opening.value = false;
+  query.value = "";
+  category.value = undefined;
+  openOnly.value = false;
+  expanded.value = false;
+  getOff();
+  if (town.value !== visit.town) previousTowns.value.push(town.value);
+  town.value = visit.town;
+  miniature.value = visit;
+  sceneTime.value = 0;
+  paused.value = calm.value;
+  arriving.value = info.value.name;
+  remember();
+  try {
+    const required = [visit.town, ...(visit.nearby ?? [])];
+    await Promise.all([view.loadScenes(), ...required.map(bring)]);
+    if (visit.id === "transfer") await transit;
+    if (miniature.value !== visit || loading.signal.aborted) return;
+    if (visit.id === "transfer" && !plan.value) throw new Error("Missing timetable");
+    if (!required.every(key => cities.has(key))) throw new Error("Missing town model");
+    const duration = calm.value ? 0 : 1600;
+    view.fly({ ...visit.view, distance: narrow.value ? visit.phone : visit.view.distance }, duration);
+    const begin = () => {
+      if (miniature.value !== visit) return;
+      arriving.value = "";
+      seekScene(calm.value ? Math.floor(visit.duration * 0.45) : 0, calm.value);
+    };
+    if (duration) sceneTimer = setTimeout(begin, duration);
+    else begin();
+  } catch {
+    if (miniature.value !== visit) return;
+    endScene();
+    announce(tr("Could not load the scene.", "Szene konnte nicht geladen werden."));
+  }
+}
 const arrivals = new Map<string, Promise<void>>();
 const arriving = ref("");
 const terrainFiles = import.meta.glob<string>("../../.cache/valley/*.bin", { query: "?url", import: "default", eager: true });
@@ -157,7 +220,7 @@ function bringNearby(view: CityScene) {
     if (here.distance > 15_000 || distanceToOutline(key, here.x, here.y) < here.distance * 1.5) void landscape(view, key);
   }
   if (here.distance >= valleyDistance) return;
-  const route = riding.value?.path.within.map(([, , place]) => timetable.value?.towns[place] ?? first.key) ?? [];
+  const route = miniature.value ? [miniature.value.town, ...(miniature.value.nearby ?? [])] : riding.value?.path.within.map(([, , place]) => timetable.value?.towns[place] ?? first.key) ?? [];
   const keep = residentTowns(here, narrow.value, cities, town.value, route);
   for (const key of keep) if (!arrivals.has(key)) void bring(key);
   if (!cities.has(town.value)) return;
@@ -391,7 +454,7 @@ function updateBuses(view: CityScene, height: number) {
       ride.value = { following, gone: !bus, speed, stoppedAt: bus?.stoppedAt, elapsed, metres: bus?.metres ?? 0 };
     }
   }
-  const wanted = view.view().distance < valleyDistance && !opening.value && !openOnly.value && (!filtering.value || category.value === "transport");
+  const wanted = !miniature.value && view.view().distance < valleyDistance && !opening.value && !openOnly.value && (!filtering.value || category.value === "transport");
   // Reserve a label for the passenger’s own vehicle even on busy routes.
   const active = riding.value && list.find(bus => bus.trip === riding.value);
   const labelled = active ? [active, ...list.filter(bus => bus !== active)] : list;
@@ -411,6 +474,7 @@ function updateBuses(view: CityScene, height: number) {
   });
 }
 function board(trip: Trip | undefined) {
+  endScene();
   if (!trip) return;
   opening.value = false;
   selected.value = category.value = undefined;
@@ -442,6 +506,7 @@ function boardLine({ name, next }: { name: string; next: { trip: Trip; minute: n
   void nextTick(() => board(next.trip));
 }
 function getOff() {
+  endScene();
   inspection.value = undefined;
   riding.value = undefined;
   scene.value?.follow(undefined);
@@ -455,6 +520,9 @@ function updatePins() {
     .map(element => element.getBoundingClientRect())
     .filter(box => box.width && box.height);
   if (!choice && !saver.value && struggling(performance.now(), view.flying() && !document.hidden)) saver.value = true;
+  if (miniature.value && !paused.value && !arriving.value) {
+    sceneTime.value = Math.min(miniature.value.duration, Math.floor((performance.now() - started) / 1000));
+  }
   const camera = view.view();
   townMenu.value?.update(camera);
   const { heading: turn, distance } = camera;
@@ -466,7 +534,7 @@ function updatePins() {
   projectLocation(view, locationDot.value);
   // The panel follows the camera from town to town.
   const here = view.townHere();
-  if (here && !arriving.value && !stop.value && distance < valleyDistance) {
+  if (here && !miniature.value && !arriving.value && !stop.value && distance < valleyDistance) {
     // Older models already contain some of the adjacent forest and floodplain.
     const inside = distanceToOutline(town.value, camera.x, camera.y) === 0;
     if (!inside) town.value = [...cities].find(([, city]) => city === here)?.[0] ?? town.value;
@@ -483,7 +551,7 @@ function updatePins() {
     const place = placeById.value.get(pin.dataset.id ?? "");
     if (!place) return [];
     const point = view.project(place.x, place.y, place.top + 1);
-    const visible = distance < valleyDistance && point.visible && shown.value.has(place) &&
+    const visible = !miniature.value && distance < valleyDistance && point.visible && shown.value.has(place) &&
       !(ride.value.following && riding.value && !riding.value.rail && distance < 80);
     pin.hidden = !visible;
     if (!visible) return [];
@@ -607,7 +675,7 @@ function select(place: Place) {
 // Only explicit town choices belong in the trail. Panning and bus rides
 // can cross the same boundary repeatedly.
 const previousTowns = ref<string[]>([]);
-const hasDetail = computed(() => Boolean(inspection.value || riding.value || selected.value || filtering.value));
+const hasDetail = computed(() => Boolean(miniature.value || inspection.value || riding.value || selected.value || filtering.value));
 const canGoBack = computed(() => Boolean(stop.value) || hasDetail.value || previousTowns.value.length > 0 || town.value !== first.key);
 function headerBack() {
   if (stop.value) return leave();
@@ -635,10 +703,12 @@ async function travel(key: string, record = true) {
   if (results.value.length) frame(results.value);
   else scene.value.fly(home(), 3200);
 }
+watch(filtering, value => { if (value) endScene(); });
 watch(parser, () => {
   if (openOnly.value && !selected.value) frame(results.value);
 });
 function toggleOpen() {
+  endScene();
   opening.value = false;
   openOnly.value = !openOnly.value;
   remember();
@@ -661,6 +731,7 @@ function restoreFocus(selector: string) {
   else search.value?.focus();
 }
 function back() {
+  if (miniature.value) return endScene();
   if (inspection.value) {
     inspection.value = undefined;
     expanded.value = filtering.value;
@@ -799,13 +870,14 @@ watch(refDebounced(query, 450), (text) => {
 watch([shown, hovered, peaks], () => scene.value?.render());
 watch(year, (value) => scene.value?.setYear(value >= present ? 9999 : value));
 watch(today, (date) => {
+  scene.value?.setDay(date);
   if (!timetable.value) return;
   plan.value = createPlan(timetable.value, date);
   scene.value?.setPlan(plan.value);
 });
 watch(hour, (value) => {
   scene.value?.setHour(value);
-  scene.value?.setSun(sunAt(atHour(today.value, value)));
+  if (!miniature.value) scene.value?.setSun(sunAt(atHour(today.value, value)));
 });
 
 const tap = buildingTap();
@@ -921,14 +993,19 @@ async function start() {
     if (liveClock.value) returnToNow();
     view.setSun(sunAt(atHour(today.value, hour.value)));
     view.setHour(hour.value);
+    view.setDay(today.value);
     void addMountains(view);
-    const transit = addBuses(view);
+    transit = addBuses(view);
     void addDetails(view, city);
     const linked = selected.value || filtering.value || linkedRide;
     // The first look goes south along the Isar to the Alps. Then the camera rises over the town.
     view.fly(linked ? home() : { x: 1000, y: -300, distance: 2300, tilt: 8, heading: 188 }, 0);
     showBuildings();
     state.value = "ready";
+    // Let the first interactive frame paint before loading the miniature world.
+    requestAnimationFrame(() => {
+      if (!loading.signal.aborted) void view.loadScenes().catch(error => console.error(error));
+    });
     // A link can lead straight into another town.
     if (arriving.value) await bring(town.value);
     if (linkedRide) await transit;
@@ -1042,6 +1119,7 @@ onMounted(() => {
   void start();
 });
 onBeforeUnmount(() => {
+  clearTimeout(sceneTimer);
   loading.abort();
   cancelAnimationFrame(growth);
   scene.value?.dispose();
@@ -1055,7 +1133,7 @@ onBeforeUnmount(() => {
       @pointermove="tap.move" @pointercancel="tap.cancel" @pointerup="inspect" @keydown.enter.prevent="inspect()"
       @keydown="mapKey"
       :aria-description="tr('Shift and arrows rotate or tilt. Plus and minus zoom. Enter inspects the centre. Slash opens search.', 'Umschalt und Pfeiltasten drehen oder neigen die Karte. Plus und Minus zoomen. Eingabe erkundet die Mitte. Schrägstrich öffnet die Suche.')" />
-    <div v-if="weather && (weather.conditions === 'snow' || weather.conditions === 'rain')" aria-hidden="true"
+    <div v-if="!miniature && weather && (weather.conditions === 'snow' || weather.conditions === 'rain')" aria-hidden="true"
       class="precipitation" :class="[weather.conditions, { still: saver }]" />
     <!-- The panel lists the same places for keyboards and screen readers. -->
     <div
@@ -1129,6 +1207,10 @@ onBeforeUnmount(() => {
         />
         <button v-if="query" :aria-label="tr('Clear search', 'Suche löschen')" @click="query = ''; search?.focus()"><CityIcon name="close" /></button>
       </label>
+
+      <Miniatures v-if="!riding && !inspection && !selected && !filtering" :active="miniature"
+        :time="sceneTime" :paused="paused" @seek="seekScene"
+        :busy="state !== 'ready' || !!arriving" @choose="chooseScene" @end="endScene" />
 
       <BusRide v-if="riding" :trip="riding" :minute="hour * 60" v-bind="ride" @leave="back" @follow="board(riding)">
         <BusLines :lines="lines" :current="riding.line" @board="boardLine" />
@@ -1257,7 +1339,7 @@ onBeforeUnmount(() => {
       </button>
       <button :aria-label="tr('Share', 'Teilen')" :title="tr('Share', 'Teilen')" @click="shareSelection"><CityIcon name="share" /></button>
       <button class="battery" :aria-pressed="saver" :aria-label="tr('Battery saver', 'Energiesparmodus')" :title="tr('Battery saver', 'Energiesparmodus')" @click="toggleSaver"><CityIcon name="battery" /></button>
-      <button class="time" :aria-label="tr('Time of day', 'Uhrzeit')" :aria-expanded="clockOpen" @click="clockOpen = !clockOpen"><CityIcon name="clock" /></button>
+      <button v-if="!miniature" class="time" :aria-label="tr('Time of day', 'Uhrzeit')" :aria-expanded="clockOpen" @click="clockOpen = !clockOpen"><CityIcon name="clock" /></button>
       <button :aria-label="tr('Face north', 'Nach Norden ausrichten')" @click="scene?.fly({ heading: 0 }, 700)">
         <svg viewBox="0 0 24 24" aria-hidden="true" class="needle" :style="{ rotate: `${-heading}deg` }"><path d="M12 2.5 16 12H8Z" /><path d="M12 21.5 8 12h8Z" /></svg>
       </button>
@@ -1266,7 +1348,7 @@ onBeforeUnmount(() => {
     </div>
 
     <TimeMachine v-if="stop && state === 'ready'" :model-value="year" @update:model-value="setYear" />
-    <SunClock v-if="state === 'ready'" :class="{ open: clockOpen, spare: stop }" :day="today" :model-value="hour" @update:model-value="setHour" @now="returnToNow">
+    <SunClock v-if="state === 'ready' && !miniature" :class="{ open: clockOpen, spare: stop }" :day="today" :model-value="hour" @update:model-value="setHour" @now="returnToNow">
       <button v-if="liveClock && !stop" class="weather" :aria-pressed="weatherOn"
         :aria-label="tr('Current weather', 'Aktuelles Wetter')" @click="weatherOn = !weatherOn">
         <span aria-live="polite">{{ weather ? weatherLabel(weather) : weatherFailed ? tr("Unavailable", "Nicht verfügbar") : weatherOn ? "…" : tr("Weather", "Wetter") }}</span>

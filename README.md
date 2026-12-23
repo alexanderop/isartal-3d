@@ -17,6 +17,12 @@ choose a place or street. Tap a building, or press Enter with the map focused,
 to inspect it. Opening hours follow the map clock in Bavaria. A missing or
 unreadable schedule cannot qualify a place for **Open now**.
 
+Choose **Miniature world** to watch a staged scene. The scene has its own clock.
+Pause or drag the timeline to explore it, then close it to restore map time.
+With reduced motion enabled, scenes open on a still frame and wait for Play.
+Ambient activity follows the map clock. Traffic signals, shop lights and
+people’s routines are illustrative. The timetable still drives scheduled transit.
+
 The browser language sets the first view. Use the language button in the
 expanded panel to switch. **Share** opens the phone share sheet or copies
 a link. The build produces a preview page per town and language. A ride link

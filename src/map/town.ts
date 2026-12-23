@@ -7,11 +7,22 @@ import { createGround, type Patch, type Theme } from "./ground";
 import { buildings, plinth, roads, terrain, trees, wilderness } from "./meshes";
 
 export interface Shared {
-  uniforms: Record<"uNight" | "uDim" | "uRise" | "uYear", IUniform<number>> & Record<string, IUniform>;
+  uniforms: Record<"uNight" | "uDim" | "uRise" | "uYear" | "uSeason" | "uHour", IUniform<number>> & Record<string, IUniform>;
   lampUniforms: Record<string, IUniform>;
   treeStep: number;
   anisotropy: number;
   textureSize: number;
+}
+
+// x = spring blossom, y = autumn colour, z = frost. Summer uses the original
+// survey colours. December wraps continuously into January during the tour.
+export function seasonalPalette(month: number, year: number, target = new Vector3()) {
+  if (year <= present) return target.set(0, 0, 0);
+  const peak = (distance: number, width: number) => {
+    const t = Math.max(0, 1 - distance / width);
+    return t * t * (3 - 2 * t);
+  };
+  return target.set(peak(Math.abs(month - 4.4), 1.8), peak(Math.abs(month - 10.3), 2), peak(Math.min(month - 1, 13 - month), 2.4));
 }
 
 const themes = ["day", "night"] as const;
@@ -42,7 +53,13 @@ export function createTown(city: City, { uniforms, lampUniforms, treeStep, aniso
   const nowhere = new DataTexture(new Uint8Array(2), 1, 1, RGFormat);
   nowhere.needsUpdate = true;
   const pastUniforms = { uYear: uniforms.uYear, uLand: { value: nowhere } };
+  const palette = new Vector3();
+  const uPalette = {
+    get value() { return seasonalPalette(uniforms.uSeason.value, uniforms.uYear.value, palette); },
+  };
+  const townUniforms = { ...uniforms, uPalette };
   const soilUniforms = {
+    uPalette,
     uDetail: { value: closeup.textures.day },
     uDetailNight: { value: closeup.textures.night },
     uMapNight: { value: day },
@@ -57,14 +74,36 @@ export function createTown(city: City, { uniforms, lampUniforms, treeStep, aniso
       .replace("#include <common>", "#include <common>\nvarying vec2 vGround;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvGround = vec2(position.x, -position.z);");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\nvarying vec2 vGround;\nuniform sampler2D uDetail;\nuniform sampler2D uDetailNight;\nuniform sampler2D uMapNight;\nuniform float uNight;\nuniform vec3 uPatch;\n${wilderness}`)
+      .replace("#include <common>", `#include <common>\nvarying vec2 vGround;\nuniform sampler2D uDetail;\nuniform sampler2D uDetailNight;\nuniform sampler2D uMapNight;\nuniform float uNight;\nuniform vec3 uPatch;\nuniform vec3 uPalette;\n${wilderness}`)
       .replace(
         "#include <map_fragment>",
-        `vec3 soil = mix(texture2D(map, vMapUv).rgb, texture2D(uMapNight, vMapUv).rgb, uNight);
+        `vec3 turf = texture2D(map, vMapUv).rgb;
+        vec3 soil = mix(turf, texture2D(uMapNight, vMapUv).rgb, uNight);
         if (uPatch.z > 0.0) {
           vec2 spot = (vGround - uPatch.xy) / uPatch.z;
-          vec3 near = mix(texture2D(uDetail, spot + 0.5).rgb, texture2D(uDetailNight, spot + 0.5).rgb, uNight);
-          soil = mix(near, soil, smoothstep(0.42, 0.49, max(abs(spot.x), abs(spot.y))));
+          vec3 nearTurf = texture2D(uDetail, spot + 0.5).rgb;
+          vec3 near = mix(nearTurf, texture2D(uDetailNight, spot + 0.5).rgb, uNight);
+          float edge = smoothstep(0.42, 0.49, max(abs(spot.x), abs(spot.y)));
+          soil = mix(near, soil, edge);
+          turf = mix(nearTurf, turf, edge);
+        }
+        // Use the day palette to identify vegetation even after dark. Leave
+        // water, paved surfaces and painted court lines in their own colours.
+        float green = smoothstep(0.01, 0.06, turf.g - turf.b) * smoothstep(-0.15, 0.0, turf.g - turf.r);
+        float nearFlowers = 1.0 - smoothstep(0.08, 0.25, length(fwidth(vGround)));
+        if (green > 0.0) {
+          soil *= mix(vec3(1.0), vec3(1.38, 0.91, 0.68), green * uPalette.y);
+          soil *= mix(vec3(1.0), vec3(1.06, 1.16, 1.02), green * uPalette.x);
+          vec3 frost = mix(vec3(0.70, 0.77, 0.83), vec3(0.04, 0.065, 0.11), uNight);
+          soil = mix(soil, frost, green * uPalette.z * 0.85);
+          if (nearFlowers * uPalette.x > 0.0) {
+            vec2 field = vGround * 1.4;
+            float seed = fract(sin(dot(floor(field), vec2(15.7, 86.9))) * 4173.83);
+            vec2 centre = 0.2 + 0.6 * fract(seed * vec2(7.5, 37.0));
+            float flower = 1.0 - smoothstep(0.045, 0.17, length(fract(field) - centre));
+            vec3 petals = mix(vec3(0.99, 0.66, 0.08), vec3(1.0, 0.86, 0.87), step(0.7, seed));
+            soil = mix(soil, petals, flower * green * nearFlowers * uPalette.x * step(0.5, seed) * (1.0 - uNight));
+          }
         }
         // Moss and needles where the forest still stood.
         float speckle = fract(sin(dot(floor(vGround / 3.0), vec2(12.9898, 78.233))) * 43758.5453);
@@ -76,10 +115,10 @@ export function createTown(city: City, { uniforms, lampUniforms, treeStep, aniso
   const shops = new Set(atlas.places.flatMap(({ building, category }) =>
     building !== undefined && ["shop", "grocery", "food"].includes(category) ? [building] : []));
   let seats: ReturnType<typeof createBenches> | undefined;
-  let houses = buildings(city, uniforms, shops);
+  let houses = buildings(city, townUniforms, shops);
   let years: Uint16Array | undefined;
   const streets = roads(city, lampUniforms, pastUniforms);
-  const makeForest = () => trees(city, treeStep, uniforms);
+  const makeForest = () => trees(city, treeStep, townUniforms);
   let forest = makeForest();
   const group = new Group();
   group.position.set(left, up, -north);
@@ -114,7 +153,7 @@ export function createTown(city: City, { uniforms, lampUniforms, treeStep, aniso
     },
     refine() {
       const previous = houses.mesh;
-      houses = buildings(city, uniforms, shops);
+      houses = buildings(city, townUniforms, shops);
       if (years) houses.setYears(years);
       group.remove(previous);
       previous.geometry.dispose();

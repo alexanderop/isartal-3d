@@ -1452,3 +1452,14 @@ html:has(.city-map) {
     outline-offset: -3px;
   }
 }
+
+@media (max-width: 760px) {
+  .city-map .panel.compact:not(.dragging):has(.miniatures.active) {
+    display: flex;
+    & > .miniatures.active { display: flex; }
+    & > :is(.towns, .search) { display: none; }
+  }
+}
+@media (max-width: 760px) and (min-height: 800px) {
+  .city-map .panel.compact:not(.dragging) > .miniatures { display: flex; }
+}
